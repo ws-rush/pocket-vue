@@ -1,0 +1,41 @@
+<div v-scope="bannerComponent()"
+    :data-open="bannerVisible || null" 
+    @vue:mounted="init"
+    class="fixed bottom-0 right-0 w-full h-auto sm:px-5 sm:pb-5 sm:w-104 lg:w-full transition-all duration-300 ease-in translate-y-full opacity-0 pointer-events-none data-[open]:duration-500 data-[open]:ease-out data-[open]:translate-y-0 data-[open]:opacity-100 data-[open]:pointer-events-auto" v-cloak>
+    <div class="flex flex-col items-center justify-between w-full h-full max-w-4xl p-6 mx-auto bg-white border-t border-gray-200 shadow-lg lg:p-8 lg:flex-row sm:border-0 sm:rounded-xl">
+        <div class="flex flex-col items-start h-full pb-6 text-xs lg:items-center lg:flex-row lg:pb-0 lg:pr-6 lg:space-x-5 text-neutral-600">
+            <img src="https://cdn-icons-png.flaticon.com/512/9004/9004938.png" class="w-8 h-8 sm:w-12 sm:h-12 lg:w-16 lg:h-16">
+            <div class="pt-6 lg:pt-0">
+                <h4 class="w-full mb-1 text-xl font-bold leading-none -translate-y-1 text-neutral-900">Cookie Notice</h4>
+                <p class="">We use cookies to make your online experience better. <span class="hidden lg:inline">By continuing to browse, you give us your digital consent to indulge you with some sweet, data-filled treats.</span></p>
+            </div>
+        </div>
+        <div class="flex items-end justify-end w-full pl-3 space-x-3 lg:shrink-0 lg:w-auto">
+            <button @click="reopen()" class="inline-flex items-center justify-center shrink-0 w-1/2 px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-200 bg-white border-2 rounded-md lg:w-auto text-neutral-600 hover:text-neutral-700 border-neutral-950 focus:ring-2 focus:ring-offset-2 focus:ring-neutral-900 focus:shadow-outline focus:outline-hidden">
+                Deny All
+            </button>
+            <button @click="reopen()" class="inline-flex items-center justify-center shrink-0 w-1/2 px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 border-2 rounded-md lg:w-auto bg-neutral-950 border-neutral-950 hover:bg-neutral-900 focus:ring-2 focus:ring-offset-2 focus:ring-neutral-900 focus:shadow-outline focus:outline-hidden">
+                Accept All
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+function bannerComponent() {
+    return {
+        bannerVisible: false,
+        bannerVisibleAfter: 300,
+        init() {
+            setTimeout(() => {
+                this.bannerVisible = true;
+            }, this.bannerVisibleAfter);
+        },
+        reopen() {
+            this.bannerVisible = false;
+            setTimeout(() => {
+                this.bannerVisible = true;
+            }, 1000);
+        }
+    };
+}
+</script>

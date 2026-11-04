@@ -1,0 +1,21 @@
+<div v-scope="progressComponent()"
+    @vue:mounted="init"
+    class="relative w-full h-3 overflow-hidden rounded-full bg-neutral-100">
+    <span :style="'width:' + progress + '%'" class="absolute w-24 h-full duration-300 ease-linear bg-neutral-900" v-cloak></span>
+</div>
+<script>
+function progressComponent() {
+    return {
+        progress: 0,
+        progressInterval: null,
+        init() {
+            this.progressInterval = setInterval(() => {
+                this.progress = this.progress + 1;
+                if (this.progress >= 100) {
+                    clearInterval(this.progressInterval);
+                }
+            }, 100);
+        }
+    };
+}
+</script>

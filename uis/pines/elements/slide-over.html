@@ -1,0 +1,23 @@
+<div class="relative z-50 w-auto h-auto">
+    <button popovertarget="slide-over" class="inline-flex justify-center items-center px-4 py-2 h-10 text-sm font-medium bg-white rounded-md border border-gray-200 transition-colors hover:bg-neutral-100 active:bg-white focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-neutral-200/60 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none">Open</button>
+    <div id="slide-over" popover="auto" class="fixed inset-y-0 right-0 left-auto m-0 h-full w-full max-w-md p-0 border-0 bg-transparent backdrop:bg-black/10 transition-[translate,display,overlay] [transition-behavior:allow-discrete] duration-300 ease-out translate-x-full [&:popover-open]:translate-x-0 starting:[&:popover-open]:translate-x-full">
+        <div class="flex overflow-y-scroll flex-col py-5 h-full bg-white border-l shadow-lg border-neutral-100/70">
+            <div class="px-4 sm:px-5">
+                <div class="flex justify-between items-start pb-1">
+                    <h2 class="text-base font-semibold leading-6 text-gray-900" id="slide-over-title">Slide Over Title</h2>
+                    <div class="flex items-center ml-3 h-auto"> 
+                        <button popovertarget="slide-over" popovertargetaction="hide" class="flex absolute right-0 z-30 justify-center items-center px-3 py-2 mt-6 mr-5 space-x-1 text-xs font-medium uppercase rounded-md border border-neutral-200 text-neutral-600 hover:bg-neutral-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span>Close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="relative flex-1 px-4 mt-5 sm:px-5">
+                <div class="absolute inset-0 px-4 sm:px-5">
+                    <div class="overflow-hidden relative h-full rounded-md border border-dashed border-neutral-300"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

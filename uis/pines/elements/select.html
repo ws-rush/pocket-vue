@@ -1,0 +1,190 @@
+<div v-scope="selectComponent()" @vue:mounted="init"
+    @keydown="onKeydown($event)"
+    class="relative w-64">
+
+    <button ref="selectButton"
+        popovertarget="select-dropdown"
+        :class="{ 'focus:ring-2 focus:ring-offset-2 focus:ring-neutral-400' : !selectOpen }"
+        class="relative min-h-[38px] flex items-center justify-between w-full py-2 pl-3 pr-10 text-left bg-white border rounded-md shadow-xs cursor-default border-neutral-200/70 focus:outline-hidden text-sm">
+        <span v-text="selectedItem ? selectedItem.title : 'Select Item'" class="truncate">Select Item</span>
+        <span class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="w-5 h-5 text-gray-400"><path fill-rule="evenodd" d="M10 3a.75.75 0 01.55.24l3.25 3.5a.75.75 0 11-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 01-1.1-1.02l3.25-3.5A.75.75 0 0110 3zm-3.76 9.2a.75.75 0 011.06.04l2.7 2.908 2.7-2.908a.75.75 0 111.1 1.02l-3.25 3.5a.75.75 0 01-1.1 0l-3.25-3.5a.75.75 0 01.04-1.06z" clip-rule="evenodd"></path></svg>
+        </span>
+    </button>
+
+    <ul id="select-dropdown"
+        ref="selectableItemsList"
+        popover="auto"
+        @toggle="onToggle($event)"
+        class="fixed inset-auto m-0 p-0 py-1 overflow-auto text-sm bg-white border border-neutral-200/70 rounded-md shadow-md max-h-56 ring-1 ring-black/5 focus:outline-hidden transition-[transform,opacity,display,overlay] [transition-behavior:allow-discrete] duration-100 ease-out opacity-0 -translate-y-1 [&:popover-open]:opacity-100 [&:popover-open]:translate-y-0 starting:[&:popover-open]:opacity-0 starting:[&:popover-open]:-translate-y-1">
+
+        <template v-for="item in selectableItems" :key="item.value">
+            <li 
+                @click="selectedItem=item; $refs.selectableItemsList.hidePopover(); $refs.selectButton.focus();"
+                :id="item.value + '-' + selectId"
+                :data-disabled="item.disabled || null"
+                :class="{ 'bg-neutral-100 text-gray-900' : selectableItemIsActive(item), '' : !selectableItemIsActive(item) }"
+                @mousemove="selectableItemActive=item"
+                @mouseenter="selectableItemActive=item"
+                class="relative flex items-center h-full py-2 pl-8 text-gray-700 cursor-default select-none data-disabled:opacity-50 data-disabled:pointer-events-none">
+                <svg v-show="selectedItem && selectedItem.value==item.value" class="absolute left-0 w-4 h-4 ml-2 stroke-current text-neutral-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="block font-medium truncate" v-text="item.title"></span>
+            </li>
+        </template>
+
+    </ul>
+
+</div>
+<script>
+function selectComponent() {
+  return {
+    selectOpen: false,
+    selectedItem: '',
+    selectableItems: [
+      { title: 'Milk', value: 'milk', disabled: false },
+      { title: 'Eggs', value: 'eggs', disabled: false },
+      { title: 'Cheese', value: 'cheese', disabled: false },
+      { title: 'Bread', value: 'bread', disabled: false },
+      { title: 'Apples', value: 'apples', disabled: false },
+      { title: 'Bananas', value: 'bananas', disabled: false },
+      { title: 'Yogurt', value: 'yogurt', disabled: false },
+      { title: 'Sugar', value: 'sugar', disabled: false },
+      { title: 'Salt', value: 'salt', disabled: false },
+      { title: 'Coffee', value: 'coffee', disabled: false },
+      { title: 'Tea', value: 'tea', disabled: false }
+    ],
+    selectableItemActive: null,
+    selectId: 'select-' + Math.random().toString(36).slice(2, 9),
+    selectKeydownValue: '',
+    selectKeydownTimeout: 1000,
+    selectKeydownClearTimeout: null,
+    selectDropdownPosition: 'bottom',
+    init() {
+      this._resizeHandler = () => {
+        if (this.selectOpen) this.positionDropdown();
+      };
+      window.addEventListener('resize', this._resizeHandler);
+      window.addEventListener('scroll', this._resizeHandler, true);
+    },
+    selectableItemIsActive(item) {
+      return this.selectableItemActive && this.selectableItemActive.value === item.value;
+    },
+    selectableItemActiveNext() {
+      const index = this.selectableItems.indexOf(this.selectableItemActive);
+      if (index < this.selectableItems.length - 1) {
+        this.selectableItemActive = this.selectableItems[index + 1];
+        this.selectScrollToActiveItem();
+      }
+    },
+    selectableItemActivePrevious() {
+      const index = this.selectableItems.indexOf(this.selectableItemActive);
+      if (index > 0) {
+        this.selectableItemActive = this.selectableItems[index - 1];
+        this.selectScrollToActiveItem();
+      }
+    },
+    selectScrollToActiveItem() {
+      if (this.selectableItemActive && this.$refs.selectableItemsList) {
+        const activeElement = document.getElementById(this.selectableItemActive.value + '-' + this.selectId);
+        if (activeElement) {
+          const newScrollPos = (activeElement.offsetTop + activeElement.offsetHeight) - this.$refs.selectableItemsList.offsetHeight;
+          if (newScrollPos > 0) {
+            this.$refs.selectableItemsList.scrollTop = newScrollPos;
+          } else {
+            this.$refs.selectableItemsList.scrollTop = 0;
+          }
+        }
+      }
+    },
+    selectKeydown(event) {
+      if (event.keyCode >= 65 && event.keyCode <= 90) {
+        this.selectKeydownValue += event.key;
+        const selectedItemBestMatch = this.selectItemsFindBestMatch();
+        if (selectedItemBestMatch) {
+          if (this.selectOpen) {
+            this.selectableItemActive = selectedItemBestMatch;
+            this.selectScrollToActiveItem();
+          } else {
+            this.selectedItem = this.selectableItemActive = selectedItemBestMatch;
+          }
+        }
+
+        if (this.selectKeydownValue !== '') {
+          clearTimeout(this.selectKeydownClearTimeout);
+          this.selectKeydownClearTimeout = setTimeout(() => {
+            this.selectKeydownValue = '';
+          }, this.selectKeydownTimeout);
+        }
+      }
+    },
+    selectItemsFindBestMatch() {
+      const typedValue = this.selectKeydownValue.toLowerCase();
+      let bestMatch = null;
+      let bestMatchIndex = -1;
+      for (let i = 0; i < this.selectableItems.length; i++) {
+        const title = this.selectableItems[i].title.toLowerCase();
+        const index = title.indexOf(typedValue);
+        if (index > -1 && (bestMatchIndex === -1 || index < bestMatchIndex) && !this.selectableItems[i].disabled) {
+          bestMatch = this.selectableItems[i];
+          bestMatchIndex = index;
+        }
+      }
+      return bestMatch;
+    },
+    positionDropdown() {
+      if (!this.$refs.selectButton || !this.$refs.selectableItemsList) return;
+      const b = this.$refs.selectButton.getBoundingClientRect();
+      const list = this.$refs.selectableItemsList;
+      const listHeight = list.offsetHeight || 224;
+      const spaceBelow = window.innerHeight - b.bottom;
+      list.style.width = b.width + 'px';
+      list.style.left = b.left + 'px';
+      if (spaceBelow < listHeight && b.top > listHeight) {
+        list.style.top = (b.top - listHeight - 4) + 'px';
+        this.selectDropdownPosition = 'top';
+      } else {
+        list.style.top = (b.bottom + 4) + 'px';
+        this.selectDropdownPosition = 'bottom';
+      }
+    },
+    onToggle(event) {
+      this.selectOpen = (event.newState === 'open');
+      if (this.selectOpen) {
+        this.positionDropdown();
+        if (!this.selectedItem) {
+          this.selectableItemActive = this.selectableItems[0];
+        } else {
+          this.selectableItemActive = this.selectedItem;
+        }
+        setTimeout(() => this.selectScrollToActiveItem(), 10);
+      }
+    },
+    onKeydown(event) {
+      if (event.key === 'Escape' && this.selectOpen) {
+        this.$refs.selectableItemsList?.hidePopover();
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (this.selectOpen) {
+          this.selectableItemActiveNext();
+        } else {
+          this.$refs.selectableItemsList?.showPopover();
+        }
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (this.selectOpen) {
+          this.selectableItemActivePrevious();
+        } else {
+          this.$refs.selectableItemsList?.showPopover();
+        }
+      } else if (event.key === 'Enter') {
+        if (this.selectOpen) {
+          this.selectedItem = this.selectableItemActive;
+          this.$refs.selectableItemsList?.hidePopover();
+        }
+      } else {
+        this.selectKeydown(event);
+      }
+    }
+  };
+}
+</script>

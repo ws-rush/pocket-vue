@@ -1,0 +1,61 @@
+<div 
+    v-scope="typingEffectComponent()"
+    @vue:mounted="init"
+    class="flex items-center justify-center mx-auto text-center max-w-7xl">
+    <div class="relative flex items-center justify-center h-auto">
+        <p class="text-2xl font-black leading-tight" v-text="text"></p>
+        <span class="absolute right-0 w-2 -mr-2 bg-black h-3/4" ref="cursor"></span>
+    </div>
+</div>
+<script>
+function typingEffectComponent() {
+    return {
+        text: '',
+        textArray: ['Pocket Vue is Amazing', 'It is Truly Awesome!', 'You Have to Try It!'],
+        textIndex: 0,
+        charIndex: 0,
+        typeSpeed: 110,
+        cursorSpeed: 550,
+        pauseEnd: 1500,
+        pauseStart: 20,
+        direction: 'forward',
+        init() {
+            this.typingInterval = setInterval(() => this.startTyping(), this.typeSpeed);
+            setInterval(() => {
+                if (this.$refs.cursor) {
+                    this.$refs.cursor.classList.toggle('hidden');
+                }
+            }, this.cursorSpeed);
+        },
+        startTyping() {
+            const current = this.textArray[this.textIndex];
+            if (this.charIndex > current.length) {
+                this.direction = 'backward';
+                clearInterval(this.typingInterval);
+                setTimeout(() => {
+                    this.typingInterval = setInterval(() => this.startTyping(), this.typeSpeed);
+                }, this.pauseEnd);
+            }
+
+            this.text = current.substring(0, this.charIndex);
+
+            if (this.direction === 'forward') {
+                this.charIndex += 1;
+            } else {
+                if (this.charIndex === 0) {
+                    this.direction = 'forward';
+                    clearInterval(this.typingInterval);
+                    setTimeout(() => {
+                        this.textIndex += 1;
+                        if (this.textIndex >= this.textArray.length) {
+                            this.textIndex = 0;
+                        }
+                        this.typingInterval = setInterval(() => this.startTyping(), this.typeSpeed);
+                    }, this.pauseStart);
+                }
+                this.charIndex -= 1;
+            }
+        }
+    };
+}
+</script>

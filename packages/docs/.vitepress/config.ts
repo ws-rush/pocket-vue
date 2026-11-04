@@ -91,7 +91,9 @@ export default withMermaid(
             { text: 'Rails', link: '/guides/rails' },
             { text: 'Laravel', link: '/guides/laravel' },
             { text: 'ASP.NET Core', link: '/guides/aspnet' },
-            { text: 'Form Handling', link: '/guides/form-handling' }
+            { text: 'Form Handling', link: '/guides/form-handling' },
+            { text: 'Migrating from Alpine.js', link: '/guides/alpine-migration' },
+            { text: 'Modern Web Standards', link: '/guides/modern-standards' }
           ]
         },
         {

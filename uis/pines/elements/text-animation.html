@@ -1,0 +1,37 @@
+<h1 v-scope="{
+    stagger: 0.07,
+    splitCharactersIntoSpans(element) {
+        let text = element.textContent.trim();
+        let modifiedHTML = [];
+        for (let i = 0; i < text.length; i++) {
+            if (text[i].trim()) {
+                modifiedHTML.push('<span class=\'inline-block animate-text-pop\' style=\'animation-delay: ' + (i * this.stagger).toFixed(2) + 's;\'>' + text[i] + '</span>');
+            } else {
+                modifiedHTML.push('<span>' + text[i] + '</span>');
+            }
+        }
+        element.innerHTML = modifiedHTML.join('');
+        element.classList.remove('invisible');
+    }
+}"
+@vue:mounted="splitCharactersIntoSpans($el)"
+class="invisible block text-3xl font-bold custom-font"
+>
+Pines UI Library
+</h1>
+
+<style>
+    @keyframes text-pop {
+        0% {
+            opacity: 0;
+            transform: scale(4);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    .animate-text-pop {
+        animation: text-pop 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+</style>

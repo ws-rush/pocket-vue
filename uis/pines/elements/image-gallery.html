@@ -1,0 +1,82 @@
+<div v-scope="imageGalleryComponent()" @vue:mounted="init"
+    class="w-full h-full select-none">
+    <div class="mx-auto max-w-6xl opacity-0 duration-1000 delay-300 select-none ease animate-fade-in-view" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
+        <ul ref="gallery" id="gallery" class="grid grid-cols-2 gap-5 lg:grid-cols-5">
+            <template v-for="(image, index) in imageGallery">
+                <li><img @click="imageGalleryOpen" :src="image.photo" :alt="image.alt" :data-index="index+1" class="object-cover select-none w-full h-auto bg-gray-200 rounded-sm cursor-zoom-in aspect-5/6 lg:aspect-2/3 xl:aspect-3/4"></li>
+            </template>
+        </ul>
+    </div>
+    <dialog 
+        ref="dialog"
+        :data-open="imageGalleryOpened || null" 
+        @click="imageGalleryClose" 
+        @cancel.prevent="imageGalleryClose"
+        class="fixed inset-0 z-99 w-screen h-screen max-w-none max-h-none p-0 m-0 bg-black/50 border-0 flex items-center justify-center select-none cursor-zoom-out transition-all duration-300 ease-in-out opacity-0 pointer-events-none data-[open]:opacity-100 data-[open]:pointer-events-auto backdrop:bg-transparent outline-none" v-cloak>
+        <div class="flex relative justify-center items-center w-11/12 xl:w-4/5 h-11/12"> 
+            <div @click.stop="imageGalleryPrev()" class="flex absolute left-0 justify-center items-center w-14 h-14 text-white rounded-full translate-x-10 cursor-pointer xl:-translate-x-24 2xl:-translate-x-32 bg-white/10 hover:bg-white/20">
+                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+            </div>
+            <img 
+                :data-open="imageGalleryOpened || null" 
+                class="object-contain object-center w-full h-full select-none cursor-zoom-out transition-all duration-300 ease-in-out opacity-0 scale-50 data-[open]:opacity-100 data-[open]:scale-100" :src="imageGalleryActiveUrl" alt="">
+            <div @click.stop="imageGalleryNext()" class="flex absolute right-0 justify-center items-center w-14 h-14 text-white rounded-full -translate-x-10 cursor-pointer xl:translate-x-24 2xl:translate-x-32 bg-white/10 hover:bg-white/20">
+                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </div>
+        </div>
+    </dialog>
+</div>
+<script>
+function imageGalleryComponent() {
+    return {
+        imageGalleryOpened: false,
+        imageGalleryActiveUrl: null,
+        imageGalleryImageIndex: null,
+        imageGallery: [
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-01.jpeg', alt: 'Photo of Mountains' },
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-02.jpeg', alt: 'Photo of Mountains 02' },
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-03.jpeg', alt: 'Photo of Mountains 03' },
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-04.jpeg', alt: 'Photo of Mountains 04' },
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-05.jpeg', alt: 'Photo of Mountains 05' },
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-06.jpeg', alt: 'Photo of Mountains 06' },
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-07.jpeg', alt: 'Photo of Mountains 07' },
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-08.jpeg', alt: 'Photo of Mountains 08' },
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-09.jpeg', alt: 'Photo of Mountains 09' },
+            { photo: 'https://cdn.devdojo.com/images/june2023/mountains-10.jpeg', alt: 'Photo of Mountains 10' }
+        ],
+        imageGalleryOpen(event) {
+            this.imageGalleryImageIndex = parseInt(event.target.dataset.index, 10);
+            this.imageGalleryActiveUrl = event.target.src;
+            this.imageGalleryOpened = true;
+            if (this.$refs.dialog && typeof this.$refs.dialog.showModal === 'function') {
+                this.$refs.dialog.showModal();
+            }
+        },
+        imageGalleryClose() {
+            this.imageGalleryOpened = false;
+            setTimeout(() => {
+                this.imageGalleryActiveUrl = null;
+                if (this.$refs.dialog && typeof this.$refs.dialog.close === 'function') {
+                    this.$refs.dialog.close();
+                }
+            }, 300);
+        },
+        imageGalleryNext() {
+            this.imageGalleryImageIndex = (this.imageGalleryImageIndex >= this.imageGallery.length) ? 1 : (this.imageGalleryImageIndex + 1);
+            this.imageGalleryActiveUrl = this.imageGallery[this.imageGalleryImageIndex - 1].photo;
+        },
+        imageGalleryPrev() {
+            this.imageGalleryImageIndex = (this.imageGalleryImageIndex <= 1) ? this.imageGallery.length : (this.imageGalleryImageIndex - 1);
+            this.imageGalleryActiveUrl = this.imageGallery[this.imageGalleryImageIndex - 1].photo;
+        },
+        init() {
+            window.addEventListener('keydown', (e) => {
+                if (!this.imageGalleryOpened) return;
+                if (e.key === 'ArrowRight') this.imageGalleryNext();
+                if (e.key === 'ArrowLeft') this.imageGalleryPrev();
+                if (e.key === 'Escape') this.imageGalleryClose();
+            });
+        }
+    };
+}
+</script>

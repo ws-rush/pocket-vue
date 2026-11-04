@@ -1,0 +1,35 @@
+<h1 v-scope="{
+    stagger: 0.08,
+    splitCharactersIntoSpans(element) {
+        let text = element.textContent.trim();
+        let modifiedHTML = [];
+        for (let i = 0; i < text.length; i++) {
+            if (text[i].trim()) {
+                modifiedHTML.push('<span class=\'inline-block animate-text-fade-in\' style=\'animation-delay: ' + (i * this.stagger).toFixed(2) + 's;\'>' + text[i] + '</span>');
+            } else {
+                modifiedHTML.push('<span>' + text[i] + '</span>');
+            }
+        }
+        element.innerHTML = modifiedHTML.join('');
+        element.classList.remove('invisible');
+    }
+}"
+@vue:mounted="splitCharactersIntoSpans($el)"
+class="invisible block pb-0.5 overflow-hidden text-3xl font-bold custom-font"
+>
+Pines UI Library
+</h1>
+
+<style>
+    @keyframes text-fade-in {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+    .animate-text-fade-in {
+        animation: text-fade-in 2.7s cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+</style>

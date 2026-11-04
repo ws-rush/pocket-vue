@@ -109,6 +109,8 @@ Laravel developers often use Alpine.js. Here is how pocket-vue compares:
 | **Directives** | ~16 directives | ~15 directives |
 | **Learning Curve** | Low (if you know Vue) | Low |
 
+For step-by-step instructions on converting Alpine.js components, see the [Alpine.js Migration Guide](./alpine-migration.md).
+
 ---
 
 ## Blade Conflicts

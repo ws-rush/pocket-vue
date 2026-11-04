@@ -1,0 +1,8 @@
+{
+    "data" : {
+        "popovertarget=\"fullscreen-menu-preview\"" : "Native HTML attribute that toggles the fullscreen menu preview."
+    },
+    "additional" : {
+        "description" : "<p>You will most likely only want the content inside of the <code>#fullscreen-menu-preview</code> element. The other content outside of this element is for demo purposes.</p>"
+    }
+}

@@ -1,0 +1,486 @@
+<div class="relative w-auto h-auto">
+    <div 
+        v-scope="toastDemoComponent()" @vue:mounted="init"
+        class="relative space-y-5">
+        <div class="relative">
+            <p class="mb-2 text-xs font-medium text-center text-gray-500 sm:text-left">Types</p>
+            <div class="relative flex flex-col px-10 space-y-2 sm:space-x-5 sm:space-y-0 sm:flex-row sm:px-0">
+                <button @click="title='Default Toast Notification'; type='default'; description=''; popToast()" 
+                    :class="{ 'ring-2 ring-neutral-200/60' : type=='default' && description=='' }"
+                    class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Default</button>
+                <button @click="title='Toast Notification'; type='default'; description='This is an example toast notification'; popToast()" 
+                    :class="{ 'ring-2 ring-neutral-200/60' : type=='default' && description!='' }"
+                    class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">With Description</button>
+                <button @click="title='Success Notification'; type='success'; popToast()" 
+                    :class="{ 'ring-2 ring-neutral-200/60' : type=='success' }"
+                    class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Success</button>
+                <button @click="title='Info Notification'; type='info'; popToast()" 
+                    :class="{ 'ring-2 ring-neutral-200/60' : type=='info' }"
+                    class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Info</button>
+                <button @click="title='Warning Notification'; type='warning'; popToast()" 
+                    :class="{ 'ring-2 ring-neutral-200/60' : type=='warning' }"
+                    class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Warning</button>
+                <button @click="title='Danger Notification'; type='danger'; popToast()" 
+                    :class="{ 'ring-2 ring-neutral-200/60' : type=='danger' }"
+                    class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Danger</button>
+
+                <button @click="popToast(customToastHTML)" 
+                        :class="{ 'ring-2 ring-neutral-200/60' : type=='success' }"
+                        class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Custom</button>
+            </div>
+        </div>
+        <div class="relative">
+            <p class="mb-2 text-xs font-medium text-center text-gray-500 sm:text-left">Position</p>
+            <div class="relative flex flex-col px-10 space-y-2 sm:space-x-5 sm:space-y-0 sm:flex-row sm:px-0">
+                
+                <button @click="position='top-left'; popToast()"
+                        :class="{ 'ring-2 ring-neutral-200/60' : position=='top-left' }"
+                        class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Top Left</button>
+                <button @click="position='top-center'; popToast()"
+                        :class="{ 'ring-2 ring-neutral-200/60' : position=='top-center' }"
+                        class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Top Center</button>
+                <button @click="position='top-right'; popToast()"
+                        :class="{ 'ring-2 ring-neutral-200/60' : position=='top-right' }"
+                        class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Top Right</button>
+                <button @click="position='bottom-right'; popToast()"
+                        :class="{ 'ring-2 ring-neutral-200/60' : position=='bottom-right' }"
+                        class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Bottom Right</button>
+                <button @click="position='bottom-center'; popToast()"
+                        :class="{ 'ring-2 ring-neutral-200/60' : position=='bottom-center' }"
+                        class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Bottom Center</button>
+                <button @click="position='bottom-left'; popToast()"
+                        :class="{ 'ring-2 ring-neutral-200/60' : position=='bottom-left' }"
+                        class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Bottom Left</button>
+            </div>
+        </div>
+        <div class="relative">
+            <p class="mb-2 text-xs font-medium text-center text-gray-500 sm:text-left">Layout</p>
+            <div class="relative flex flex-col px-10 space-y-2 sm:space-x-5 sm:space-y-0 sm:flex-row sm:px-0">
+                <button @click="setLayout('default')"
+                        :class="{ 'ring-2 ring-neutral-200/60' : !expanded }"
+                        class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Default</button>
+                <button @click="setLayout('expanded')" 
+                        :class="{ 'ring-2 ring-neutral-200/60' : expanded }"
+                        class="inline-flex items-center justify-center shrink-0 px-3 py-1 text-xs font-medium transition-colors border border-gray-200 rounded-md h-9 hover:bg-gray-50 active:bg-white focus:bg-white focus:outline-hidden">Expanded</button>
+            </div>
+        </div>
+    </div>
+    <ul 
+        popover="manual"
+        v-scope="toastEngineComponent()" @vue:mounted="init"
+        @mouseenter="onMouseEnter()"
+        @mouseleave="onMouseLeave()"
+        class="fixed block w-full group z-99 sm:max-w-xs m-0 p-0 border-0 bg-transparent overflow-visible backdrop:bg-transparent pointer-events-none [&>*]:pointer-events-auto"
+        :class="{ 'top-0 right-0 bottom-auto left-auto sm:mt-6 sm:mr-6': position=='top-right', 'top-0 left-0 bottom-auto right-auto sm:mt-6 sm:ml-6': position=='top-left', 'top-0 left-1/2 -translate-x-1/2 bottom-auto right-auto sm:mt-6': position=='top-center', 'bottom-0 right-0 top-auto left-auto sm:mr-6 sm:mb-6': position=='bottom-right', 'bottom-0 left-0 top-auto right-auto sm:ml-6 sm:mb-6': position=='bottom-left', 'bottom-0 left-1/2 -translate-x-1/2 top-auto right-auto sm:mb-6': position=='bottom-center' }"
+        v-cloak>
+    
+        <template v-for="(toast, index) in toasts" :key="toast.id">
+            <li
+                :id="toast.id"
+                class="absolute w-full duration-300 ease-out select-none sm:max-w-xs"
+                :class="{ 'toast-no-description': !toast.description }"
+                >
+                <span 
+                    class="relative flex flex-col items-start shadow-[0_5px_15px_-3px_rgb(0_0_0/0.08)] w-full transition-all duration-300 ease-out bg-white border border-gray-100 sm:rounded-md sm:max-w-xs group"
+                    :class="{ 'p-4' : !toast.html, 'p-0' : toast.html }"
+                >
+                    <template v-if="!toast.html">
+                        <div class="relative">
+                            <div class="flex items-center"
+                                :class="{ 'text-green-500' : toast.type=='success', 'text-blue-500' : toast.type=='info', 'text-orange-400' : toast.type=='warning', 'text-red-500' : toast.type=='danger', 'text-gray-800' : toast.type=='default' }">
+                                
+                                <svg v-show="toast.type=='success'" class="w-[18px] h-[18px] mr-1.5 -ml-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM16.7744 9.63269C17.1238 9.20501 17.0604 8.57503 16.6327 8.22559C16.2051 7.87615 15.5751 7.93957 15.2256 8.36725L10.6321 13.9892L8.65936 12.2524C8.24484 11.8874 7.61295 11.9276 7.248 12.3421C6.88304 12.7566 6.92322 13.3885 7.33774 13.7535L9.31046 15.4903C10.1612 16.2393 11.4637 16.1324 12.1808 15.2547L16.7744 9.63269Z" fill="currentColor"></path></svg>
+                                <svg v-show="toast.type=='info'" class="w-[18px] h-[18px] mr-1.5 -ml-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM12 9C12.5523 9 13 8.55228 13 8C13 7.44772 12.5523 7 12 7C11.4477 7 11 7.44772 11 8C11 8.55228 11.4477 9 12 9ZM13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12V16C11 16.5523 11.4477 17 12 17C12.5523 17 13 16.5523 13 16V12Z" fill="currentColor"></path></svg>
+                                <svg v-show="toast.type=='warning'" class="w-[18px] h-[18px] mr-1.5 -ml-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.44829 4.46472C10.5836 2.51208 13.4105 2.51168 14.5464 4.46401L21.5988 16.5855C22.7423 18.5509 21.3145 21 19.05 21L4.94967 21C2.68547 21 1.25762 18.5516 2.4004 16.5862L9.44829 4.46472ZM11.9995 8C12.5518 8 12.9995 8.44772 12.9995 9V13C12.9995 13.5523 12.5518 14 11.9995 14C11.4473 14 10.9995 13.5523 10.9995 13V9C10.9995 8.44772 11.4473 8 11.9995 8ZM12.0009 15.99C11.4486 15.9892 11.0003 16.4363 10.9995 16.9886L10.9995 16.9986C10.9987 17.5509 11.4458 17.9992 11.9981 18C12.5504 18.0008 12.9987 17.5537 12.9995 17.0014L12.9995 16.9914C13.0003 16.4391 12.5532 15.9908 12.0009 15.99Z" fill="currentColor"></path></svg>
+                                <svg v-show="toast.type=='danger'" class="w-[18px] h-[18px] mr-1.5 -ml-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM11.9996 7C12.5519 7 12.9996 7.44772 12.9996 8V12C12.9996 12.5523 12.5519 13 11.9996 13C11.4474 13 10.9996 12.5523 10.9996 12V8C10.9996 7.44772 11.4474 7 11.9996 7ZM12.001 14.99C11.4488 14.9892 11.0004 15.4363 10.9997 15.9886L10.9996 15.9986C10.9989 16.5509 11.446 16.9992 11.9982 17C12.5505 17.0008 12.9989 16.5537 12.9996 16.0014L12.9996 15.9914C13.0004 15.4391 12.5533 14.9908 12.001 14.99Z" fill="currentColor"></path></svg>
+                                <p class="text-[13px] font-medium leading-none text-gray-800" v-text="toast.message"></p>
+                            </div>
+                            <p v-show="toast.description" 
+                                :class="{ 'pl-5' : toast.type!='default' }"
+                                class="mt-1.5 text-xs leading-none opacity-70" v-text="toast.description"></p>
+                        </div>
+                    </template>
+                    <template v-if="toast.html">
+                        <div v-html="toast.html"></div>
+                    </template>
+                    <span 
+                        @click="burnToast(toast.id)"
+                        class="absolute right-0 p-1.5 mr-2.5 text-gray-400 duration-100 ease-in-out rounded-full cursor-pointer hover:bg-gray-50 hover:text-gray-500"
+                        :class="{ 'top-1/2 -translate-y-1/2' : !toast.description && !toast.html, 'top-0 mt-2.5' : (toast.description || toast.html) }"
+                    >
+                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </span>
+                </span>
+            </li>
+        </template>
+    </ul>
+</div>
+<script>
+function toastDemoComponent() {
+  return {
+    title: 'Default Toast Notification',
+    description: '',
+    type: 'default',
+    position: 'top-center',
+    expanded: false,
+    init() {
+      window.toast = (message, options = {}) => {
+        let description = '';
+        let type = 'default';
+        let position = 'top-center';
+        let html = '';
+        if (typeof options.description !== 'undefined') description = options.description;
+        if (typeof options.type !== 'undefined') type = options.type;
+        if (typeof options.position !== 'undefined') position = options.position;
+        if (typeof options.html !== 'undefined') html = options.html;
+
+        window.dispatchEvent(new CustomEvent('toast-show', {
+          detail: { type, message, description, position, html }
+        }));
+      };
+
+      window.customToastHTML = `
+        <div class='relative flex items-start justify-center p-4'>
+            <img src='https://cdn.devdojo.com/images/august2023/headshot-new.jpeg' class='w-10 h-10 mr-2 rounded-full'>
+            <div class='flex flex-col'>
+                <p class='text-sm font-medium text-gray-800'>New Friend Request</p>
+                <p class='mt-1 text-xs leading-none text-gray-800'>Friend request from John Doe.</p>
+                <div class='flex mt-3'>
+                    <button type='button' onclick='window._activeToastEngine?.burnToast(window._activeToastEngine?.toasts[0]?.id)' class='inline-flex items-center px-2 py-1 text-xs font-semibold text-white bg-indigo-600 rounded-sm shadow-xs hover:bg-indigo-500 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'>Accept</button>
+                    <button type='button' onclick='window._activeToastEngine?.burnToast(window._activeToastEngine?.toasts[0]?.id)' class='inline-flex items-center px-2 py-1 ml-3 text-xs font-semibold text-gray-900 bg-white rounded-sm shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50'>Decline</button>
+                </div>
+            </div>
+        </div>
+      `;
+    },
+    popToast(custom) {
+      let html = '';
+      if (typeof custom !== 'undefined') {
+        html = custom;
+      }
+      window.toast(this.title, {
+        description: this.description,
+        type: this.type,
+        position: this.position,
+        html
+      });
+    },
+    setLayout(layout) {
+      this.expanded = (layout === 'expanded');
+      window.dispatchEvent(new CustomEvent('set-toasts-layout', { detail: { layout } }));
+    }
+  };
+}
+
+function toastEngineComponent() {
+  return {
+    toasts: [],
+    toastsHovered: false,
+    expanded: false,
+    layout: 'default',
+    position: 'top-center',
+    paddingBetweenToasts: 15,
+    init() {
+      window._activeToastEngine = this;
+
+      if (this.$root && !this.$root.matches(':popover-open')) {
+        try { this.$root.showPopover(); } catch (e) {}
+      }
+      if (this.layout === 'expanded') {
+        this.expanded = true;
+      }
+      this.stackToasts();
+
+      this._layoutHandler = (e) => {
+        this.layout = e.detail.layout;
+        this.expanded = (this.layout === 'expanded');
+        this.stackToasts();
+      };
+      window.addEventListener('set-toasts-layout', this._layoutHandler);
+
+      this._showHandler = (e) => {
+        e.stopPropagation();
+        if (this.$root && !this.$root.matches(':popover-open')) {
+          try { this.$root.showPopover(); } catch (err) {}
+        }
+        if (e.detail.position) {
+          this.position = e.detail.position;
+        }
+        const newToast = {
+          id: 'toast-' + Math.random().toString(16).slice(2),
+          show: false,
+          message: e.detail.message,
+          description: e.detail.description,
+          type: e.detail.type,
+          html: e.detail.html
+        };
+        this.toasts.unshift(newToast);
+        setTimeout(() => this.animateToastEntry(newToast.id), 10);
+      };
+      window.addEventListener('toast-show', this._showHandler);
+    },
+    animateToastEntry(id) {
+      const el = document.getElementById(id);
+      if (!el || !el.firstElementChild) return;
+      const child = el.firstElementChild;
+      if (this.position.includes('bottom')) {
+        child.classList.add('toast-bottom');
+        child.classList.add('opacity-0', 'translate-y-full');
+      } else {
+        child.classList.add('opacity-0', '-translate-y-full');
+      }
+
+      setTimeout(() => {
+        if (this.position.includes('bottom')) {
+          child.classList.remove('opacity-0', 'translate-y-full');
+        } else {
+          child.classList.remove('opacity-0', '-translate-y-full');
+        }
+        child.classList.add('opacity-100', 'translate-y-0');
+
+        setTimeout(() => {
+          this.stackToasts();
+        }, 10);
+      }, 50);
+
+      setTimeout(() => {
+        child.classList.remove('opacity-100');
+        child.classList.add('opacity-0');
+        if (this.toasts.length === 1) {
+          child.classList.remove('translate-y-0');
+          child.classList.add('-translate-y-full');
+        }
+        setTimeout(() => {
+          this.deleteToastWithId(id);
+        }, 300);
+      }, 4000);
+    },
+    onMouseEnter() {
+      this.toastsHovered = true;
+      if (this.layout === 'default') {
+        if (this.position.includes('bottom')) {
+          this.resetBottom();
+        } else {
+          this.resetTop();
+        }
+        this.expanded = true;
+        this.stackToasts();
+      }
+    },
+    onMouseLeave() {
+      this.toastsHovered = false;
+      if (this.layout === 'default') {
+        this.expanded = false;
+        this.stackToasts();
+        setTimeout(() => this.stackToasts(), 10);
+      }
+    },
+    deleteToastWithId(id) {
+      for (let i = 0; i < this.toasts.length; i++) {
+        if (this.toasts[i].id === id) {
+          this.toasts.splice(i, 1);
+          break;
+        }
+      }
+    },
+    burnToast(id) {
+      const burn = this.getToastWithId(id);
+      if (!burn) return;
+      const el = document.getElementById(burn.id);
+      if (el) {
+        if (this.toasts.length === 1) {
+          if (this.layout === 'default') {
+            this.expanded = false;
+          }
+          el.classList.remove('translate-y-0');
+          if (this.position.includes('bottom')) {
+            el.classList.add('translate-y-full');
+          } else {
+            el.classList.add('-translate-y-full');
+          }
+        }
+        el.classList.add('opacity-0');
+        setTimeout(() => {
+          this.deleteToastWithId(id);
+          setTimeout(() => {
+            this.stackToasts();
+          }, 1);
+        }, 300);
+      }
+    },
+    getToastWithId(id) {
+      for (let i = 0; i < this.toasts.length; i++) {
+        if (this.toasts[i].id === id) {
+          return this.toasts[i];
+        }
+      }
+    },
+    stackToasts() {
+      this.positionToasts();
+      this.calculateHeightOfToastsContainer();
+      setTimeout(() => {
+        this.calculateHeightOfToastsContainer();
+      }, 300);
+    },
+    positionToasts() {
+      if (this.toasts.length === 0) return;
+      const topToast = document.getElementById(this.toasts[0].id);
+      if (!topToast) return;
+      topToast.style.zIndex = 100;
+      if (this.expanded) {
+        if (this.position.includes('bottom')) {
+          topToast.style.top = 'auto';
+          topToast.style.bottom = '0px';
+        } else {
+          topToast.style.top = '0px';
+        }
+      }
+
+      if (this.toasts.length === 1) return;
+      const middleToast = document.getElementById(this.toasts[1].id);
+      if (!middleToast) return;
+      middleToast.style.zIndex = 90;
+
+      if (this.expanded) {
+        const middleToastPosition = topToast.getBoundingClientRect().height + this.paddingBetweenToasts + 'px';
+        if (this.position.includes('bottom')) {
+          middleToast.style.top = 'auto';
+          middleToast.style.bottom = middleToastPosition;
+        } else {
+          middleToast.style.top = middleToastPosition;
+        }
+        middleToast.style.scale = '100%';
+        middleToast.style.transform = 'translateY(0px)';
+      } else {
+        middleToast.style.scale = '94%';
+        if (this.position.includes('bottom')) {
+          middleToast.style.transform = 'translateY(-16px)';
+        } else {
+          this.alignBottom(topToast, middleToast);
+          middleToast.style.transform = 'translateY(16px)';
+        }
+      }
+
+      if (this.toasts.length === 2) return;
+      const bottomToast = document.getElementById(this.toasts[2].id);
+      if (!bottomToast) return;
+      bottomToast.style.zIndex = 80;
+      if (this.expanded) {
+        const bottomToastPosition = topToast.getBoundingClientRect().height +
+          this.paddingBetweenToasts +
+          middleToast.getBoundingClientRect().height +
+          this.paddingBetweenToasts + 'px';
+
+        if (this.position.includes('bottom')) {
+          bottomToast.style.top = 'auto';
+          bottomToast.style.bottom = bottomToastPosition;
+        } else {
+          bottomToast.style.top = bottomToastPosition;
+        }
+        bottomToast.style.scale = '100%';
+        bottomToast.style.transform = 'translateY(0px)';
+      } else {
+        bottomToast.style.scale = '88%';
+        if (this.position.includes('bottom')) {
+          bottomToast.style.transform = 'translateY(-32px)';
+        } else {
+          this.alignBottom(topToast, bottomToast);
+          bottomToast.style.transform = 'translateY(32px)';
+        }
+      }
+
+      if (this.toasts.length === 3) return;
+      const burnToast = document.getElementById(this.toasts[3].id);
+      if (!burnToast) return;
+      burnToast.style.zIndex = 70;
+      if (this.expanded) {
+        const burnToastPosition = topToast.getBoundingClientRect().height +
+          this.paddingBetweenToasts +
+          middleToast.getBoundingClientRect().height +
+          this.paddingBetweenToasts +
+          bottomToast.getBoundingClientRect().height +
+          this.paddingBetweenToasts + 'px';
+
+        if (this.position.includes('bottom')) {
+          burnToast.style.top = 'auto';
+          burnToast.style.bottom = burnToastPosition;
+        } else {
+          burnToast.style.top = burnToastPosition;
+        }
+        burnToast.style.scale = '100%';
+        burnToast.style.transform = 'translateY(0px)';
+      } else {
+        burnToast.style.scale = '82%';
+        this.alignBottom(topToast, burnToast);
+        burnToast.style.transform = 'translateY(48px)';
+      }
+
+      if (burnToast.firstElementChild) {
+        burnToast.firstElementChild.classList.remove('opacity-100');
+        burnToast.firstElementChild.classList.add('opacity-0');
+      }
+
+      setTimeout(() => {
+        this.toasts.pop();
+      }, 300);
+
+      if (this.position.includes('bottom')) {
+        middleToast.style.top = 'auto';
+      }
+    },
+    alignBottom(element1, element2) {
+      const top1 = element1.offsetTop;
+      const height1 = element1.offsetHeight;
+      const height2 = element2.offsetHeight;
+      const top2 = top1 + (height1 - height2);
+      element2.style.top = top2 + 'px';
+    },
+    alignTop(element1, element2) {
+      const top1 = element1.offsetTop;
+      element2.style.top = top1 + 'px';
+    },
+    resetBottom() {
+      for (let i = 0; i < this.toasts.length; i++) {
+        const toastElement = document.getElementById(this.toasts[i].id);
+        if (toastElement) {
+          toastElement.style.bottom = '0px';
+        }
+      }
+    },
+    resetTop() {
+      for (let i = 0; i < this.toasts.length; i++) {
+        const toastElement = document.getElementById(this.toasts[i].id);
+        if (toastElement) {
+          toastElement.style.top = '0px';
+        }
+      }
+    },
+    calculateHeightOfToastsContainer() {
+      if (this.toasts.length === 0) {
+        if (this.$root) this.$root.style.height = '0px';
+        return;
+      }
+
+      const lastToast = this.toasts[this.toasts.length - 1];
+      const lastEl = document.getElementById(lastToast.id);
+      if (!lastEl) return;
+      const lastToastRectangle = lastEl.getBoundingClientRect();
+
+      const firstToast = this.toasts[0];
+      const firstEl = document.getElementById(firstToast.id);
+      if (!firstEl) return;
+      const firstToastRectangle = firstEl.getBoundingClientRect();
+
+      if (this.toastsHovered) {
+        if (this.position.includes('bottom')) {
+          this.$root.style.height = ((firstToastRectangle.top + firstToastRectangle.height) - lastToastRectangle.top) + 'px';
+        } else {
+          this.$root.style.height = ((lastToastRectangle.top + lastToastRectangle.height) - firstToastRectangle.top) + 'px';
+        }
+      } else {
+        this.$root.style.height = firstToastRectangle.height + 'px';
+      }
+    }
+  };
+}
+</script>

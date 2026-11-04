@@ -1,0 +1,69 @@
+<div v-scope="contextMenuComponent()" 
+@contextmenu="contextMenuToggle($event)" class="relative z-50 flex h-[150px] w-[300px] text-sm items-center justify-center rounded-md border border-neutral-300 border-dashed text-neutral-800">
+
+<span class="cursor-default text-neutral-400">Right click here</span>
+
+<div 
+    popover="auto"
+    ref="contextmenu"
+    @click="$refs.contextmenu.hidePopover()"
+    class="m-0 inset-auto overflow-visible z-50 min-w-32 text-neutral-800 rounded-md border border-neutral-200/70 bg-white text-sm fixed p-1 shadow-md w-64 backdrop:bg-transparent transition-opacity duration-150 starting:opacity-0 opacity-100">
+        <div class="relative flex cursor-default select-none group items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 outline-hidden pl-8  data-disabled:opacity-50 data-disabled:pointer-events-none">
+            <span>New Folder</span>
+            <span class="ml-auto text-xs tracking-widest text-neutral-400 group-hover:text-neutral-600">⌘N</span>
+        </div>
+        <div class="h-px my-1 -mx-1 bg-neutral-200"></div>
+        <div class="relative flex cursor-default select-none group items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 outline-hidden pl-8 data-disabled:opacity-50 data-disabled:pointer-events-none">
+            <span>Get Info</span>
+            <span class="ml-auto text-xs tracking-widest text-neutral-400 group-hover:text-neutral-600">⌘I</span>
+        </div>
+        <div class="relative flex cursor-default select-none group items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 outline-hidden pl-8 data-disabled:opacity-50 data-disabled:pointer-events-none">
+            <span>Change Background...</span>
+        </div>
+        <div class="h-px my-1 -mx-1 bg-neutral-200"></div>
+        <div class="relative group">
+            <div @click.stop class="flex cursor-default select-none items-center rounded-sm px-2 hover:bg-neutral-100 py-1.5 outline-hidden pl-8">
+                <span>Sort By</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 ml-auto"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+            <div data-submenu class="absolute top-0 right-0 invisible mr-1 duration-200 ease-out translate-x-full opacity-0 group-hover:mr-0 group-hover:visible group-hover:opacity-100">
+                <div class="z-50 min-w-32 overflow-hidden rounded-md border border-gray-200 bg-white p-1 shadow-md animate-in slide-in-from-left-1 w-48">
+                    <div class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 text-sm outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50">Kind</div>
+                    <div class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 text-sm outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50">Date Last Opened</div>
+                    <div class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 text-sm outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50">Date Added</div>
+                    <div class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 text-sm outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50">Date Modified</div>
+                    <div class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 text-sm outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50">Date Created</div>
+                    <div class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 text-sm outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50">Tags</div>
+                </div>
+            </div>
+        </div>
+        <div class="relative flex cursor-default select-none group items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 outline-hidden pl-8 data-disabled:opacity-50 data-disabled:pointer-events-none">
+            <span>Show View Options</span>
+            <span class="ml-auto text-xs tracking-widest text-neutral-400 group-hover:text-neutral-600">⌘R</span>
+        </div>
+    </div>
+</div>
+<script>
+function contextMenuComponent() {
+    return {
+        contextMenuOpen: false,
+        showBookmarks: true,
+        showFullUrl: false,
+        contextMenuPeople: 'adam',
+        contextMenuToggle(event) {
+            event.preventDefault();
+            const menu = this.$refs.contextmenu;
+            if (!menu) return;
+
+            menu.style.top = `${event.clientY}px`;
+            menu.style.left = `${event.clientX}px`;
+
+            if (menu.matches(':popover-open')) {
+                menu.hidePopover();
+            } else {
+                menu.showPopover();
+            }
+        }
+    };
+}
+</script>

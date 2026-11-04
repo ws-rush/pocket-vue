@@ -1,0 +1,9 @@
+{
+    "data" : {
+        "popovertarget=\"dropdown-menu\"" : "Native HTML attribute that opens and closes the dropdown menu without JavaScript."
+    },
+    "alert_notification" : {
+        "title" : "Native HTML Popover API",
+        "description" : "This element uses the Baseline HTML Popover API in the browser Top Layer. It uses native HTML triggers for opening, toggling, light-dismiss, and Escape dismissal across all modern browsers."
+    }
+}

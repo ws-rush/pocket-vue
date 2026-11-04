@@ -1,0 +1,5 @@
+{
+    "attributes": {
+        "name=\"radio-group\"": "Groups radio buttons together so only one item can be selected at a time."
+    }
+}

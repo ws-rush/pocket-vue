@@ -1,0 +1,37 @@
+<h1 v-scope="{
+    stagger: 0.02,
+    splitCharactersIntoSpans(element) {
+        let text = element.textContent.trim();
+        let modifiedHTML = [];
+        for (let i = 0; i < text.length; i++) {
+            if (text[i].trim()) {
+                modifiedHTML.push('<span class=\'inline-block animate-text-slide-up\' style=\'animation-delay: ' + (i * this.stagger).toFixed(2) + 's;\'>' + text[i] + '</span>');
+            } else {
+                modifiedHTML.push('<span>' + text[i] + '</span>');
+            }
+        }
+        element.innerHTML = modifiedHTML.join('');
+        element.classList.remove('invisible');
+    }
+}"
+@vue:mounted="splitCharactersIntoSpans($el)"
+class="invisible block pb-0.5 overflow-hidden text-3xl font-bold custom-font"
+>
+Pines UI Library
+</h1>
+
+<style>
+    @keyframes text-slide-up {
+        0% {
+            opacity: 0;
+            transform: translateY(50px) rotate(25deg);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) rotate(0deg);
+        }
+    }
+    .animate-text-slide-up {
+        animation: text-slide-up 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+</style>

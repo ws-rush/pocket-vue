@@ -1,0 +1,38 @@
+<div>
+    <button popovertarget="fullscreen-menu-preview" class="inline-flex justify-center items-center px-4 py-2 h-10 text-sm font-medium bg-white rounded-md border border-gray-200 transition-colors hover:bg-neutral-100 active:bg-white focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-neutral-200/60 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none">Preview</button>
+    <div id="fullscreen-menu-preview" popover="auto" class="fixed inset-0 m-0 z-99 w-screen h-screen max-w-none max-h-none p-0 border-0 bg-transparent transition-opacity duration-200 starting:opacity-0 opacity-100">
+
+        <div class="fixed inset-0 z-99 w-screen h-screen">
+            <!-- Blur Overlay -->
+            <div class="fixed inset-0 z-10 w-screen h-screen backdrop-blur-xs bg-white/70"></div>
+            <button popovertarget="fullscreen-menu-preview" popovertargetaction="hide" class="inline-flex fixed top-0 right-0 z-30 justify-center items-center px-4 py-2 mt-3 mr-3 h-10 text-xs font-medium bg-white rounded-md border border-gray-200 transition-colors hover:bg-neutral-100 active:bg-white focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-neutral-200/60 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none">Close Fullscreen Menu</button>
+            
+            <!-- Fullscreen Menu -->
+            <div v-scope="{ fullscreenMenu: false }" class="overflow-hidden fixed inset-0 z-20 w-screen h-screen" v-cloak>
+                <div :class="{ 'border-neutral-200/70' : !fullscreenMenu, 'border-transparent' : fullscreenMenu }" class="flex fixed z-20 flex-col justify-center items-center py-5 w-16 h-full text-black bg-white border-r transform">      
+                    <div class="relative w-6 h-5 transition duration-300 transform cursor-pointer group" @click="fullscreenMenu=!fullscreenMenu">
+                    <div :class="{ 'rotate-45 translate-y-[6px] duration-300' : fullscreenMenu, 'group-hover:-translate-y-0.5 duration-300' : !fullscreenMenu }" class="h-[3px] bg-black w-full transform transition ease-out"></div>
+                    <div :class="{ 'hidden' : fullscreenMenu }" class="h-[3px] bg-black w-full my-1"></div>
+                    <div :class="{ '-rotate-45 translate-y-[3px] duration-300' : fullscreenMenu, 'group-hover:translate-y-0.5 duration-300' : !fullscreenMenu }" class="h-[3px] bg-black w-full transform transition ease-out"></div>
+                    </div>
+                </div>
+                <div :class="{ '-translate-x-full' : !fullscreenMenu }" class="flex fixed inset-0 z-10 flex-col justify-center items-start py-10 pl-16 space-y-5 w-screen h-screen font-bold bg-white transition duration-300 transform ease">
+                    <svg onclick="window.location='#_'" preserveAspectRatio="xMinYMin meet" viewBox="0 0 56 18" class="pl-10 w-full h-full text-left uppercase cursor-pointer hover:text-blue-600">
+                        <text x="0" y="15" class="block w-full" text-anchor="start" fill="currentColor">Home</text>
+                    </svg>
+                    <svg onclick="window.location='#_'" preserveAspectRatio="xMinYMin meet" viewBox="0 0 56 18" class="pl-10 w-full h-full text-left uppercase cursor-pointer hover:text-blue-600">
+                        <text x="0" y="15" class="block w-full" fill="currentColor">Features</text>
+                    </svg>
+                    <svg onclick="window.location='#_'" preserveAspectRatio="xMinYMin meet" viewBox="0 0 56 18" class="pl-10 w-full h-full text-left uppercase cursor-pointer hover:text-blue-600">
+                        <text x="0" y="15" class="block w-full" fill="currentColor">Pricing</text>
+                    </svg>
+                    <svg onclick="window.location='#_'" preserveAspectRatio="xMinYMin meet" viewBox="0 0 56 18" class="pl-10 w-full h-full text-left uppercase cursor-pointer hover:text-blue-600">
+                        <text x="0" y="15" class="block w-full" fill="currentColor">About</text>
+                    </svg>
+                </div>
+            </div>
+            <!-- End Fullscreen Menu -->
+
+        </div>
+    </div>
+</div>

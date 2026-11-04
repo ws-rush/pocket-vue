@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "docs": "pnpm --filter @pocket-vue/docs",
-    "pocket-vue": "pnpm --filter pocket-vue"
+    "pocket-vue": "pnpm --filter pocket-vue",
+    "pines": "pnpm --filter pines"
   },
   "devDependencies": {
     "chalk": "^5.3.0",

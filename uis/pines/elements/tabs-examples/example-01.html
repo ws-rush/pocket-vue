@@ -1,0 +1,43 @@
+<div v-scope="{
+    tabSelected: 1,
+    tabButtonClicked(btn) {
+        this.tabSelected = Number(btn.dataset.tab);
+        this.tabRepositionMarker(btn);
+    },
+    tabRepositionMarker(btn) {
+        const marker = this.$refs.tabMarker;
+        if (!marker || !btn) return;
+        marker.style.width = btn.offsetWidth + 'px';
+        marker.style.height = btn.offsetHeight + 'px';
+        marker.style.left = btn.offsetLeft + 'px';
+    },
+    init() {
+        const btns = this.$refs.tabButtons;
+        if (btns && btns.firstElementChild) {
+            this.tabRepositionMarker(btns.firstElementChild);
+        }
+    }
+}" @vue:mounted="init" class="relative w-full max-w-sm">
+    
+    <div ref="tabButtons" class="relative inline-grid items-center justify-center w-full h-10 grid-cols-3 p-1 text-gray-500 bg-white border border-gray-100 rounded-lg select-none">
+        <button data-tab="1" @click="tabButtonClicked($event.currentTarget);" type="button" :class="{ 'bg-gray-100 text-gray-700' : tabSelected === 1 }" class="relative z-20 inline-flex items-center justify-center w-full h-8 px-3 text-sm font-medium transition-all rounded-md cursor-pointer whitespace-nowrap">Tab1</button>
+        <button data-tab="2" @click="tabButtonClicked($event.currentTarget);" type="button" :class="{ 'bg-gray-100 text-gray-700' : tabSelected === 2 }" class="relative z-20 inline-flex items-center justify-center w-full h-8 px-3 text-sm font-medium transition-all rounded-md cursor-pointer whitespace-nowrap">Tab2</button>
+        <button data-tab="3" @click="tabButtonClicked($event.currentTarget);" type="button" :class="{ 'bg-gray-100 text-gray-700' : tabSelected === 3 }" class="relative z-20 inline-flex items-center justify-center w-full h-8 px-3 text-sm font-medium transition-all rounded-md cursor-pointer whitespace-nowrap">Tab3</button>
+        <div ref="tabMarker" class="absolute left-0 z-10 w-1/2 h-full duration-300 ease-out" v-cloak><div class="w-full h-full bg-gray-100 rounded-md shadow-xs"></div></div>
+    </div>
+    <div class="relative flex items-center justify-center w-full p-5 mt-2 text-xs text-gray-400 border rounded-md content border-gray-200/70">
+        
+        <div v-show="tabSelected === 1" class="relative">
+            This is the content shown for Tab1
+        </div>
+
+        <div v-show="tabSelected === 2" class="relative" v-cloak>
+            And, this is the content for Tab2
+        </div>
+
+        <div v-show="tabSelected === 3" class="relative" v-cloak>
+            Finally, this is the content for Tab3
+        </div>
+
+    </div>
+</div>

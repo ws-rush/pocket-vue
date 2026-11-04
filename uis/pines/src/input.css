@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+
+
+/*
+  Tailwind v4.3 replaced the default sans stack with a longer one that
+  resolves to a different font on Linux and changes text metrics. Keep the
+  stack the site was built with (Tailwind 3.4) so rendering is unchanged.
+*/
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/*
+  In Tailwind v3, the default border color was `gray-200` (`#e5e7eb`).
+  In Tailwind v4, default border color changed to `currentColor` (which
+  caused elements using standalone `border` to render with black borders).
+  Restore the Tailwind v3 default border color across all elements.
+*/
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+
+/*
+  Container classes for each element live in data.json and src/*.js and are
+  applied at runtime, so they are listed explicitly to guarantee they are
+  always included in the build.
+*/
+@source './data.json';
+@source './elements/**/*.{html,json}';
+@source './getting-started/**/*.html';
+@source './src/*.{js,html}';

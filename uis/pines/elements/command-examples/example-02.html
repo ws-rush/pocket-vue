@@ -1,0 +1,182 @@
+<div class="relative z-50 w-auto h-auto">
+    <button popovertarget="command-palette" class="inline-flex justify-center items-center px-4 py-2 h-10 text-sm font-medium bg-white rounded-md border border-gray-200 transition-colors hover:bg-neutral-100 active:bg-white focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-neutral-200/60 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none">Open</button>
+    <div id="command-palette" popover="auto" class="fixed inset-0 m-auto w-full max-w-xl h-fit p-0 border-0 bg-transparent backdrop:transition-[display,overlay,background-color,backdrop-filter] backdrop:[transition-behavior:allow-discrete] backdrop:duration-300 backdrop:bg-transparent backdrop:backdrop-blur-none [&:popover-open]:backdrop:bg-black/40 [&:popover-open]:backdrop:backdrop-blur-xs starting:[&:popover-open]:backdrop:bg-transparent starting:[&:popover-open]:backdrop:backdrop-blur-none transition-[scale,opacity,display,overlay] [transition-behavior:allow-discrete] duration-300 ease-out opacity-0 scale-95 [&:popover-open]:opacity-100 [&:popover-open]:scale-100 starting:[&:popover-open]:opacity-0 starting:[&:popover-open]:scale-95">
+        <div 
+            v-scope="commandPaletteComponent(false)" @vue:mounted="init"
+            @keydown="onKeydown($event)"
+            class="flex min-h-[370px] justify-center w-full max-w-xl items-start relative">
+            <div class="box-border flex overflow-hidden flex-col w-full h-full rounded-md shadow-md drop-shadow-md backdrop-blur-xs bg-white/90">
+                <div class="flex items-center px-3 border-b border-gray-300">
+                    <svg class="mr-0 w-4 h-4 text-neutral-400 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+                    <input autofocus type="text" ref="commandInput" v-model="commandSearch" @input="onSearchInput()" class="flex px-2 py-3 w-full h-11 text-sm bg-transparent rounded-md border-0 outline-hidden focus:outline-hidden focus:ring-0 focus:border-0 placeholder:text-neutral-400 disabled:cursor-not-allowed disabled:opacity-50" placeholder="Type a command or search..." autocomplete="off" autocorrect="off" spellcheck="false">
+                </div>
+                <div ref="commandItemsList" class="max-h-[320px] overflow-y-auto overflow-x-hidden">
+                    <template v-for="(item, index) in commandItemsFiltered" :key="'item-' + index">
+        
+                        <div class="pb-1 space-y-1">
+                            <template v-if="commandShowCategory(item, index)">
+                                <div class="overflow-hidden px-1 text-gray-700">
+                                    <div class="px-2 py-1 my-1 text-xs font-medium text-neutral-500" v-text="commandCategoryCapitalize(item.category)"></div>
+                                </div>
+                            </template>
+                            
+                            <template v-if="(item.default && commandSearchIsEmpty()) || !commandSearchIsEmpty()">
+                                <div class="px-1">
+                                    <div :id="item.value + '-' + commandId" @click="commandItemSelected=item" @mousemove="commandItemActive=item" :class="{ 'bg-blue-600 text-white' : commandItemIsActive(item) }" class="relative flex cursor-default select-none items-center rounded-md px-2 py-1.5 text-sm outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50">
+                                        <span v-html="item.icon"></span>
+                                        <span v-text="item.title"></span>
+                                        <template v-if="item.right">
+                                            <span class="ml-auto text-xs tracking-widest text-muted-foreground" v-text="item.right"></span>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+        
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function commandPaletteComponent(filterDefaultOnly = true) {
+  const suggestions = [
+    {
+      title: 'Calendar',
+      value: 'calendar',
+      icon: "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='w-4 h-4 mr-2'><rect width='18' height='18' x='3' y='4' rx='2' ry='2'></rect><line x1='16' x2='16' y1='2' y2='6'></line><line x1='8' x2='8' y1='2' y2='6'></line><line x1='3' x2='21' y1='10' y2='10'></line></svg>",
+      default: true
+    },
+    {
+      title: 'Search Emoji',
+      value: 'emoji',
+      icon: "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='w-4 h-4 mr-2'><circle cx='12' cy='12' r='10'></circle><path d='M8 14s1.5 2 4 2 4-2 4-2'></path><line x1='9' x2='9.01' y1='9' y2='9'></line><line x1='15' x2='15.01' y1='9' y2='9'></line></svg>",
+      default: true
+    },
+    {
+      title: 'Calculator',
+      value: 'calculator',
+      icon: "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='w-4 h-4 mr-2'><rect width='16' height='20' x='4' y='2' rx='2'></rect><line x1='8' x2='16' y1='6' y2='6'></line><line x1='16' x2='16' y1='14' y2='18'></line><path d='M16 10h.01'></path><path d='M12 10h.01'></path><path d='M8 10h.01'></path><path d='M12 14h.01'></path><path d='M8 14h.01'></path><path d='M12 18h.01'></path><path d='M8 18h.01'></path></svg>",
+      default: filterDefaultOnly
+    }
+  ];
+
+  const settings = [
+    {
+      title: 'Profile',
+      value: 'profile',
+      icon: "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='w-4 h-4 mr-2'><path d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'></path><circle cx='12' cy='7' r='4'></circle></svg>",
+      right: '⌘P',
+      default: true
+    },
+    {
+      title: 'Billing',
+      value: 'billing',
+      icon: "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='w-4 h-4 mr-2'><rect width='20' height='14' x='2' y='5' rx='2'></rect><line x1='2' x2='22' y1='10' y2='10'></line></svg>",
+      right: '⌘B',
+      default: true
+    },
+    {
+      title: 'Settings',
+      value: 'settings',
+      icon: "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='w-4 h-4 mr-2'><path d='M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'></path><circle cx='12' cy='12' r='3'></circle></svg>",
+      right: '⌘S',
+      default: !filterDefaultOnly
+    },
+    {
+      title: 'Keyboard Settings',
+      value: 'keyboard-settings',
+      icon: "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='w-4 h-4 mr-2'><rect width='20' height='16' x='2' y='4' rx='2' ry='2'></rect><path d='M6 8h.001'></path><path d='M10 8h.001'></path><path d='M14 8h.001'></path><path d='M18 8h.001'></path><path d='M8 12h.001'></path><path d='M12 12h.001'></path><path d='M16 12h.001'></path><path d='M7 16h10'></path></svg>",
+      right: '⌘K',
+      default: false
+    }
+  ];
+
+  const items = [
+    ...suggestions.map(s => ({ ...s, category: 'suggestions' })),
+    ...settings.map(s => ({ ...s, category: 'settings' }))
+  ];
+
+  return {
+    commandItems: items,
+    commandItemActive: null,
+    commandItemSelected: null,
+    commandId: 'cmd-' + Math.random().toString(36).slice(2, 9),
+    commandSearch: '',
+    init() {
+      this.commandSearchItems();
+    },
+    get commandItemsFiltered() {
+      if (this.commandSearch.length > 0) {
+        const term = this.commandSearch.replace(/\*/g, '').toLowerCase();
+        return this.commandItems.filter(item => item.title.toLowerCase().startsWith(term));
+      }
+      return this.commandItems.filter(item => item.default);
+    },
+    commandSearchIsEmpty() {
+      return this.commandSearch.length === 0;
+    },
+    commandItemIsActive(item) {
+      return this.commandItemActive && this.commandItemActive.value === item.value;
+    },
+    commandItemActiveNext() {
+      const list = this.commandItemsFiltered;
+      const index = list.indexOf(this.commandItemActive);
+      if (index < list.length - 1) {
+        this.commandItemActive = list[index + 1];
+        this.commandScrollToActiveItem();
+      }
+    },
+    commandItemActivePrevious() {
+      const list = this.commandItemsFiltered;
+      const index = list.indexOf(this.commandItemActive);
+      if (index > 0) {
+        this.commandItemActive = list[index - 1];
+        this.commandScrollToActiveItem();
+      }
+    },
+    commandScrollToActiveItem() {
+      if (!this.commandItemActive || !this.$refs.commandItemsList) return;
+      const activeElement = document.getElementById(this.commandItemActive.value + '-' + this.commandId);
+      if (!activeElement) return;
+      const newScrollPos = (activeElement.offsetTop + activeElement.offsetHeight) - this.$refs.commandItemsList.offsetHeight;
+      if (newScrollPos > 0) {
+        this.$refs.commandItemsList.scrollTop = newScrollPos;
+      } else {
+        this.$refs.commandItemsList.scrollTop = 0;
+      }
+    },
+    commandSearchItems() {
+      const list = this.commandItemsFiltered;
+      this.commandItemActive = list[0] || null;
+      this.commandScrollToActiveItem();
+    },
+    onSearchInput() {
+      this.commandSearchItems();
+    },
+    commandShowCategory(item, index) {
+      if (index === 0) return true;
+      const list = this.commandItemsFiltered;
+      if (!list[index - 1]) return false;
+      return item.category !== list[index - 1].category;
+    },
+    commandCategoryCapitalize(string) {
+      if (!string) return '';
+      return string.charAt(0).toUpperCase() + string.slice(1);
+    },
+    onKeydown(event) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.commandItemActiveNext();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.commandItemActivePrevious();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        this.commandItemSelected = this.commandItemActive;
+      }
+    }
+  };
+}
+</script>

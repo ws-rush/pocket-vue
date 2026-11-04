@@ -1,0 +1,12 @@
+{
+    "data" : {
+        "popovertarget=\"fullscreen-modal\"" : "Native HTML attribute that toggles the full screen modal with zero JavaScript."
+    },
+    "alert_notification" : {
+        "title" : "Native Popover Top Layer",
+        "description" : "This element uses the native HTML popover API in the browser Top Layer. It requires zero JavaScript for opening, closing, light-dismiss, or escape handling."
+    },
+    "additional" : {
+        "description" : "<p>The first <code>&lt;button&gt;</code> element can be any button or element you choose as long as it has the <code>popovertarget=&#x22;fullscreen-modal&#x22;</code> attribute it will work the same and show the full screen modal when it is clicked.</p>"
+    }
+}
