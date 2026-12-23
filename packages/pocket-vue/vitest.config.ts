@@ -6,18 +6,15 @@ import { playwright } from '@vitest/browser-playwright'
 export default defineConfig({
   test: {
     browser: {
-      provider: playwright(),
+      provider: playwright({
+        launchOptions: {
+          executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+          args: ['--no-sandbox', '--disable-setuid-sandbox']
+        }
+      }),
       enabled: true,
-      instances: [
-        {
-          browser: 'chromium',
-          headless: true,
-          launch: {
-            executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || '/usr/bin/chromium',
-            args: ['--no-sandbox', '--disable-setuid-sandbox']
-          }
-        },
-      ],
+      headless: true,
+      instances: [{ browser: 'chromium' }],
     },
     globals: true,
     exclude: ['**/node_modules/**', '**/dist/**', '**/.stryker-tmp/**', '**/reports/**'],

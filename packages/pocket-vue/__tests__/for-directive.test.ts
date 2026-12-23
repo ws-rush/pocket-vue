@@ -19,6 +19,39 @@ describe("for directive", () => {
   });
 
   describe("v-for", () => {
+    it("renders template fragments when an initially empty list is populated", async () => {
+      container.innerHTML = `<template v-for="item in items" :key="item"><span>{{ item }}</span></template>`;
+      const app = createApp({ items: [] as string[] }).mount(container)!;
+      try {
+        app.scope.items = ["January", "February"];
+        await nextTick();
+        expect(Array.from(container.querySelectorAll("span"), (el) => el.textContent)).toEqual(["January", "February"]);
+      } finally {
+        app.unmount();
+      }
+    });
+
+    it("preserves multi-node fragment order and identity across reordering and removal", async () => {
+      container.innerHTML = `<template v-for="item in items" :key="item"><b>{{ item }}</b><i>{{ item }}</i></template>`;
+      const app = createApp({ items: ["a", "b", "c"] }).mount(container)!;
+      try {
+        const original = Array.from(container.children);
+        app.scope.items = ["c", "a", "b"];
+        await nextTick();
+        expect(Array.from(container.children)).toEqual([
+          original[4], original[5], original[0], original[1], original[2], original[3]
+        ]);
+        app.scope.items = ["b"];
+        await nextTick();
+        expect(Array.from(container.children)).toEqual([original[2], original[3]]);
+        app.scope.items = [];
+        await nextTick();
+        expect(container.children.length).toBe(0);
+      } finally {
+        app.unmount();
+      }
+    });
+
     it("should render list items", () => {
       container.innerHTML = `
         <div v-for="item in items" :key="item.id">

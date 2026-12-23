@@ -22,7 +22,7 @@ Most Alpine.js directives map directly to Vue directives.
 | `x-bind:class="obj"` | `v-bind:class="obj"` or `:class="obj"` | Binds dynamic attributes. |
 | `x-model="value"` | `v-model="value"` | Provides two-way input binding. |
 | `x-cloak` | `v-cloak` | Hides uncompiled templates before script execution. |
-| `x-ref="myRef"` | `ref="myRef"` | Registers element reference in `$refs`. |
+| `x-ref="myRef"` | `ref="'myRef'"` | An explicit string avoids collisions with browser globals. Use `:ref="name"` for a dynamic name. |
 | `x-effect="track()"` | `v-effect="track()"` | Runs reactive side effects. |
 | `x-init="setup()"` | `@vue:mounted="setup()"` | Executes code when element mounts to the DOM. |
 
@@ -30,11 +30,11 @@ Most Alpine.js directives map directly to Vue directives.
 
 ## Globals and magic properties
 
-Pocket Vue provides standard Vue properties that replace Alpine.js magic variables.
+Pocket Vue exposes the following helpers. They do not provide every Alpine magic property.
 
 | Alpine.js | Pocket Vue | Behavior |
 |---|---|---|
-| `$el` | `$el` | Returns the current root DOM element. |
+| `$el` | `$el` | The element whose directive expression is being evaluated. Pass it to a method with `init($el)`. |
 | `$refs` | `$refs` | Accesses elements marked with `ref`. |
 | `$nextTick(cb)` | `$nextTick(cb)` | Defers callback execution until after DOM updates. |
 | `$root` | `$root` | References the root element of the current scope. |
@@ -50,11 +50,13 @@ Alpine.js applications often rely on plugins to handle browser layout limitation
 * Six-line `x-transition` attributes to animate elements leaving `display: none`.
 * `@click.away` and `@keydown.escape.window` listeners to close popups.
 
-Modern browsers handle these tasks natively. You do not need plugins or complex transitions when you migrate to Pocket Vue.
+Choose browser APIs by behavior, not by appearance. Pocket Vue does not implement `x-teleport`, `x-trap`, `x-collapse`, or Alpine's transition directives.
 
-### Replace overlays and focus traps with Popover API
+### Use popovers for nonmodal overlays
 
-Use the HTML Popover API instead of `x-teleport` and `x-trap`.
+The HTML Popover API puts a menu in the top layer and provides light dismissal. It does not trap focus, make the rest of the page inert, or lock page scrolling. Do not replace a modal focus trap with a popover.
+
+For a modal, use a native `<dialog>` opened with `showModal()`. Check focus movement, Escape, focus return, and background scrolling against the original component. Add scroll locking explicitly if the original requires it.
 
 ```html
 <div v-scope="{ activeTab: 'account' }">
@@ -69,10 +71,7 @@ Use the HTML Popover API instead of `x-teleport` and `x-trap`.
 </div>
 ```
 
-The browser handles three behaviors automatically:
-1. Promotes the popover element to the top layer above all parent stacking contexts.
-2. Closes the popover on clicks outside or Escape key presses.
-3. Restores keyboard focus to the trigger button when closed.
+An automatic popover enters the top layer and closes on outside clicks or Escape. Focus return depends on how it was opened and where focus moved. Test the component's keyboard behavior rather than assuming modal semantics.
 
 ### Replace `x-transition` with discrete CSS transitions
 
@@ -89,7 +88,7 @@ Replace JavaScript-managed transitions with `@starting-style` and `transition-be
 </div>
 ```
 
-The browser compositor executes the animation on the GPU without JavaScript runtime overhead.
+Verify entry, exit, rapid toggles, and reduced-motion behavior in the browsers you support. A CSS transition does not automatically reproduce an Alpine transition or collapse animation.
 
 ---
 
@@ -99,7 +98,7 @@ Pay attention to the following behavioral differences during migration.
 
 ### 1. Boolean attribute bindings
 
-In Alpine.js, binding `:data-open="false"` removes the attribute. In Pocket Vue, passing boolean `false` sets `data-open="false"`.
+For a `data-*` attribute, Pocket Vue stringifies a non-null value, so `false` produces `data-open="false"`. Native Boolean properties such as `disabled` have different semantics. Preserve valid ARIA values such as `aria-expanded="false"`.
 
 CSS presence selectors such as `data-[open]:opacity-100` match any element with the attribute, even when its value is `"false"`.
 
@@ -119,17 +118,25 @@ Browsers create global window variables for elements with an `id`. If an element
 <div id="dropdown" ref="dropdown"></div>
 ```
 
-Pocket Vue's template evaluator may resolve the window global DOM element instead of the ref identifier. Use distinct values for `id` and `ref` attributes.
+Pocket Vue's template evaluator may resolve the window global DOM element instead of the ref identifier. Use an explicit literal such as `ref="'dropdown'"` for a fixed name. Use `:ref="refName"` with a declared string field for a dynamic name.
 
 ### 3. Keydown event handlers
 
-Pocket Vue does not bundle key alias modifiers such as `@keydown.escape` or `@keydown.down`.
+Literal key modifiers already work, including `.enter`, `.escape`, and `.arrow-down`. Alpine aliases such as `.esc`, `.down`, and `.space` are not mapped. `.window`, `.document`, `.outside`, and `.away` do not implement Alpine's listener targeting.
 
-Inspect `$event.key` directly inside methods or inline handlers:
+Use a literal key modifier for a single local action:
 
 ```html
-<input @keydown="if ($event.key === 'Escape') close()">
+<input @keydown.escape="close">
 ```
+
+Use a component method for typeahead or conditional keyboard handling. Currently, `.prevent` on a keyboard listener without a key modifier also filters out ordinary keys. Call `event.preventDefault()` inside the method when needed.
+
+### 4. Own browser resources per instance
+
+Declare listener and timer handles in the object returned by each scope factory. Assignments to undeclared fields can reach a parent scope. Acquire resources in `@vue:mounted="init($el)"` and release them in `@vue:unmounted="destroy"`. A custom directive can return a cleanup function instead.
+
+Keep DOM access and other browser operations in trusted component methods. Expression validation is not a security sandbox, and templates must not contain untrusted code.
 
 ---
 
@@ -179,4 +186,6 @@ Here is a dropdown component before and after migration.
 </div>
 ```
 
-The migrated component deletes the teleport template, the focus-trap plugin, and manual escape listeners. The browser handles stacking and focus natively.
+This version is a nonmodal dropdown. It uses the browser's top layer and light dismissal. It intentionally does not retain the original `x-trap.inert.noscroll` contract. If that contract is required, use a modal dialog and verify focus and scrolling instead.
+
+The Pines API opportunity register at `uis/pines/POCKET_VUE_ISSUES.md` tracks gaps separately from component-specific fixes.

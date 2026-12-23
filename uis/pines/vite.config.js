@@ -1,9 +1,19 @@
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
+import { cpSync } from 'node:fs'
+import { resolve } from 'node:path'
 
-// Use relative asset paths so the built site works when hosted
-// from any directory (the library is served as static files).
 export default defineConfig({
   base: './',
-  plugins: [tailwindcss()],
+  plugins: [
+    tailwindcss(),
+    {
+      name: 'pines-content',
+      writeBundle({ dir }) {
+        for (const path of ['data.json', 'elements', 'getting-started', 'cover.jpg']) {
+          cpSync(new URL(path, import.meta.url), resolve(dir, path), { recursive: true })
+        }
+      }
+    }
+  ]
 })

@@ -1,81 +1,85 @@
 # Contributing to pocket-vue
 
-Thank you for your interest in contributing! This guide will help you get started.
+## Set up development
 
-## Development Setup
-
-```bash
-# Install dependencies
-pnpm install
-
-# Start dev server
-pnpm dev
-
-# Run tests (watch mode)
-pnpm test
-
-# Run tests once
-pnpm test:once
-
-# Type check
-pnpm typecheck
-
-# Build
-pnpm build
-```
-
-## Pull Request Process
-
-1. **Fork** the repository and create your branch from `main`.
-2. **Make your changes** and ensure tests pass (`pnpm test:once`).
-3. **Run the type checker** (`pnpm typecheck`).
-4. **Commit** your changes using [conventional commits](https://www.conventionalcommits.org/):
-   - `feat:` for new features
-   - `fix:` for bug fixes
-   - `docs:` for documentation changes
-   - `chore:` for maintenance tasks
-5. **Open a Pull Request** with a clear description of the change.
-
-## Publishing a Release
-
-Releases are published automatically to npm when a `v*` tag is pushed to GitHub.
-
-### Using the release script (recommended)
+Use Node.js 22 and pnpm 10.10.0. Run these commands from the repository root.
 
 ```bash
-pnpm release
+pnpm install --frozen-lockfile
+pnpm pocket-vue exec playwright install chromium
 ```
 
-This will:
+On Linux, use `pnpm pocket-vue exec playwright install --with-deps chromium` if browser system dependencies are missing.
 
-1. Prompt you to select a version increment (`patch`, `minor`, or `major`)
-2. Build the package
-3. Generate the changelog
-4. Commit the version bump and changelog
-5. Create a git tag (`vX.Y.Z`)
-6. Push the tag — this triggers the GitHub Action that publishes to npm
-
-### Publishing manually
-
-If you need to publish without the release script:
+Use Playwright's managed Chromium by default. To use an installed browser instead, set its executable path for the test command.
 
 ```bash
-# Update the version in package.json
-npm version patch  # or minor / major
-
-# Push the tag to trigger the CI publish
-git push origin --tags
+PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm pocket-vue test:once
 ```
 
-The GitHub Action (`.github/workflows/npm-publish.yml`) will install dependencies, build, and run `pnpm publish --no-git-checks --access public` using the `NPM_TOKEN` repository secret.
+Start the development server for the package you are changing.
 
-## Reporting Issues
+```bash
+pnpm pocket-vue dev
+pnpm docs:dev
+pnpm pines dev
+```
 
-- Use [GitHub Discussions](https://github.com/ws-rush/pocket-vue/discussions) for questions and bug reports.
-- Include a minimal reproduction when reporting bugs.
+## Verify changes
 
-## Code Style
+Run the core checks before opening a pull request.
 
-- TypeScript is used throughout the project.
-- Follow the existing code style and conventions.
-- Keep changes focused and minimal.
+```bash
+pnpm pocket-vue typecheck
+pnpm pocket-vue test:once
+pnpm pocket-vue test:release
+pnpm pocket-vue build
+```
+
+Use `pnpm pocket-vue test` for watch mode. The release-tooling tests use Node.js, temporary directories, and command shims. They do not publish or use network credentials.
+
+For Pines changes, build the deployed site and test that output.
+
+```bash
+pnpm pines build
+pnpm pines test
+```
+
+Commit focused changes with [conventional commits](https://www.conventionalcommits.org/), such as `feat:`, `fix:`, `docs:`, or `chore:`. Open a pull request with a description of the change and the checks you ran.
+
+## Prepare a release
+
+Only the tag-triggered `.github/workflows/npm-publish.yml` workflow publishes to npm. Do not run `npm publish` or `pnpm publish` locally.
+
+Preview a release without writes or subprocesses. Replace the example with a version newer than `packages/pocket-vue/package.json`.
+
+```bash
+pnpm pocket-vue release --version 1.2.2 --dry-run
+```
+
+The preview lists the same steps that execution uses. It does not build, generate a changelog, commit, tag, push, or publish.
+
+Start the interactive release from a clean working tree, including staged and untracked files.
+
+```bash
+pnpm pocket-vue release
+```
+
+1. Select a patch, minor, major, or custom version, and confirm the release.
+2. The script updates `packages/pocket-vue/package.json`, builds the package, and generates the root `CHANGELOG.md`.
+3. Review the changelog and confirm the second prompt.
+4. The script commits the version and changelog, creates `v<version>`, pushes the branch, and pushes the tag.
+
+To execute without prompts, pass `--version <new-semver>` without `--dry-run`. This command writes files, commits, tags, and pushes. It never publishes locally.
+
+A failed command stops the release and returns a nonzero exit code. Earlier file updates remain for inspection. Inspect and resolve those changes before retrying. If you decline the changelog prompt, the generated files also remain uncommitted.
+
+The tag workflow checks that the tag matches the package version. It installs dependencies with pnpm 10.10.0 on Node.js 22, runs release-tooling tests, type checks, browser tests, and a build before publishing with the `NPM_TOKEN` repository secret. The package's `prepack` script copies the root changelog into the package so that npm includes the release notes with `README.md`, `LICENSE`, and `dist`.
+
+## Report issues
+
+Use [GitHub Discussions](https://github.com/ws-rush/pocket-vue/discussions) for questions and bug reports. Include a minimal reproduction for bugs.
+
+## Code style
+
+Use TypeScript for library code and follow the existing style. Keep changes focused on the problem you are solving.

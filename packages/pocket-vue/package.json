@@ -30,7 +30,9 @@
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
     "typecheck": "tsc --noEmit",
-    "release": "node scripts/release.cjs"
+    "release": "node scripts/release.cjs",
+    "test:release": "node --test scripts/release.test.node.cjs",
+    "prepack": "node scripts/prepare-package.mjs"
   },
   "repository": {
     "type": "git",

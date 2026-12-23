@@ -60,9 +60,8 @@ export class Block {
           if (node === this.end) break
           node = node.nextSibling
         }
-        // Insert them in reverse order to maintain visual order
-        for (let i = nodesToMove.length - 1; i >= 0; i--) {
-          parent.insertBefore(nodesToMove[i], anchor)
+        for (const node of nodesToMove) {
+          parent.insertBefore(node, anchor)
         }
       } else {
         this.start = new Text('')

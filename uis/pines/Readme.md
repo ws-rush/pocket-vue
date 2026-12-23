@@ -1,34 +1,56 @@
-# Pines UI Library for Pocket Vue
+# Pines UI for Pocket Vue
 
-<img src="cover.jpg" alt="Pines UI Cover" />
+<img src="cover.jpg" alt="Pines UI cover" />
 
-Pines UI is an open-source component library adapted for Pocket Vue.
+This directory adapts [DevDojo Pines](https://github.com/thedevdojo/pines) to [Pocket Vue](../../packages/pocket-vue).
 
-Originally built by <a href="https://devdojo.com/pines" target="_blank">DevDojo</a> for Alpine.js, this fork modernizes the components for Pocket Vue and modern HTML and CSS standards.
+## Run the site
 
-## Development in the monorepo
-
-To start the development server from the repository root:
+Run these commands from the repository root:
 
 ```bash
+pnpm install --frozen-lockfile
+pnpm pocket-vue build
 pnpm pines dev
 ```
 
-To build the static site:
+Pines imports the workspace library's built distribution. Rebuild `pocket-vue` after changing its source.
+
+## Build the deployed site
 
 ```bash
 pnpm pines build
+pnpm pines preview
 ```
 
-The build output is saved to `dist/`.
+The output in `uis/pines/dist/` includes the compiled assets, catalog, and unchanged component and onboarding fragments. The existing loader fetches those fragments, executes their scripts, and mounts them with `createApp()`.
 
-## Architecture
+Tailwind CSS 4 compiles the styles. Native browser APIs provide some overlay behavior. A popover is not a modal focus trap.
 
-* **Reactivity**: [pocket-vue](file:///home/rush/Projects/pocket-vue/packages/pocket-vue) manages dynamic client state.
-* **Styling**: Tailwind CSS v4 provides utility classes.
-* **Modern standards**: Overlays use the HTML Popover API, and animations use discrete CSS transitions and keyframes.
-* **Editor**: Monaco Editor provides interactive code previews on the reference site.
+## Run browser checks
+
+Install Playwright's managed Chromium once:
+
+```bash
+pnpm pocket-vue exec playwright install chromium
+pnpm pines build
+pnpm pines test
+```
+
+To use system Chromium instead:
+
+```bash
+PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm pines test
+```
+
+The suite opens the production build at desktop and mobile widths. It checks named interaction cases and visibility guards. PR CI runs the interaction and visibility tests after the builds. Separate verifier tests reject hidden, transparent, and offscreen components, even when site chrome remains visible.
+
+Reports and browser diagnostics go to `uis/pines/test-results/`. Missing images and failed browser operations remain failures.
+
+## Record API opportunities
+
+Use existing Pocket Vue scopes, directives, and lifecycle hooks before adding component helpers. Declare resource handles per instance and dispose them at unmount. Record library defects and optional API improvements in [POCKET_VUE_ISSUES.md](POCKET_VUE_ISSUES.md), with affected components, evidence, and the required contract.
 
 ## License
 
-Pines UI Library is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Pines is available under the [MIT license](LICENSE.md). DevDojo created the original Alpine library.

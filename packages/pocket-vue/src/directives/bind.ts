@@ -23,7 +23,7 @@ export const bind: Directive<Element> = ({
   // Record static class in metadata instead of on element
   if (arg === "class") {
     const metadata = getElementMetadata(el)
-    metadata.originalClass = el.className
+    metadata.originalClass = el.getAttribute('class') || ''
   }
 
   effect(() => {

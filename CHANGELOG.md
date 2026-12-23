@@ -1,3 +1,20 @@
+## Unreleased
+
+### Fixed
+
+- Render template `v-for` fragments when an initially empty list gains items.
+- Preserve fragment node order and identity when keyed lists move or remove items.
+- Preserve static SVG classes when dynamic class bindings change.
+- Pass browser launch settings through the Playwright provider supported by Vitest 4.
+- Include the catalog and fetched HTML fragments in the Pines production build.
+
+### Development
+
+- Restore root workspace commands and add pull-request verification.
+- Keep npm publication in the tag workflow and add a side-effect-free release preview.
+- Include the root changelog in the published package.
+- Add browser checks for Pines fragments, interactions, and copied onboarding examples.
+
 ## [1.2.1](https://github.com/ws-rush/pocket-vue/compare/v0.0.4...v1.2.1) (2026-05-02)
 
 ## [0.0.4](https://github.com/ws-rush/pocket-vue/compare/v0.0.3...v0.0.4) (2026-02-22)

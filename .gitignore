@@ -12,3 +12,5 @@ AGENTS.md
 .stryker-tmp/
 reports/
 decision.tsv
+**/test-results/
+**/playwright-report/

@@ -17,6 +17,24 @@ describe("bind directive", () => {
   });
 
   describe("v-bind", () => {
+    it("preserves static SVG classes while toggling a dynamic class", async () => {
+      container.innerHTML = `<svg class="w-4 h-4" :class="{ 'rotate-180': expanded }"></svg>`;
+      const app = createApp({ expanded: false });
+      app.mount(container);
+      try {
+        const svg = container.querySelector("svg")!;
+        expect(svg.getAttribute("class")).toBe("w-4 h-4");
+        app.scope.expanded = true;
+        await nextTick();
+        expect(svg.getAttribute("class")).toBe("w-4 h-4 rotate-180");
+        app.scope.expanded = false;
+        await nextTick();
+        expect(svg.getAttribute("class")).toBe("w-4 h-4");
+      } finally {
+        app.unmount();
+      }
+    });
+
     it("should bind attribute", () => {
       container.innerHTML = '<div v-bind:id="dynamicId"></div>';
       const app = createApp({ dynamicId: "test-id" });

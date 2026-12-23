@@ -1,0 +1,28 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter pocket-vue exec playwright install --with-deps chromium
+      - run: pnpm typecheck
+      - run: pnpm test:once
+      - run: pnpm pocket-vue test:release
+      - run: pnpm build
+      - name: Verify Pines behavior and visibility checks
+        run: pnpm pines test tests/interactions.spec.mjs tests/harness.spec.mjs

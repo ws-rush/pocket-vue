@@ -31,7 +31,7 @@
   applied at runtime, so they are listed explicitly to guarantee they are
   always included in the build.
 */
-@source './data.json';
-@source './elements/**/*.{html,json}';
-@source './getting-started/**/*.html';
-@source './src/*.{js,html}';
+@source '../data.json';
+@source '../elements/**/*.{html,json}';
+@source '../getting-started/**/*.html';
+@source './*.{js,html}';

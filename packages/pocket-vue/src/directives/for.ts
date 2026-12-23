@@ -64,8 +64,8 @@ const positionBlocks = (
     const block = newBlocks[i]
     const nextBlock = newBlocks[i + 1]
     const expectedNextEl = nextBlock ? nextBlock.el : anchor
-    const blockEnd = block.isFragment ? block.end! : block.el
-    const actualNextEl = blockEnd.nextSibling
+    const blockEnd = block.isFragment ? block.end : block.el
+    const actualNextEl = blockEnd?.nextSibling
 
     if (actualNextEl !== expectedNextEl) {
       block.insert(parent, expectedNextEl)

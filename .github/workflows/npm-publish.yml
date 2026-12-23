@@ -5,27 +5,54 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: read
+
 jobs:
   publish:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 10.10.0
 
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: "pnpm"
           registry-url: "https://registry.npmjs.org"
 
+      - name: Validate tag version
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const { version } = JSON.parse(readFileSync("packages/pocket-vue/package.json", "utf8"));
+            if (process.env.GITHUB_REF_NAME !== `v${version}`) {
+              throw new Error(`Tag ${process.env.GITHUB_REF_NAME} does not match package version ${version}`);
+            }
+          '
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Verify release tooling
+        run: pnpm pocket-vue test:release
+
+      - name: Type check
+        run: pnpm pocket-vue typecheck
+
+      - name: Install Chromium
+        run: pnpm pocket-vue exec playwright install --with-deps chromium
+
+      - name: Test
+        run: pnpm pocket-vue test:once
 
       - name: Build
         run: pnpm pocket-vue build

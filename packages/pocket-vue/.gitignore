@@ -6,3 +6,5 @@ reports/
 decision.tsv
 .fallow/
 coverage/
+__tests__/__screenshots__/
+/CHANGELOG.md
