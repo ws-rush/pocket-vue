@@ -196,15 +196,6 @@ describe("app", () => {
       expect(app.directive("test")).toBe(directive);
     });
 
-    it("should return directive when getting", () => {
-      const app = createApp();
-      const directive = vi.fn();
-
-      app.directive("test", directive);
-
-      expect(app.directive("test")).toBe(directive);
-    });
-
     it("should be chainable", () => {
       const app = createApp();
       const directive = vi.fn();

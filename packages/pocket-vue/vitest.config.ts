@@ -18,7 +18,6 @@ export default defineConfig({
     },
     globals: true,
     exclude: ['**/node_modules/**', '**/dist/**', '**/.stryker-tmp/**', '**/reports/**'],
-    setupFiles: ['./src/test/setup.ts'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

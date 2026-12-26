@@ -394,7 +394,7 @@ describe("for directive", () => {
       }
     });
 
-    it("should handle null/undefined array", () => {
+    it("should handle null/undefined array", async () => {
       container.innerHTML = `
     <div v-for="item in items" :key="item">
     {{ item }}
@@ -411,7 +411,8 @@ describe("for directive", () => {
 
       // Set to undefined
       app.scope.items = undefined;
-      expect(divs.length).toBe(0);
+      await nextTick();
+      expect(container.querySelectorAll("div").length).toBe(0);
     });
 
     it("should handle array destructuring", () => {

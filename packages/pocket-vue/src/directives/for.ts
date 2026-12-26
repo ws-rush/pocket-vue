@@ -2,6 +2,7 @@ import { isArray, isObject } from '@vue/shared'
 import { Block } from '../block'
 import { evaluate } from '../eval'
 import { Context, createScopedContext } from '../context'
+import { inFor, setInFor, setForRefs, forRefs } from '../walkState'
 import { DIRECTIVE_PATTERNS } from '../utils'
 
 // Use centralized regex patterns
@@ -217,13 +218,24 @@ export const _for = (el: Element, exp: string, ctx: Context) => {
   }
 
   ctx.effect(() => {
-    const source = evaluate(ctx.scope, parsed.sourceExp, el)
-    childCtxs = createChildContexts(source, ctx, el, parsed)
-    if (!mounted) {
-      blocks = childCtxs.map(mountBlock)
-      mounted = true
-    } else {
-      blocks = updateBlocks(childCtxs, blocks, anchor, parent, el)
+    // mark refs walked for item blocks as v-for refs (Vue 3 array semantics
+    // on the owning template's $refs)
+    const prevInFor = inFor
+    const prevForRefs = forRefs
+    setInFor(true)
+    setForRefs(ctx.scope.$refs)
+    try {
+      const source = evaluate(ctx.scope, parsed.sourceExp, el)
+      childCtxs = createChildContexts(source, ctx, el, parsed)
+      if (!mounted) {
+        blocks = childCtxs.map(mountBlock)
+        mounted = true
+      } else {
+        blocks = updateBlocks(childCtxs, blocks, anchor, parent, el)
+      }
+    } finally {
+      setInFor(prevInFor)
+      setForRefs(prevForRefs)
     }
   })
 

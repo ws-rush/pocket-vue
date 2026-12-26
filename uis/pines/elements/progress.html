@@ -5,16 +5,19 @@
 </div>
 <script>
 function progressComponent() {
+    // instance-local handle, cleared on unmount by the disposer from init
+    let progressInterval;
     return {
         progress: 0,
-        progressInterval: null,
         init() {
-            this.progressInterval = setInterval(() => {
+            progressInterval = setInterval(() => {
                 this.progress = this.progress + 1;
                 if (this.progress >= 100) {
-                    clearInterval(this.progressInterval);
+                    clearInterval(progressInterval);
                 }
             }, 100);
+            // returned from the mounted hook: runs on unmount
+            return () => clearInterval(progressInterval);
         }
     };
 }

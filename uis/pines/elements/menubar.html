@@ -12,8 +12,8 @@
                         File
                     </button>
                     <div 
-                        :data-open="(menuBarOpen && menuBarMenu=='file') || null" 
-                        class="absolute top-0 z-50 min-w-32 text-neutral-800 rounded-md border border-neutral-200/70 bg-white mt-10 text-sm p-1 shadow-md w-48 -translate-x-0.5 transition-all duration-100 ease-linear -translate-y-1 opacity-0 pointer-events-none data-[open]:translate-y-0 data-[open]:opacity-100 data-[open]:pointer-events-auto"
+                        :data-open="menuBarOpen && menuBarMenu=='file'" 
+                        class="absolute top-0 z-50 min-w-32 text-neutral-800 rounded-md border border-neutral-200/70 bg-white mt-10 text-sm p-1 shadow-md w-48 -translate-x-0.5 transition-all duration-100 ease-linear -translate-y-1 opacity-0 pointer-events-none data-[open=true]:translate-y-0 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto"
                         v-cloak>
 
                         <button @click="menuBarOpen=false" class="relative flex justify-between w-full cursor-default select-none group items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 hover:text-neutral-900 outline-hidden data-disabled:opacity-50 data-disabled:pointer-events-none">
@@ -57,8 +57,8 @@
                         Edit
                     </button>
                     <div 
-                        :data-open="(menuBarOpen && menuBarMenu=='edit') || null" 
-                        class="absolute top-0 z-50 min-w-32 text-neutral-800 rounded-md border border-neutral-200/70 bg-white mt-10 text-sm p-1 shadow-md w-48 -translate-x-0.5 transition-all duration-100 ease-linear -translate-y-1 opacity-0 pointer-events-none data-[open]:translate-y-0 data-[open]:opacity-100 data-[open]:pointer-events-auto"
+                        :data-open="menuBarOpen && menuBarMenu=='edit'" 
+                        class="absolute top-0 z-50 min-w-32 text-neutral-800 rounded-md border border-neutral-200/70 bg-white mt-10 text-sm p-1 shadow-md w-48 -translate-x-0.5 transition-all duration-100 ease-linear -translate-y-1 opacity-0 pointer-events-none data-[open=true]:translate-y-0 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto"
                         v-cloak>
 
                         <button @click="menuBarOpen=false" class="relative flex justify-between w-full cursor-default select-none group items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 hover:text-neutral-900 outline-hidden data-disabled:opacity-50 data-disabled:pointer-events-none">
@@ -105,8 +105,8 @@
                         View
                     </button>
                     <div 
-                        :data-open="(menuBarOpen && menuBarMenu=='view') || null" 
-                        class="absolute top-0 z-50 min-w-60 text-neutral-800 rounded-md border border-neutral-200/70 bg-white mt-10 text-sm p-1 shadow-md w-48 -translate-x-0.5 transition-all duration-100 ease-linear -translate-y-1 opacity-0 pointer-events-none data-[open]:translate-y-0 data-[open]:opacity-100 data-[open]:pointer-events-auto"
+                        :data-open="menuBarOpen && menuBarMenu=='view'" 
+                        class="absolute top-0 z-50 min-w-60 text-neutral-800 rounded-md border border-neutral-200/70 bg-white mt-10 text-sm p-1 shadow-md w-48 -translate-x-0.5 transition-all duration-100 ease-linear -translate-y-1 opacity-0 pointer-events-none data-[open=true]:translate-y-0 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto"
                         v-cloak>
 
                         <button @click="menuBarOpen=false; alwaysShowBookmarks=!alwaysShowBookmarks;" class="relative flex justify-between w-full pl-8 cursor-default select-none group items-center rounded-sm px-2 py-1.5 hover:bg-neutral-100 hover:text-neutral-900 outline-hidden data-disabled:opacity-50 data-disabled:pointer-events-none">
@@ -144,8 +144,8 @@
                         Profiles
                     </button>
                     <div 
-                        :data-open="(menuBarOpen && menuBarMenu=='profiles') || null" 
-                        class="absolute top-0 z-50 min-w-32 text-neutral-800 rounded-md border border-neutral-200/70 bg-white mt-10 text-sm p-1 shadow-md w-48 -translate-x-0.5 transition-all duration-100 ease-linear -translate-y-1 opacity-0 pointer-events-none data-[open]:translate-y-0 data-[open]:opacity-100 data-[open]:pointer-events-auto"
+                        :data-open="menuBarOpen && menuBarMenu=='profiles'" 
+                        class="absolute top-0 z-50 min-w-32 text-neutral-800 rounded-md border border-neutral-200/70 bg-white mt-10 text-sm p-1 shadow-md w-48 -translate-x-0.5 transition-all duration-100 ease-linear -translate-y-1 opacity-0 pointer-events-none data-[open=true]:translate-y-0 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto"
                         v-cloak>
 
                         <div class="relative w-full">
@@ -183,12 +183,15 @@ function menubarComponent() {
         alwaysShowBookmarks: true,
         alwaysShowFullURL: false,
         init() {
+            const ac = new AbortController();
             window.addEventListener('click', (e) => {
                 if (this.$root && !this.$root.contains(e.target)) {
                     this.menuBarOpen = false;
                     this.menuBarMenu = '';
                 }
-            });
+            }, { signal: ac.signal });
+            // returned from the mounted hook: runs on unmount
+            return () => ac.abort();
         }
     };
 }

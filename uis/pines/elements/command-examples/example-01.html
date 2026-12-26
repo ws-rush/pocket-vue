@@ -4,7 +4,7 @@
     <div class="flex flex-col w-full h-full overflow-hidden bg-white border border-gray-200 rounded-lg shadow-md">
         <div class="flex items-center px-3 border-b border-gray-200">
             <svg class="w-4 h-4 mr-0 text-neutral-400 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-            <input type="text" ref="commandInput" v-model="commandSearch" @input="onSearchInput()" class="flex w-full px-2 py-3 text-sm bg-transparent border-0 rounded-md outline-hidden focus:outline-hidden focus:ring-0 focus:border-0 placeholder:text-neutral-400 h-11 disabled:cursor-not-allowed disabled:opacity-50" placeholder="Type a command or search..." autocomplete="off" autocorrect="off" spellcheck="false">
+            <input type="text" v-model="commandSearch" @input="onSearchInput()" class="flex w-full px-2 py-3 text-sm bg-transparent border-0 rounded-md outline-hidden focus:outline-hidden focus:ring-0 focus:border-0 placeholder:text-neutral-400 h-11 disabled:cursor-not-allowed disabled:opacity-50" placeholder="Type a command or search..." autocomplete="off" autocorrect="off" spellcheck="false">
         </div>
         <div ref="commandItemsList" class="max-h-[320px] overflow-y-auto overflow-x-hidden">
             <template v-for="(item, index) in commandItemsFiltered" :key="'item-' + index">

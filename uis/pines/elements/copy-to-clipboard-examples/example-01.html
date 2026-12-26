@@ -1,5 +1,8 @@
-<div v-scope="copyToClipboardComponent()" class="relative z-20 flex items-center">
-    <div :data-open="copyNotification || null" class="absolute left-0 transition-all duration-300 ease-in opacity-0 translate-x-2 pointer-events-none data-[open]:duration-300 data-[open]:ease-out data-[open]:opacity-100 data-[open]:translate-x-0 data-[open]:pointer-events-auto" v-cloak>
+<div v-scope="copyToClipboardComponent()"
+    :class="{ 'animate-tick [animation-duration:3s] motion-reduce:[animation-duration:0.01ms]!': copyNotification }"
+    @animationend="copyNotification = false"
+    class="relative z-20 flex items-center">
+    <div :data-open="copyNotification" class="absolute left-0 transition-all duration-300 ease-in opacity-0 translate-x-2 pointer-events-none data-[open=true]:duration-300 data-[open=true]:ease-out data-[open=true]:opacity-100 data-[open=true]:translate-x-0 data-[open=true]:pointer-events-auto" v-cloak>
         <div class="px-3 h-7 -ml-1.5 items-center flex text-xs bg-green-500 border-r border-green-500 -translate-x-full text-white rounded-sm">
             <span>Copied!</span>
             <div class="absolute right-0 inline-block h-full -mt-px overflow-hidden translate-x-3 -translate-y-2 top-1/2">
@@ -21,10 +24,10 @@ function copyToClipboardComponent() {
             if (navigator && navigator.clipboard) {
                 navigator.clipboard.writeText(content);
             }
+            // the 3-second auto-revert is a CSS clock on the root (the
+            // copy-clock animation); animationend resets the state, so there
+            // are no timers, no disposers, and no mounted hook at all
             this.copyNotification = true;
-            setTimeout(() => {
-                this.copyNotification = false;
-            }, 3000);
         }
     };
 }

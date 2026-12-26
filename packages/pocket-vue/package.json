@@ -60,6 +60,7 @@
     "@vitest/browser-playwright": "^4.0.2",
     "@vitest/coverage-v8": "^4.0.2",
     "playwright": "^1.56.1",
+    "terser": "^5.51.4",
     "typescript": "^5.9.2",
     "vite": "^7.1.7",
     "vitest": "^4.0.2"

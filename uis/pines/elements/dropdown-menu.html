@@ -114,14 +114,17 @@ function dropdownMenuComponent() {
         },
         init() {
             this.positionDropdown();
-            this._resizeHandler = () => {
+            const ac = new AbortController();
+            const onMove = () => {
                 if (this.$refs.dropdown && this.$refs.dropdown.matches(':popover-open')) {
                     this.positionDropdown();
                 }
             };
-            window.addEventListener('resize', this._resizeHandler);
-            window.addEventListener('scroll', this._resizeHandler, true);
-        }
+            window.addEventListener('resize', onMove, { signal: ac.signal });
+            window.addEventListener('scroll', onMove, { capture: true, signal: ac.signal });
+            // returned from the mounted hook: runs on unmount
+            return () => ac.abort();
+        },
     };
 }
 </script>

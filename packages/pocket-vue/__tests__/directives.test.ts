@@ -25,7 +25,9 @@ describe("directives", () => {
       expect(builtInDirectives.html).toBeDefined();
       expect(builtInDirectives.model).toBeDefined();
       expect(builtInDirectives.effect).toBeDefined();
-      expect(builtInDirectives.ref).toBeDefined();
+      // `ref` is intentionally absent from the registry: Vue 3 has no v-ref
+      // directive, and dynamic refs arrive via the :ref bind conversion
+      expect(builtInDirectives.ref).toBeUndefined();
     });
   });
 
@@ -231,106 +233,6 @@ describe("directives", () => {
   });
 
 
-  describe("v-ref", () => {
-    it("should register element in $refs", () => {
-      container.innerHTML = '<div v-ref="myRef"></div>';
-
-      const app = createApp({});
-      app.mount(container);
-
-      expect(app.scope.$refs.myRef).toBeTruthy();
-      expect(app.scope.$refs.myRef.tagName).toBe("DIV");
-    });
-
-    it("should update ref when expression changes", async () => {
-      container.innerHTML = '<div v-ref="refName"></div>';
-
-      const app = createApp({ refName: "firstRef" });
-      app.mount(container);
-
-      expect(app.scope.$refs.firstRef).toBeTruthy();
-      expect(app.scope.$refs.firstRef.tagName).toBe("DIV");
-
-      // Change ref name
-      app.scope.refName = "secondRef";
-      await nextTick();
-      expect(app.scope.$refs.firstRef).toBeUndefined();
-      expect(app.scope.$refs.secondRef).toBeTruthy();
-    });
-
-    it("should cleanup old ref when ref changes", async () => {
-      container.innerHTML = '<div v-ref="refName"></div>';
-
-      const app = createApp({ refName: "firstRef" });
-      app.mount(container);
-
-      const element = app.scope.$refs.firstRef;
-      expect(element).toBeTruthy();
-
-      // Change ref name
-      app.scope.refName = "secondRef";
-      await nextTick();
-
-      // Old ref should be cleaned up
-      expect(app.scope.$refs.firstRef).toBeUndefined();
-      // New ref should be set
-      expect(app.scope.$refs.secondRef).toBe(element);
-    });
-
-    it("should cleanup ref on unmount", () => {
-      container.innerHTML = '<div v-ref="myRef"></div>';
-
-      const app = createApp({});
-      app.mount(container);
-
-      const element = app.scope.$refs.myRef;
-      expect(element).toBeTruthy();
-
-      // Unmount the app
-      app.unmount();
-
-      // Ref should be cleaned up
-      expect(app.scope.$refs.myRef).toBeUndefined();
-    });
-
-    it("should not delete $refs.undefined on initial mount", () => {
-      const $refs: Record<string, any> = { undefined: "keep-me" };
-      const el = document.createElement("div");
-      builtInDirectives.ref({
-        el,
-        get: () => "myRef",
-        effect: (fn: () => void) => fn(),
-        exp: "myRef",
-        arg: undefined,
-        modifiers: {},
-        ctx: { scope: { $refs } } as any,
-      });
-
-      expect($refs.myRef).toBe(el);
-      expect($refs.undefined).toBe("keep-me");
-    });
-
-    it("should retain ref when effect re-evaluates with unchanged ref name", async () => {
-      container.innerHTML = '<div v-ref="name"></div>';
-      const app = createApp({
-        count: 0,
-        get name() {
-          return this.count >= 0 ? "fixedRef" : "otherRef";
-        },
-      });
-      app.mount(container);
-
-      const div = container.querySelector("div");
-      expect(app.scope.$refs.fixedRef).toBe(div);
-
-      app.scope.count++;
-      await nextTick();
-
-      expect(app.scope.$refs.fixedRef).toBe(div);
-    });
-  });
-
-
   describe("v-effect", () => {
     it("should run effect when mounted", async () => {
       container.innerHTML = '<div v-effect="sideEffect()"></div>';
@@ -346,20 +248,19 @@ describe("directives", () => {
     });
 
     it("should run effect when dependencies change", async () => {
-      container.innerHTML = '<div v-effect="sideEffect()"></div>';
+      container.innerHTML = '<div v-effect="sideEffect(count)"></div>';
 
-      let callCount = 0;
-      const app = createApp({
-        sideEffect: () => {
-          callCount++;
-        },
-      });
+      const sideEffect = vi.fn();
+      const data = reactive({ count: 0, sideEffect });
+      const app = createApp(data);
       app.mount(container);
-
-      // Wait for effect to run
       await nextTick();
+      expect(sideEffect).toHaveBeenCalledWith(0);
 
-      expect(callCount).toBe(1);
+      data.count = 1;
+      await nextTick();
+      expect(sideEffect).toHaveBeenCalledTimes(2);
+      expect(sideEffect).toHaveBeenLastCalledWith(1);
     });
   });
 });

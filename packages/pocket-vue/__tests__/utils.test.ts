@@ -54,6 +54,30 @@ describe('utils', () => {
 
       expect(spy).toHaveBeenCalledWith('click', handler, options)
     })
+
+    it('should return a disposer that removes the event listener idempotently', () => {
+      const handler = vi.fn()
+      const dispose = listen(el, 'click', handler)
+
+      el.click()
+      expect(handler).toHaveBeenCalledTimes(1)
+
+      dispose()
+      dispose()
+      el.click()
+      expect(handler).toHaveBeenCalledTimes(1)
+    })
+
+    it('should pass matching options when removing capture listeners', () => {
+      const handler = vi.fn()
+      const options = { capture: true }
+      const removeSpy = vi.spyOn(el, 'removeEventListener')
+
+      const dispose = listen(el, 'click', handler, options)
+      dispose()
+
+      expect(removeSpy).toHaveBeenCalledWith('click', handler, options)
+    })
   })
 
   describe('metadata', () => {

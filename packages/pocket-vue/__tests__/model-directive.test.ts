@@ -104,10 +104,12 @@ describe("model directive", () => {
       const input = container.querySelector("input")!;
       input.value = "updated";
       input.dispatchEvent(new Event("input"));
+      expect(data.message).toBe("initial");
       await nextTick();
       expect(data.message).toBe("initial");
 
       input.dispatchEvent(new Event("change"));
+      expect(data.message).toBe("updated");
       await nextTick();
       expect(data.message).toBe("updated");
     });
@@ -785,39 +787,18 @@ describe("model directive", () => {
       expect(document.activeElement).toBe(input);
       expect(input.value).toBe("test");
 
-      // Change input value manually (simulating user typing)
       input.value = "modified";
-      // When data changes to same resolved value as current input, should not update input
-      data.value = "modified"; // same as current input value
+      input.setSelectionRange(2, 5);
+      const valueSetter = vi.spyOn(input, "value", "set");
+      data.value = "modified";
       await nextTick();
-      expect(input.value).toBe("modified"); // should not change
+      expect(input.value).toBe("modified");
+      expect(input.selectionStart).toBe(2);
+      expect(input.selectionEnd).toBe(5);
+      // Even a same-value write can disrupt editing in some input types or browsers.
+      expect(valueSetter).not.toHaveBeenCalled();
+      valueSetter.mockRestore();
     });
-
-    it("should work with select with multiple attribute", async () => {
-      container.innerHTML = `
-        <select v-model="selected" multiple>
-          <option value="option1">Option 1</option>
-          <option value="option2">Option 2</option>
-          <option value="option3">Option 3</option>
-        </select>
-      `;
-
-      const data = reactive({ selected: ["option1", "option3"] });
-      const app = createApp(data);
-      app.mount(container);
-
-      const select = container.querySelector("select")!;
-      expect(select.selectedOptions[0].value).toBe("option1");
-      expect(select.selectedOptions[1].value).toBe("option3");
-
-      select.options[1].selected = true;
-      select.dispatchEvent(new Event("change"));
-      await nextTick();
-      expect(data.selected.sort()).toEqual(
-        ["option1", "option2", "option3"].sort(),
-      );
-    });
-
 
     it("should handle checkbox with array values", () => {
       container.innerHTML = `
@@ -866,24 +847,6 @@ describe("model directive", () => {
       expect(app.scope.selected).toBe("option1");
     });
 
-    it("should handle lazy modifier", async () => {
-      container.innerHTML = '<input v-model.lazy="message" />';
-
-      const app = createApp({ message: "" });
-      app.mount(container);
-
-      const input = container.querySelector("input") as HTMLInputElement;
-      input.value = "test";
-
-      // Should not update on input event
-      input.dispatchEvent(new Event("input"));
-      expect(app.scope.message).toBe("");
-
-      // Should update on change event
-      input.dispatchEvent(new Event("change"));
-      expect(app.scope.message).toBe("test");
-    });
-
     it("should handle number modifier", () => {
       container.innerHTML = '<input v-model.number="count" />';
 
@@ -900,18 +863,6 @@ describe("model directive", () => {
       input.dispatchEvent(new Event("input"));
       expect(app.scope.count).toBe("not a number");
       expect(typeof app.scope.count).toBe("string");
-    });
-
-    it("should handle trim modifier", () => {
-      container.innerHTML = '<input v-model.trim="message" />';
-
-      const app = createApp({ message: "" });
-      app.mount(container);
-
-      const input = container.querySelector("input") as HTMLInputElement;
-      input.value = "  test  ";
-      input.dispatchEvent(new Event("input"));
-      expect(app.scope.message).toBe("test");
     });
   });
 

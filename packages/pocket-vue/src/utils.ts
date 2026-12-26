@@ -17,8 +17,11 @@ export const listen = (
   event: string,
   handler: EventListener,
   options?: AddEventListenerOptions
-) => {
+): (() => void) => {
   el.addEventListener(event, handler, options)
+  return () => {
+    el.removeEventListener(event, handler, options)
+  }
 }
 
 // ============================================================================

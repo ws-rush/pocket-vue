@@ -22,11 +22,11 @@
             <li 
                 @click="selectedItem=item; $refs.selectableItemsList.hidePopover(); $refs.selectButton.focus();"
                 :id="item.value + '-' + selectId"
-                :data-disabled="item.disabled || null"
+                :data-disabled="item.disabled"
                 :class="{ 'bg-neutral-100 text-gray-900' : selectableItemIsActive(item), '' : !selectableItemIsActive(item) }"
                 @mousemove="selectableItemActive=item"
                 @mouseenter="selectableItemActive=item"
-                class="relative flex items-center h-full py-2 pl-8 text-gray-700 cursor-default select-none data-disabled:opacity-50 data-disabled:pointer-events-none">
+                class="relative flex items-center h-full py-2 pl-8 text-gray-700 cursor-default select-none data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none">
                 <svg v-show="selectedItem && selectedItem.value==item.value" class="absolute left-0 w-4 h-4 ml-2 stroke-current text-neutral-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 <span class="block font-medium truncate" v-text="item.title"></span>
             </li>
@@ -37,6 +37,12 @@
 </div>
 <script>
 function selectComponent() {
+  // instance-local handles: the AbortController for window listeners and
+  // the pending typeahead-reset timeout (cleared on unmount by the
+  // disposer returned from init)
+  let ac;
+  let keydownClearTimeout;
+  let scrollTimeout;
   return {
     selectOpen: false,
     selectedItem: '',
@@ -57,14 +63,20 @@ function selectComponent() {
     selectId: 'select-' + Math.random().toString(36).slice(2, 9),
     selectKeydownValue: '',
     selectKeydownTimeout: 1000,
-    selectKeydownClearTimeout: null,
     selectDropdownPosition: 'bottom',
     init() {
-      this._resizeHandler = () => {
+      ac = new AbortController();
+      const onMove = () => {
         if (this.selectOpen) this.positionDropdown();
       };
-      window.addEventListener('resize', this._resizeHandler);
-      window.addEventListener('scroll', this._resizeHandler, true);
+      window.addEventListener('resize', onMove, { signal: ac.signal });
+      window.addEventListener('scroll', onMove, { capture: true, signal: ac.signal });
+      // returned from the mounted hook: runs on unmount
+      return () => {
+        ac.abort();
+        clearTimeout(keydownClearTimeout);
+        clearTimeout(scrollTimeout);
+      };
     },
     selectableItemIsActive(item) {
       return this.selectableItemActive && this.selectableItemActive.value === item.value;
@@ -110,8 +122,8 @@ function selectComponent() {
         }
 
         if (this.selectKeydownValue !== '') {
-          clearTimeout(this.selectKeydownClearTimeout);
-          this.selectKeydownClearTimeout = setTimeout(() => {
+          clearTimeout(keydownClearTimeout);
+          keydownClearTimeout = setTimeout(() => {
             this.selectKeydownValue = '';
           }, this.selectKeydownTimeout);
         }
@@ -156,7 +168,7 @@ function selectComponent() {
         } else {
           this.selectableItemActive = this.selectedItem;
         }
-        setTimeout(() => this.selectScrollToActiveItem(), 10);
+        scrollTimeout = setTimeout(() => this.selectScrollToActiveItem(), 10);
       }
     },
     onKeydown(event) {

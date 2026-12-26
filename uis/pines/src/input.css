@@ -11,6 +11,33 @@
 */
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Generic reusable animations (customize via --slide-y, [animation-duration:*], [animation-delay:*]) */
+  --animate-slide-fade-in: slide-fade-in 500ms ease-out both;
+  --animate-slide-fade-out: slide-fade-out 300ms ease-in forwards;
+  --animate-slide-fade-cycle: slide-fade-cycle 1800ms ease-in-out both;
+  --animate-hold-fade-out: hold-fade-out 4.3s ease-in forwards;
+  --animate-tick: tick 1s linear;
+
+  @keyframes slide-fade-in {
+    from { opacity: 0; translate: 0 var(--slide-y, -2.5rem); pointer-events: none; }
+    to { opacity: 1; translate: 0 0; pointer-events: auto; }
+  }
+  @keyframes slide-fade-out {
+    to { opacity: 0; translate: 0 var(--slide-y, -1.5rem); pointer-events: none; }
+  }
+  @keyframes slide-fade-cycle {
+    0% { opacity: 1; translate: 0 0; }
+    16.7%, 72.2% { opacity: 0; translate: 0 var(--slide-y, -2.5rem); pointer-events: none; }
+    100% { opacity: 1; translate: 0 0; pointer-events: auto; }
+  }
+  @keyframes hold-fade-out {
+    0%, 93% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes tick {
+    to { opacity: 0.999; }
+  }
 }
 
 /*

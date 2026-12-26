@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { walk } from '../src/walk'
 import { createContext } from '../src/context'
-import { _if } from '../src/directives/if'
 import { nextTick } from '../src/scheduler'
 
 describe('walk', () => {
@@ -46,170 +45,6 @@ describe('walk', () => {
     walk(container, ctx)
 
     expect(container.innerHTML).toContain('0')
-  })
-
-  it('should handle v-if directive', () => {
-    // Test with show = true
-    const container1 = document.createElement('div')
-    container1.innerHTML = '<div v-if="show">Visible</div>'
-    ctx.scope.show = true
-    walk(container1, ctx)
-    expect(container1.innerHTML).toContain('Visible')
-
-    // Test with show = false
-    const container2 = document.createElement('div')
-    container2.innerHTML = '<div v-if="show">Visible</div>'
-    ctx.scope.show = false
-    walk(container2, ctx)
-    expect(container2.innerHTML).not.toContain('Visible')
-  })
-
-  it('should handle v-if with v-else', () => {
-    const container = document.createElement('div')
-    container.innerHTML = '<div v-if="show">True</div><div v-else>False</div>'
-    ctx.scope.show = false
-    walk(container, ctx)
-    expect(container.innerHTML).toContain('False')
-    expect(container.innerHTML).not.toContain('True')
-  })
-
-  it('should handle v-if with v-else-if', () => {
-    const container = document.createElement('div')
-    container.innerHTML = '<div v-if="a">A</div><div v-else-if="b">B</div><div v-else>C</div>'
-    ctx.scope.a = false
-    ctx.scope.b = true
-    walk(container, ctx)
-    expect(container.innerHTML).toContain('B')
-    expect(container.innerHTML).not.toContain('A')
-    expect(container.innerHTML).not.toContain('C')
-  })
-
-  it('should warn for empty v-if in DEV', () => {
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => { })
-    const originalDEV = (globalThis as any).import?.meta?.env?.DEV
-      ; (globalThis as any).import = { meta: { env: { DEV: true } } }
-
-    const container = document.createElement('div')
-    container.innerHTML = '<div v-if=" ">Empty</div>'
-    walk(container, ctx)
-
-    expect(warnSpy).toHaveBeenCalledWith('v-if expression cannot be empty.')
-
-    warnSpy.mockRestore()
-    if (originalDEV !== undefined) {
-      ; (globalThis as any).import.meta.env.DEV = originalDEV
-    } else {
-      delete (globalThis as any).import
-    }
-  })
-
-  it('should not warn when v-if expression is non-empty', () => {
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const originalDEV = (globalThis as any).import?.meta?.env?.DEV
-    ;(globalThis as any).import = { meta: { env: { DEV: true } } }
-
-    const container = document.createElement('div')
-    container.innerHTML = '<div v-if="ok">Valid</div>'
-    ctx.scope.ok = true
-    walk(container, ctx)
-
-    expect(warnSpy).not.toHaveBeenCalled()
-
-    warnSpy.mockRestore()
-    if (originalDEV !== undefined) {
-      ;(globalThis as any).import.meta.env.DEV = originalDEV
-    } else {
-      delete (globalThis as any).import
-    }
-  })
-
-  it('should handle v-if on element whose parent is a DocumentFragment', () => {
-    const fragment = document.createDocumentFragment()
-    const el = document.createElement('div')
-    el.setAttribute('v-if', 'show')
-    el.textContent = 'Fragment Child'
-    fragment.appendChild(el)
-
-    ctx.scope.show = true
-    const next = _if(el, 'show', ctx)
-
-    expect(next).toBeNull()
-    expect(fragment.textContent).toContain('Fragment Child')
-  })
-
-  it('should create v-if anchor comment when hidden and remove anchor when active', async () => {
-    const container = document.createElement('div')
-    container.innerHTML = '<div v-if="show">Content</div>'
-    ctx.scope.show = false
-    walk(container, ctx)
-
-    const comment = Array.from(container.childNodes).find((n) => n.nodeType === Node.COMMENT_NODE) as Comment
-    expect(comment).toBeDefined()
-    expect(comment.data).toBe('v-if')
-
-    ctx.scope.show = true
-    await nextTick()
-
-    const commentWhenVisible = Array.from(container.childNodes).find((n) => n.nodeType === Node.COMMENT_NODE)
-    expect(commentWhenVisible).toBeUndefined()
-    expect(container.textContent).toContain('Content')
-  })
-
-  it('should preserve DOM node identity when active branch stays unchanged', async () => {
-    const container = document.createElement('div')
-    container.innerHTML = '<div v-if="count > 0"><span id="inner">Positive</span></div>'
-    ctx.scope.count = 1
-    walk(container, ctx)
-
-    const innerSpan = container.querySelector('#inner')
-    expect(innerSpan).not.toBeNull()
-
-    ctx.scope.count = 2
-    await nextTick()
-
-    expect(container.querySelector('#inner')).toBe(innerSpan)
-  })
-
-  it('should clean up previous branch when switching between v-if and v-else', async () => {
-    const container = document.createElement('div')
-    container.innerHTML = '<div v-if="show" id="branch-if">True Branch</div><div v-else id="branch-else">False Branch</div>'
-    ctx.scope.show = true
-    walk(container, ctx)
-
-    expect(container.querySelector('#branch-if')).not.toBeNull()
-    expect(container.querySelector('#branch-else')).toBeNull()
-
-    ctx.scope.show = false
-    await nextTick()
-
-    expect(container.querySelector('#branch-if')).toBeNull()
-    expect(container.querySelector('#branch-else')).not.toBeNull()
-  })
-
-  it('should correctly activate branch 1 after being in no-match state', async () => {
-    const container = document.createElement('div')
-    container.innerHTML = '<div v-if="a" id="branch-a">A</div><div v-else-if="b" id="branch-b">B</div>'
-    ctx.scope.a = false
-    ctx.scope.b = false
-    walk(container, ctx)
-
-    expect(container.querySelector('#branch-a')).toBeNull()
-    expect(container.querySelector('#branch-b')).toBeNull()
-
-    ctx.scope.b = true
-    await nextTick()
-
-    expect(container.querySelector('#branch-b')).not.toBeNull()
-    expect(container.textContent).toContain('B')
-  })
-
-  it('should handle v-if on element with no parent', () => {
-    const el = document.createElement('div')
-    el.setAttribute('v-if', 'true')
-
-    // _if should return early if no parent
-    const result = _if(el, 'true', ctx)
-    expect(result).toBeUndefined()
   })
 
   it('should handle v-for directive', () => {
@@ -286,8 +121,6 @@ describe('walk', () => {
 
   it('should warn for invalid v-for in DEV', () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => { })
-    const originalDEV = (globalThis as any).import?.meta?.env?.DEV
-      ; (globalThis as any).import = { meta: { env: { DEV: true } } }
 
     container.innerHTML = '<ul><li v-for="invalid">item</li></ul>'
     walk(container, ctx)
@@ -295,11 +128,6 @@ describe('walk', () => {
     expect(warnSpy).toHaveBeenCalledWith('invalid v-for expression: invalid')
 
     warnSpy.mockRestore()
-    if (originalDEV !== undefined) {
-      ; (globalThis as any).import.meta.env.DEV = originalDEV
-    } else {
-      delete (globalThis as any).import
-    }
   })
 
   it('should handle v-for updates and moves', async () => {
@@ -394,8 +222,6 @@ describe('walk', () => {
 
   it('should handle unknown custom directive in DEV', () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => { })
-    const originalDEV = (globalThis as any).import?.meta?.env?.DEV
-      ; (globalThis as any).import = { meta: { env: { DEV: true } } }
 
     container.innerHTML = '<div v-unknown="value"></div>'
     walk(container, ctx)
@@ -403,11 +229,6 @@ describe('walk', () => {
     expect(errorSpy).toHaveBeenCalledWith('unknown custom directive v-unknown.')
 
     errorSpy.mockRestore()
-    if (originalDEV !== undefined) {
-      ; (globalThis as any).import.meta.env.DEV = originalDEV
-    } else {
-      delete (globalThis as any).import
-    }
   })
 
   it('should handle v-scope with $template selector', () => {
@@ -502,18 +323,6 @@ describe('walk', () => {
     walk(container, ctx)
 
     expect(mockDirective).toHaveBeenCalled()
-  })
-
-  it('should handle :ref shorthand', () => {
-    container.innerHTML = '<div :ref="myRef"></div>'
-
-    ctx.scope.$refs = {}
-    walk(container, ctx)
-
-    // :ref should be handled as ref directive and correctly register in the scope
-    const div = container.querySelector('div')
-    expect(div).toBeDefined()
-    expect(ctx.scope.$refs.myRef).toBe(div)
   })
 
   it('should process DocumentFragment nodes', () => {

@@ -19,26 +19,26 @@
                 <div :class="{ 'opacity-0 invisible' : !fullscreenMenu, 'opacity-100' : fullscreenMenu }" class="fixed inset-0 z-10 w-screen h-screen bg-white transition duration-300 transform ease"></div>
                 <nav :class="{ 'invisible' : !fullscreenMenu }" class="flex fixed inset-0 z-20 flex-col justify-start items-start py-24 pl-5 space-y-5 w-screen h-full text-5xl font-bold uppercase transition duration-300 text-neutral-900 ease">
                     <a href="#_"
-                        :data-open="fullscreenMenu || null"
-                        class="inline-block relative w-auto h-auto font-extrabold text-left cursor-pointer hover:text-black group transition-all duration-500 ease-out -translate-x-full opacity-0 pointer-events-none data-[open]:translate-x-0 data-[open]:opacity-100 data-[open]:pointer-events-auto data-[open]:delay-0">
+                        :data-open="fullscreenMenu"
+                        class="inline-block relative w-auto h-auto font-extrabold text-left cursor-pointer hover:text-black group transition-all duration-500 ease-out -translate-x-full opacity-0 pointer-events-none data-[open=true]:translate-x-0 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto data-[open=true]:delay-0">
                         <span>Home</span>
                         <span class="absolute bottom-0 left-0 w-0 h-1 bg-black duration-300 ease-out group-hover:w-full"></span>
                     </a>
                     <a href="#_"
-                        :data-open="fullscreenMenu || null"
-                        class="inline-block relative w-auto h-auto font-extrabold text-left cursor-pointer hover:text-black group transition-all duration-500 ease-out -translate-x-full opacity-0 pointer-events-none data-[open]:translate-x-0 data-[open]:opacity-100 data-[open]:pointer-events-auto data-[open]:delay-150">
+                        :data-open="fullscreenMenu"
+                        class="inline-block relative w-auto h-auto font-extrabold text-left cursor-pointer hover:text-black group transition-all duration-500 ease-out -translate-x-full opacity-0 pointer-events-none data-[open=true]:translate-x-0 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto data-[open=true]:delay-150">
                         <span>Features</span>
                         <span class="absolute bottom-0 left-0 w-0 h-1 bg-black duration-300 ease-out group-hover:w-full"></span>
                     </a>
                     <a href="#_"
-                        :data-open="fullscreenMenu || null"
-                        class="inline-block relative w-auto h-auto font-extrabold text-left cursor-pointer hover:text-black group transition-all duration-500 ease-out -translate-x-full opacity-0 pointer-events-none data-[open]:translate-x-0 data-[open]:opacity-100 data-[open]:pointer-events-auto data-[open]:delay-300">
+                        :data-open="fullscreenMenu"
+                        class="inline-block relative w-auto h-auto font-extrabold text-left cursor-pointer hover:text-black group transition-all duration-500 ease-out -translate-x-full opacity-0 pointer-events-none data-[open=true]:translate-x-0 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto data-[open=true]:delay-300">
                         <span>Pricing</span>
                         <span class="absolute bottom-0 left-0 w-0 h-1 bg-black duration-300 ease-out group-hover:w-full"></span>
                     </a>
                     <a href="#_"
-                        :data-open="fullscreenMenu || null"
-                        class="inline-block relative w-auto h-auto font-extrabold text-left cursor-pointer hover:text-black group transition-all duration-500 ease-out -translate-x-full opacity-0 pointer-events-none data-[open]:translate-x-0 data-[open]:opacity-100 data-[open]:pointer-events-auto data-[open]:delay-450">
+                        :data-open="fullscreenMenu"
+                        class="inline-block relative w-auto h-auto font-extrabold text-left cursor-pointer hover:text-black group transition-all duration-500 ease-out -translate-x-full opacity-0 pointer-events-none data-[open=true]:translate-x-0 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto data-[open=true]:delay-450">
                         <span>About</span>
                         <span class="absolute bottom-0 left-0 w-0 h-1 bg-black duration-300 ease-out group-hover:w-full"></span>
                     </a>

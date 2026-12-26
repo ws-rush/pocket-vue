@@ -4,8 +4,8 @@
     </div>
 
     <div v-show="!monacoLoader" class="relative z-10 w-full h-full">
-        <div ref="monacoEditorElement" class="w-full h-full text-lg"></div>
-        <div ref="monacoPlaceholderElement" v-show="monacoPlaceholder" @click="monacoEditorFocus()" :style="'font-size: ' + monacoFontSize" class="w-full text-sm font-mono absolute z-50 text-gray-500 ml-14 -translate-x-0.5 mt-0.5 left-0 top-0" v-text="monacoPlaceholderText"></div>
+        <div :ref="setEditorElement" class="w-full h-full text-lg"></div>
+        <div v-show="monacoPlaceholder" @click="monacoEditorFocus()" :style="'font-size: ' + monacoFontSize" class="w-full text-sm font-mono absolute z-50 text-gray-500 ml-14 -translate-x-0.5 mt-0.5 left-0 top-0" v-text="monacoPlaceholderText"></div>
     </div>
 </div>
 <script>
@@ -102,10 +102,14 @@
   }
 
   window.monacoEditorComponent = function monacoEditorComponent() {
-    // The Monaco editor instance is kept in a closure, NOT on the reactive
-    // scope. Deep-reactive proxies wrapping the editor make every internal
-    // Monaco property access recursive and freeze the page.
+    // The Monaco editor instance and its container element are kept in a
+    // closure, NOT on the reactive scope. Deep-reactive proxies wrapping the
+    // editor make every internal Monaco property access recursive and freeze
+    // the page. The container arrives through a function ref
+    // (`:ref="setEditorElement"`), which also receives `null` when the
+    // element unmounts — that is where the editor is disposed.
     let editor = null;
+    let container = null;
 
     return {
       monacoContent: '',
@@ -115,8 +119,17 @@
       monacoLoader: true,
       monacoFontSize: '15px',
       monacoId: 'monaco-' + Math.random().toString(36).slice(2, 9),
+      setEditorElement(el) {
+        if (el == null) {
+          // the container element was unmounted: dispose the editor
+          container = null;
+          editor?.dispose();
+          editor = null;
+          return;
+        }
+        container = el;
+      },
       async init() {
-            const container = this.$refs?.monacoEditorElement;
             if (!container) return;
 
         let monaco;

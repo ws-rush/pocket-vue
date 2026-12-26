@@ -51,14 +51,31 @@ test('switch toggles with the keyboard', async ({ page }) => {
   await expect(state).toBeChecked()
 })
 
-test('accordion keeps button keyboard behavior and only one section open', async ({ page }) => {
+test('accordion keeps keyboard toggling and only one section open', async ({ page }) => {
   await openComponent(page, 'accordion')
-  const buttons = page.locator('#content button')
-  await expect(buttons).toHaveCount(3)
-  await buttons.nth(0).press('Enter')
-  await expect(page.getByText('Pines is a UI library built for AlpineJS and TailwindCSS.', { exact: true })).toBeVisible()
-  await buttons.nth(1).press('Enter')
-  await expect(page.getByText('Pines is a UI library built for AlpineJS and TailwindCSS.', { exact: true })).not.toBeVisible()
+  const radios = page.locator('#content input.sr-only')
+  await expect(radios).toHaveCount(3)
+  // the collapse panel is the grid div after each header label; collapsed
+  // text is clipped but keeps a layout box, so the panel container (zero
+  // height when closed) is the reliable visibility target
+  const panel1 = page.locator('label[for="accordion-1"] + div')
+  const panel2 = page.locator('label[for="accordion-2"] + div')
+
+  // keyboard: select the first section with Space (native radio semantics)
+  await radios.nth(0).press('Space')
+  await expect(panel1).toBeVisible()
+
+  // radio group semantics: selecting the second section closes the first
+  await radios.nth(1).press('Space')
+  await expect(radios.nth(1)).toBeChecked()
+  await expect(panel2).toBeVisible()
+  await expect(panel1).not.toBeVisible()
+
+  // the open section exposes its close overlay (the hidden close radio), so
+  // clicking the open header collapses it
+  await page.locator('label[for="accordion-close"]:visible').click()
+  await expect(radios.nth(1)).not.toBeChecked()
+  await expect(panel2).not.toBeVisible()
 })
 
 test('modal opens, closes with Escape, and restores trigger focus', async ({ page }) => {
@@ -68,4 +85,56 @@ test('modal opens, closes with Escape, and restores trigger focus', async ({ pag
   await page.keyboard.press('Escape')
   await expect(page.getByRole('heading', { name: 'Modal Title' })).not.toBeVisible()
   await expect(page.getByRole('button', { name: 'Open', exact: true })).toBeFocused()
+})
+
+test('toast pops, dismisses on click, and auto-dismisses', async ({ page }) => {
+  await openComponent(page, 'toast')
+  const pop = page.getByRole('button', { name: 'Default', exact: true }).first()
+
+  await pop.click()
+  const toast = page.locator('#content li').filter({ hasText: 'Default Toast Notification' })
+  await expect(toast).toHaveCount(1)
+  // entry (@starting-style transition) settles at fully visible
+  await expect(toast.locator('span').first()).toHaveCSS('opacity', '1', { timeout: 3000 })
+
+  // the X dismiss: the burn-out animation ends and the toast is removed
+  await toast.locator('span.absolute.right-0').click()
+  await expect(page.locator('#content li')).toHaveCount(0, { timeout: 3000 })
+
+  // auto-dismiss: the toast-life animation fires animationend and removes it
+  await pop.click()
+  await expect(page.locator('#content li').filter({ hasText: 'Default Toast Notification' })).toHaveCount(1)
+  await expect(page.locator('#content li')).toHaveCount(0, { timeout: 9000 })
+})
+
+test('banner enters after a delay and cycles hidden/visible on close', async ({ page }) => {
+  await openComponent(page, 'banner')
+  const banner = page.locator('#content > div').first()
+  // entrance: 300ms animation delay, then visible and clickable
+  await expect(banner).toHaveCSS('pointer-events', 'auto', { timeout: 4000 })
+
+  // the X hides it (~300ms), keeps it hidden ~1s, then it returns
+  await banner.locator('button').click()
+  await expect(banner).toHaveCSS('pointer-events', 'none', { timeout: 3000 })
+  await expect(banner).toHaveCSS('pointer-events', 'auto', { timeout: 4000 })
+})
+
+test('copy-to-clipboard shows the notification for three seconds', async ({ page }) => {
+  await openComponent(page, 'copy-to-clipboard')
+  await page.getByRole('button', { name: 'Copy to Clipboard' }).click()
+  const copied = page.getByText('Copied to Clipboard', { exact: true })
+  await expect(copied).toBeVisible()
+  // the CSS clock reverts the state at 3s; v-show hides the notification
+  await expect(copied).not.toBeVisible({ timeout: 6000 })
+})
+
+test('rating shows the flash label for two seconds', async ({ page }) => {
+  await openComponent(page, 'rating')
+  const stars = page.locator('#content ul > li')
+  await stars.nth(2).click()
+  const label = page.getByText('Rated 3 Stars', { exact: true })
+  // the existing transition fades the label in
+  await expect(label).toHaveCSS('opacity', '1', { timeout: 3000 })
+  // the CSS clock reverts the flag at 2s; the label fades out
+  await expect(label).toHaveCSS('opacity', '0', { timeout: 6000 })
 })

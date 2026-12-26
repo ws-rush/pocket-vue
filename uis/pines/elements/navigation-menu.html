@@ -1,18 +1,18 @@
-<nav v-scope="navigationMenuComponent()" class="relative z-10 w-auto">
+<nav v-scope="navigationMenuComponent()" @vue:mounted="init" class="relative z-10 w-auto">
     <div class="relative">
         <ul class="flex flex-1 justify-center items-center p-1 space-x-1 list-none rounded-md border text-neutral-700 group border-neutral-200/80">
             <li>
                 <button
                     :class="{ 'bg-neutral-100' : navigationMenu=='getting-started', 'hover:bg-neutral-100' : navigationMenu!='getting-started' }" @mouseover="navigationMenuOpen=true; navigationMenuReposition($el); navigationMenu='getting-started'" @mouseleave="navigationMenuLeave()" class="inline-flex justify-center items-center px-4 py-2 w-max h-10 text-sm font-medium rounded-md transition-colors hover:text-neutral-900 focus:outline-none disabled:opacity-50 disabled:pointer-events-none group">
                     <span>Getting started</span> 
-                    <svg :data-rotate="navigationMenuOpen==true && navigationMenu == 'getting-started' || null" class="relative top-[1px] ml-1 h-3 w-3 ease-out duration-300 transition-transform data-[rotate]:-rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    <svg :data-rotate="navigationMenuOpen==true && navigationMenu == 'getting-started'" class="relative top-[1px] ml-1 h-3 w-3 ease-out duration-300 transition-transform data-[rotate=true]:-rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
             </li>
             <li>
                 <button 
                     :class="{ 'bg-neutral-100' : navigationMenu=='learn-more', 'hover:bg-neutral-100' : navigationMenu!='learn-more' }" @mouseover="navigationMenuOpen=true; navigationMenuReposition($el); navigationMenu='learn-more'" @mouseleave="navigationMenuLeave()" class="inline-flex justify-center items-center px-4 py-2 w-max h-10 text-sm font-medium rounded-md transition-colors hover:text-neutral-900 focus:outline-none disabled:opacity-50 disabled:pointer-events-none bg-background hover:bg-neutral-100 group">
                     <span>Learn More</span>
-                    <svg :data-rotate="navigationMenuOpen==true && navigationMenu == 'learn-more' || null" class="relative top-[1px] ml-1 h-3 w-3 ease-out duration-300 transition-transform data-[rotate]:-rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    <svg :data-rotate="navigationMenuOpen==true && navigationMenu == 'learn-more'" class="relative top-[1px] ml-1 h-3 w-3 ease-out duration-300 transition-transform data-[rotate=true]:-rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
             </li>
             <li>
@@ -22,9 +22,9 @@
             </li>
         </ul>
     </div>
-    <div ref="navigationDropdown" :data-open="navigationMenuOpen || null"
+    <div ref="navigationDropdown" :data-open="navigationMenuOpen"
         @mouseover="navigationMenuClearCloseTimeout()" @mouseleave="navigationMenuLeave()"
-        class="absolute top-0 pt-3 duration-200 ease-out -translate-x-1/2 translate-y-11 opacity-0 scale-90 pointer-events-none data-[open]:opacity-100 data-[open]:scale-100 data-[open]:pointer-events-auto" v-cloak>
+        class="absolute top-0 pt-3 duration-200 ease-out -translate-x-1/2 translate-y-11 opacity-0 scale-90 pointer-events-none data-[open=true]:opacity-100 data-[open=true]:scale-100 data-[open=true]:pointer-events-auto" v-cloak>
 
         <div class="flex overflow-hidden justify-center w-auto h-auto bg-white rounded-md border shadow-sm border-neutral-200/70">
 
@@ -87,11 +87,22 @@
 </nav>
 <script>
 function navigationMenuComponent() {
+    // instance-local handle for the post-close timeout, cleared on unmount
+    // by the disposer returned from init (the leave-delay timer stays a
+    // declared scope field, cleared by the same disposer)
+    let closeMenuTimeout;
     return {
         navigationMenuOpen: false,
         navigationMenu: '',
         navigationMenuCloseDelay: 200,
         navigationMenuCloseTimeout: null,
+        init() {
+            // returned from the mounted hook: runs on unmount
+            return () => {
+                clearTimeout(this.navigationMenuCloseTimeout);
+                clearTimeout(closeMenuTimeout);
+            };
+        },
         navigationMenuLeave() {
             clearTimeout(this.navigationMenuCloseTimeout);
             this.navigationMenuCloseTimeout = setTimeout(() => {
@@ -110,7 +121,7 @@ function navigationMenuComponent() {
         },
         navigationMenuClose() {
             this.navigationMenuOpen = false;
-            setTimeout(() => {
+            closeMenuTimeout = setTimeout(() => {
                 if (!this.navigationMenuOpen) {
                     this.navigationMenu = '';
                 }

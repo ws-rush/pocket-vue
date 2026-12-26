@@ -83,11 +83,14 @@ function datePickerComponent() {
       this.datePickerCalculateDays();
       this.positionDatePicker();
 
-      this._resizeHandler = () => {
+      const ac = new AbortController();
+      const onMove = () => {
         if (this.datePickerOpen) this.positionDatePicker();
       };
-      window.addEventListener('resize', this._resizeHandler);
-      window.addEventListener('scroll', this._resizeHandler, true);
+      window.addEventListener('resize', onMove, { signal: ac.signal });
+      window.addEventListener('scroll', onMove, { capture: true, signal: ac.signal });
+      // returned from the mounted hook: runs on unmount
+      return () => ac.abort();
     },
     positionDatePicker() {
       if (!this.$refs.datePickerInput || !this.$refs.datePickerPopover) return;

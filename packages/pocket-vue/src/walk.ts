@@ -7,10 +7,10 @@ import { on } from './directives/on'
 import { text } from './directives/text'
 import { evaluate } from './eval'
 import { checkAttr, DIRECTIVE_PATTERNS } from './utils'
-import { ref } from './directives/ref'
+import { ref, registerLiteralRef, warnLiteralRefShadow } from './directives/ref'
 import { Context, createScopedContext } from './context'
 import { setBlockWalker } from './block'
-import { setInOnce } from './walkState'
+import { setInOnce, inFor } from './walkState'
 
 // Use centralized regex patterns from utils
 const dirRE = DIRECTIVE_PATTERNS.DIR_RE
@@ -86,12 +86,14 @@ const walkElement = (el: Element, ctx: Context): ChildNode | null | void => {
     setInOnce(true)
   }
 
-  // ref
+  // ref: plain attribute is a literal string key (Vue 3 semantics);
+  // `:ref` / `v-bind:ref` are routed to the ref directive below.
   if ((exp = checkAttr(el, 'ref'))) {
-    if (ctx !== parentCtx) {
-      applyDirective(el, ref, exp, parentCtx)
+    if (ctx !== parentCtx && !inFor) {
+      registerLiteralRef(el, exp, parentCtx)
     }
-    applyDirective(el, ref, exp, ctx)
+    registerLiteralRef(el, exp, ctx)
+    warnLiteralRefShadow(exp, ctx)
   }
 
   // process children first before self attrs

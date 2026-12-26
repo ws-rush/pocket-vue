@@ -1,7 +1,7 @@
 <div v-scope="bannerComponent()"
-    :data-open="bannerVisible || null"
-    @vue:mounted="init"
-    class="fixed top-0 left-0 w-full h-auto py-2 bg-white shadow-xs sm:py-0 sm:h-10 transition-all duration-300 ease-in -translate-y-10 opacity-0 pointer-events-none data-[open]:duration-500 data-[open]:ease-out data-[open]:translate-y-0 data-[open]:opacity-100 data-[open]:pointer-events-auto" v-cloak>
+    :class="{ 'animate-slide-fade-cycle!': reopening }"
+    @animationend="reopening = false"
+    class="animate-slide-fade-in [animation-delay:300ms] [--slide-y:-2.5rem] motion-reduce:[animation-duration:0.01ms]! motion-reduce:[animation-delay:0ms]! fixed top-0 left-0 w-full h-auto py-2 bg-white shadow-xs sm:py-0 sm:h-10" v-cloak>
     <div class="flex items-center justify-between w-full h-full px-3 mx-auto max-w-7xl ">
         <a href="#" class="flex flex-col w-full h-full text-xs leading-6 text-black duration-150 ease-out sm:flex-row sm:items-center opacity-80 hover:opacity-100">
             <span class="flex items-center">
@@ -18,18 +18,13 @@
 <script>
 function bannerComponent() {
     return {
-        bannerVisible: false,
-        bannerVisibleAfter: 300,
-        init() {
-            setTimeout(() => {
-                this.bannerVisible = true;
-            }, this.bannerVisibleAfter);
-        },
+        reopening: false,
         reopen() {
-            this.bannerVisible = false;
-            setTimeout(() => {
-                this.bannerVisible = true;
-            }, 1000);
+            // the hide-and-return cycle is the banner-reopen CSS animation;
+            // animationend resets the flag so it can retrigger. The initial
+            // 300ms-delayed entrance is the banner-enter animation. No
+            // timers, no mounted hook, no disposers.
+            this.reopening = true;
         }
     };
 }

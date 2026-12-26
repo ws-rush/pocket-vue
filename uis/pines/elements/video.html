@@ -18,7 +18,7 @@
         <source :src="sources.ogg" type="video/ogg" />
     </video>
     <div v-show="videoPlayerReady" class="absolute inset-0 w-full h-full">
-        <div ref="videoBackground" @click="togglePlay()" class="flex absolute inset-0 z-30 justify-center items-center w-full h-full bg-black cursor-pointer group">
+        <div @click="togglePlay()" class="flex absolute inset-0 z-30 justify-center items-center w-full h-full bg-black cursor-pointer group">
             <div
                 v-show="playing"
                 class="flex absolute z-20 justify-center items-center w-24 h-24 bg-blue-600 rounded-full transition-all duration-1000 ease-out scale-100 opacity-0 starting:scale-50 starting:opacity-100"
@@ -33,21 +33,21 @@
             </div>
             <div class="absolute z-10 duration-300 ease-out group-hover:scale-110">
                 <button
-                    :data-open="(!playing) || null"
-                    class="flex justify-center items-center w-12 h-12 text-white rounded-full duration-150 ease-out cursor-pointer bg-blue-600/80 transition-all duration-300 ease-out opacity-0 scale-75 pointer-events-none data-[open]:opacity-100 data-[open]:scale-100 data-[open]:pointer-events-auto data-[open]:delay-200" type="button">
+                    :data-open="!playing"
+                    class="flex justify-center items-center w-12 h-12 text-white rounded-full duration-150 ease-out cursor-pointer bg-blue-600/80 transition-all duration-300 ease-out opacity-0 scale-75 pointer-events-none data-[open=true]:opacity-100 data-[open=true]:scale-100 data-[open=true]:pointer-events-auto data-[open=true]:delay-200" type="button">
                     <svg  class="w-5 h-5 translate-x-px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.42737 3.41611C6.46665 2.24586 4.00008 3.67188 4.00007 5.9427L4 18.0572C3.99999 20.329 6.46837 21.7549 8.42907 20.5828L18.5698 14.5207C20.4775 13.3802 20.4766 10.6076 18.568 9.46853L8.42737 3.41611Z" fill="currentColor" v-cloak></path></svg>
                 </button>
             </div>
         </div>
-        <div :data-open="controls || null"
-            class="absolute top-0 left-0 z-20 w-full h-1/4 bg-linear-to-b from-black to-transparent opacity-20 transition-transform duration-300 ease-in -translate-y-full data-[open]:duration-300 data-[open]:ease-out data-[open]:translate-y-0" v-cloak>
+        <div :data-open="controls"
+            class="absolute top-0 left-0 z-20 w-full h-1/4 bg-linear-to-b from-black to-transparent opacity-20 transition-transform duration-300 ease-in -translate-y-full data-[open=true]:duration-300 data-[open=true]:ease-out data-[open=true]:translate-y-0" v-cloak>
         </div>
-        <div :data-open="controls || null"
-            class="absolute bottom-0 left-0 z-20 w-full h-1/4 bg-linear-to-b from-transparent to-black opacity-20 transition-transform duration-300 ease-in translate-y-full data-[open]:duration-300 data-[open]:ease-out data-[open]:translate-y-0" v-cloak>
+        <div :data-open="controls"
+            class="absolute bottom-0 left-0 z-20 w-full h-1/4 bg-linear-to-b from-transparent to-black opacity-20 transition-transform duration-300 ease-in translate-y-full data-[open=true]:duration-300 data-[open=true]:ease-out data-[open=true]:translate-y-0" v-cloak>
         </div>
-        <div :data-open="controls || null"
+        <div :data-open="controls"
             @click="resetControlsTimeout"
-            class="flex absolute top-0 left-0 z-40 items-center w-full h-12 text-white transition-transform duration-300 ease-in -translate-y-full data-[open]:duration-300 data-[open]:ease-out data-[open]:translate-y-0" v-cloak>
+            class="flex absolute top-0 left-0 z-40 items-center w-full h-12 text-white transition-transform duration-300 ease-in -translate-y-full data-[open=true]:duration-300 data-[open=true]:ease-out data-[open=true]:translate-y-0" v-cloak>
             <div class="flex absolute top-0 right-0 items-center mt-0.5 mr-0.5">
                 <div class="flex items-center h-auto group">
                     <button @click="toggleMute()" type="button" class="flex justify-center items-center w-6 h-auto opacity-80 duration-150 ease-out hover:opacity-100">
@@ -56,8 +56,7 @@
                     </button>
                     <div class="relative invisible mx-0 w-0 h-1.5 rounded-full duration-300 ease-out group-hover:mx-1 group-hover:w-12 group-hover:visible">
                         <input
-                            ref="volume"
-                            @input="updateVolume(event)"
+                            @input="updateVolume($event)"
                             type="range" min="0" max="1" :value="volume" step="0.01"
                             class="w-full h-full appearance-none flex items-center cursor-pointer bg-transparent z-30
                                 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:w-2 [&::-webkit-slider-thumb]:h-2 [&::-webkit-slider-thumb]:appearance-none
@@ -73,15 +72,15 @@
                 </button>
             </div>
         </div>
-        <div :data-open="controls || null"
+        <div :data-open="controls"
             @click="resetControlsTimeout"
-            class="absolute bottom-0 left-0 z-40 w-full h-12 transition-transform duration-300 ease-in translate-y-full data-[open]:duration-300 data-[open]:ease-out data-[open]:translate-y-0" v-cloak>
+            class="absolute bottom-0 left-0 z-40 w-full h-12 transition-transform duration-300 ease-in translate-y-full data-[open=true]:duration-300 data-[open=true]:ease-out data-[open=true]:translate-y-0" v-cloak>
             <div class="absolute bottom-0 z-30 px-2.5 w-full -translate-y-8">
                 <div class="relative w-full h-1 rounded-full">
                     <input
                         ref="videoProgress" 
                         @click="timelineClicked"
-                        @input="timelineSeek(event)"
+                        @input="timelineSeek($event)"
                         type="range" min="0" max="100" value="0" step="any" 
                         class="w-full h-full appearance-none flex items-center cursor-pointer bg-transparent z-30
                             [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:w-1.5 [&::-webkit-slider-thumb]:h-1.5 [&::-webkit-slider-thumb]:appearance-none
@@ -95,8 +94,8 @@
             <div class="flex absolute bottom-0 left-0 z-20 items-center w-full h-8 text-white">
             
                 <div v-show="showTime" class="flex justify-between items-center mx-3 w-full font-mono text-xs opacity-80 hover:opacity-100" v-cloak>
-                    <time ref="timeElapsed" v-text="timeElapsedString">00:00</time>
-                    <time ref="timeDuration" v-text="timeDurationString">00:00</time>
+                    <time v-text="timeElapsedString">00:00</time>
+                    <time v-text="timeDurationString">00:00</time>
                 </div>
             </div>
         </div>
@@ -113,11 +112,9 @@ function videoPlayerComponent(customSources = null) {
     playing: false,
     controls: true,
     muted: false,
-    fullscreen: false,
     ended: false,
     mouseleave: false,
     autoHideControlsDelay: 3000,
-    controlsHideTimeout: null,
     poster: null,
     videoDuration: 0,
     timeDurationString: '00:00',
@@ -125,6 +122,7 @@ function videoPlayerComponent(customSources = null) {
     showTime: false,
     volume: 1,
     volumeBeforeMute: 1,
+    controlsHideTimeout: null,
     videoPlayerReady: false,
     init() {
       if (!this.$refs.player) return;
@@ -134,11 +132,8 @@ function videoPlayerComponent(customSources = null) {
       if (!document?.fullscreenEnabled && this.$refs.fullscreenButton) {
         this.$refs.fullscreenButton.style.display = 'none';
       }
-
-      this._fullscreenHandler = () => {
-        this.fullscreen = !!document.fullscreenElement;
-      };
-      document.addEventListener('fullscreenchange', this._fullscreenHandler);
+      // returned from the mounted hook: runs on unmount
+      return () => clearTimeout(this.controlsHideTimeout);
     },
     timelineSeek(e) {
       const time = this.formatTime(Math.round(e.target.value));

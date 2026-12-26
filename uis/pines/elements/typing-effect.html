@@ -9,6 +9,12 @@
 </div>
 <script>
 function typingEffectComponent() {
+    // instance-local handles: the typing interval, the cursor blink
+    // interval, and any pending restart delay. All are cleared on unmount
+    // by the disposer returned from init.
+    let typingInterval;
+    let cursorInterval;
+    let restartTimeout;
     return {
         text: '',
         textArray: ['Pocket Vue is Amazing', 'It is Truly Awesome!', 'You Have to Try It!'],
@@ -20,20 +26,26 @@ function typingEffectComponent() {
         pauseStart: 20,
         direction: 'forward',
         init() {
-            this.typingInterval = setInterval(() => this.startTyping(), this.typeSpeed);
-            setInterval(() => {
+            typingInterval = setInterval(() => this.startTyping(), this.typeSpeed);
+            cursorInterval = setInterval(() => {
                 if (this.$refs.cursor) {
                     this.$refs.cursor.classList.toggle('hidden');
                 }
             }, this.cursorSpeed);
+            // returned from the mounted hook: runs on unmount
+            return () => {
+                clearInterval(typingInterval);
+                clearInterval(cursorInterval);
+                clearTimeout(restartTimeout);
+            };
         },
         startTyping() {
             const current = this.textArray[this.textIndex];
             if (this.charIndex > current.length) {
                 this.direction = 'backward';
-                clearInterval(this.typingInterval);
-                setTimeout(() => {
-                    this.typingInterval = setInterval(() => this.startTyping(), this.typeSpeed);
+                clearInterval(typingInterval);
+                restartTimeout = setTimeout(() => {
+                    typingInterval = setInterval(() => this.startTyping(), this.typeSpeed);
                 }, this.pauseEnd);
             }
 
@@ -44,13 +56,13 @@ function typingEffectComponent() {
             } else {
                 if (this.charIndex === 0) {
                     this.direction = 'forward';
-                    clearInterval(this.typingInterval);
-                    setTimeout(() => {
+                    clearInterval(typingInterval);
+                    restartTimeout = setTimeout(() => {
                         this.textIndex += 1;
                         if (this.textIndex >= this.textArray.length) {
                             this.textIndex = 0;
                         }
-                        this.typingInterval = setInterval(() => this.startTyping(), this.typeSpeed);
+                        typingInterval = setInterval(() => this.startTyping(), this.typeSpeed);
                     }, this.pauseStart);
                 }
                 this.charIndex -= 1;

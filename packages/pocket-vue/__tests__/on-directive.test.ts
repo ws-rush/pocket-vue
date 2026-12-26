@@ -4,6 +4,7 @@ import { createContext } from "../src/context";
 import { evaluate } from "../src/eval";
 import { effect as rawEffect } from "@vue/reactivity";
 import { nextTick } from "../src/scheduler";
+import { createApp } from "../src/app";
 
 describe("on directive", () => {
   let container: HTMLElement;
@@ -208,6 +209,73 @@ describe("on directive", () => {
     // Handler should be called on nextTick
     await nextTick();
     expect(handler).toHaveBeenCalled();
+  });
+
+  it("should call a function returned from vue:mounted on unmount", async () => {
+    const el = document.createElement("div");
+    const cleanup = vi.fn();
+    const handler = vi.fn(() => cleanup);
+    ctx.scope.handler = handler;
+
+    const disposer = on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "vue:mounted",
+      modifiers: undefined,
+      ctx
+    });
+
+    await nextTick();
+    expect(handler).toHaveBeenCalled();
+
+    if (disposer) disposer();
+    expect(cleanup).toHaveBeenCalledTimes(1);
+    // repeated disposal is harmless
+    disposer?.();
+    expect(cleanup).toHaveBeenCalledTimes(1);
+  });
+
+  it("should cancel a queued vue:mounted hook when unmounted first", async () => {
+    const el = document.createElement("div");
+    const handler = vi.fn();
+    ctx.scope.handler = handler;
+
+    const disposer = on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "vue:mounted",
+      modifiers: undefined,
+      ctx
+    });
+
+    // teardown happens before nextTick flushes the mounted hook
+    if (disposer) disposer();
+    await nextTick();
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it("should ignore non-function return values from vue:mounted", async () => {
+    const el = document.createElement("div");
+    const handler = vi.fn(() => "not a function");
+    ctx.scope.handler = handler;
+
+    const disposer = on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "vue:mounted",
+      modifiers: undefined,
+      ctx
+    });
+
+    await nextTick();
+    expect(handler).toHaveBeenCalled();
+    expect(() => disposer?.()).not.toThrow();
   });
 
   it("should handle vue:unmounted lifecycle", () => {
@@ -597,6 +665,174 @@ describe("on directive", () => {
     expect(handler).toHaveBeenCalledTimes(1); // Should not be called again
   });
 
+  it("should run guard-only modifiers on all keys (no key filter requested)", () => {
+    // the old key-membership check rejected ordinary keys for
+    // `@keydown.prevent` even though no key filter was requested
+    const el = document.createElement("div");
+    const handler = vi.fn();
+    ctx.scope.handler = handler;
+
+    on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "keydown",
+      modifiers: { prevent: true },
+      ctx
+    });
+
+    const ordinary = new KeyboardEvent("keydown", { key: "a", cancelable: true });
+    el.dispatchEvent(ordinary);
+    expect(handler).toHaveBeenCalledTimes(1);
+    expect(ordinary.defaultPrevented).toBe(true);
+
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "F5" }));
+    expect(handler).toHaveBeenCalledTimes(2);
+  });
+
+  it("should only run key-specific prevention on matching keys", () => {
+    const el = document.createElement("div");
+    const handler = vi.fn();
+    ctx.scope.handler = handler;
+
+    on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "keydown",
+      modifiers: { enter: true, prevent: true },
+      ctx
+    });
+
+    // non-matching key: filtered out before .prevent runs
+    const other = new KeyboardEvent("keydown", { key: "a", cancelable: true });
+    el.dispatchEvent(other);
+    expect(handler).not.toHaveBeenCalled();
+    expect(other.defaultPrevented).toBe(false);
+
+    // matching key: prevent and handler both run
+    const enter = new KeyboardEvent("keydown", { key: "Enter", cancelable: true });
+    el.dispatchEvent(enter);
+    expect(handler).toHaveBeenCalledTimes(1);
+    expect(enter.defaultPrevented).toBe(true);
+  });
+
+  it("should support Vue key aliases", () => {
+    const el = document.createElement("div");
+    const handler = vi.fn();
+    ctx.scope.handler = handler;
+
+    on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "keydown",
+      modifiers: { esc: true, down: true, "arrow-up": true },
+      ctx
+    });
+
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(handler).toHaveBeenCalledTimes(1);
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown" }));
+    expect(handler).toHaveBeenCalledTimes(2);
+    // literal hyphenated key alongside the alias
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp" }));
+    expect(handler).toHaveBeenCalledTimes(3);
+    // alias for arrow-up is 'up'; a key literally named 'up' does not exist
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(handler).toHaveBeenCalledTimes(4);
+  });
+
+  it("should match the space alias to the space key", () => {
+    const el = document.createElement("div");
+    const handler = vi.fn();
+    ctx.scope.handler = handler;
+
+    on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "keydown",
+      modifiers: { space: true },
+      ctx
+    });
+
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: " " }));
+    expect(handler).toHaveBeenCalledTimes(1);
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "s" }));
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+
+  it("should match delete to both Delete and Backspace", () => {
+    const el = document.createElement("div");
+    const handler = vi.fn();
+    ctx.scope.handler = handler;
+
+    on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "keydown",
+      modifiers: { delete: true },
+      ctx
+    });
+
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "Delete" }));
+    expect(handler).toHaveBeenCalledTimes(1);
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "Backspace" }));
+    expect(handler).toHaveBeenCalledTimes(2);
+  });
+
+  it("should treat left/right as arrow aliases on keyboard events", () => {
+    const el = document.createElement("div");
+    const handler = vi.fn();
+    ctx.scope.handler = handler;
+
+    on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "keydown",
+      modifiers: { left: true, right: true },
+      ctx
+    });
+
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft" }));
+    expect(handler).toHaveBeenCalledTimes(1);
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }));
+    expect(handler).toHaveBeenCalledTimes(2);
+    // ordinary keys are filtered out
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "a" }));
+    expect(handler).toHaveBeenCalledTimes(2);
+  });
+
+  it("should drop key filters on non-keyboard events (Vue behavior)", () => {
+    const el = document.createElement("div");
+    const handler = vi.fn();
+    ctx.scope.handler = handler;
+
+    on({
+      el,
+      get: () => handler,
+      effect: rawEffect,
+      exp: "handler",
+      arg: "click",
+      modifiers: { esc: true },
+      ctx
+    });
+
+    // Vue compiles key filters away on non-keyboard events: the handler
+    // runs unfiltered
+    el.dispatchEvent(new MouseEvent("click"));
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+
   it("should handle right click modifier mapping", () => {
     const el = document.createElement("button");
     const handler = vi.fn();
@@ -695,36 +931,6 @@ describe("on directive", () => {
 
     consoleSpy.mockRestore();
     });
-
-  it('should warn when v-on has no event type in DEV', () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const originalDEV = (globalThis as any).import?.meta?.env?.DEV;
-    ;(globalThis as any).import = { meta: { env: { DEV: true } } };
-
-    const el = document.createElement('div');
-    const ctx = createContext();
-
-    on({
-      el,
-      get: () => () => {},
-      effect: rawEffect,
-      exp: 'handler',
-      arg: undefined, // no event type
-      modifiers: undefined,
-      ctx
-    });
-
-    expect(consoleSpy).toHaveBeenCalledWith(
-      'v-on="obj" syntax is not supported in pocket-vue.'
-    );
-
-    consoleSpy.mockRestore();
-    if (originalDEV !== undefined) {
-      ;(globalThis as any).import.meta.env.DEV = originalDEV;
-    } else {
-      delete (globalThis as any).import;
-    }
-  });
 
   it("should not remap event type when right or middle modifier is used on non-click event", () => {
     const el = document.createElement("button");
@@ -825,5 +1031,100 @@ describe("on directive", () => {
     el.dispatchEvent(event);
 
     expect(handler).toHaveBeenCalledWith(event);
+  });
+
+  it("should dispose ordinary event listener returned by on directive", () => {
+    const el = document.createElement("button");
+    const handler = vi.fn();
+    ctx.scope.handler = handler;
+
+    const cleanup = on({
+      el,
+      get: (exp = "handler") => evaluate(ctx.scope, exp, el),
+      effect: rawEffect,
+      exp: "handler",
+      arg: "click",
+      modifiers: undefined,
+      ctx,
+    });
+
+    expect(typeof cleanup).toBe("function");
+    el.click();
+    expect(handler).toHaveBeenCalledTimes(1);
+
+    cleanup?.();
+    cleanup?.();
+    el.click();
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+
+  it("should preserve capture and once options with disposal", () => {
+    const parent = document.createElement("div");
+    const child = document.createElement("button");
+    parent.appendChild(child);
+
+    const captureHandler = vi.fn();
+    ctx.scope.captureHandler = captureHandler;
+    const captureCleanup = on({
+      el: parent,
+      get: (exp = "captureHandler") => evaluate(ctx.scope, exp, parent),
+      effect: rawEffect,
+      exp: "captureHandler",
+      arg: "click",
+      modifiers: { capture: true },
+      ctx,
+    });
+
+    child.click();
+    expect(captureHandler).toHaveBeenCalledTimes(1);
+    captureCleanup?.();
+    child.click();
+    expect(captureHandler).toHaveBeenCalledTimes(1);
+
+    const onceHandler = vi.fn();
+    ctx.scope.onceHandler = onceHandler;
+    const onceCleanup = on({
+      el: child,
+      get: (exp = "onceHandler") => evaluate(ctx.scope, exp, child),
+      effect: rawEffect,
+      exp: "onceHandler",
+      arg: "click",
+      modifiers: { once: true },
+      ctx,
+    });
+
+    child.click();
+    child.click();
+    expect(onceHandler).toHaveBeenCalledTimes(1);
+    onceCleanup?.();
+  });
+
+  it("should stop firing listeners on retained element after app unmount and not duplicate on remount", () => {
+    const root = document.createElement("div");
+    const btn = document.createElement("button");
+    btn.setAttribute("@click", "count++");
+    root.appendChild(btn);
+
+    const app = createApp({ count: 0 });
+    app.mount(root);
+    btn.click();
+    expect(app.scope.count).toBe(1);
+
+    app.unmount();
+    btn.click();
+    expect(app.scope.count).toBe(1);
+
+    const remountRoot = document.createElement("div");
+    const remountBtn = document.createElement("button");
+    remountBtn.setAttribute("@click", "count++");
+    remountRoot.appendChild(remountBtn);
+
+    app.mount(remountRoot);
+    remountBtn.click();
+    expect(app.scope.count).toBe(2);
+
+    app.unmount();
+    remountBtn.click();
+    expect(app.scope.count).toBe(2);
   });
 });

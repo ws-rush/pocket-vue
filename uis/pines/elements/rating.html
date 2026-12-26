@@ -1,6 +1,8 @@
-<div v-scope="ratingComponent()">
+<div v-scope="ratingComponent()"
+    :class="{ 'animate-tick [animation-duration:2s] motion-reduce:[animation-duration:0.01ms]!': flash }"
+    @animationend="flash = false">
     <div class="flex flex-col items-center max-w-6xl mx-auto jusitfy-center">
-        <div ref="rated" class="absolute -mt-2 text-xs font-medium text-gray-900 duration-300 ease-out -translate-y-full opacity-0">Rated <span v-text="value"></span> Stars</div>
+        <div :class="{ 'opacity-0': !flash }" class="absolute -mt-2 text-xs font-medium text-gray-900 duration-300 ease-out -translate-y-full">Rated <span v-text="value"></span> Stars</div>
         <ul class="flex">
             <template v-for="star in max_stars">
                 <li @mouseover="hoverStar(star)" @mouseleave="mouseLeftStar" @click="rate(star)" class="px-1 cursor-pointer" :class="{ 'text-gray-400 cursor-not-allowed': disabled}">
@@ -19,6 +21,7 @@
 function ratingComponent() {
     return {
         disabled: false,
+        flash: false,
         max_stars: 5,
         stars: 0,
         value: 0,
@@ -35,12 +38,10 @@ function ratingComponent() {
             this.stars = star;
             this.value = star;
 
-            if (this.$refs.rated) {
-                this.$refs.rated.classList.remove('opacity-0');
-                setTimeout(() => {
-                    if (this.$refs.rated) this.$refs.rated.classList.add('opacity-0');
-                }, 2000);
-            }
+            // the 2-second flash is a CSS clock on the root (the
+            // rating-clock animation); animationend resets the flag, and
+            // the label fades via its existing transition
+            this.flash = true;
         },
         reset() {
             if (this.disabled) return;

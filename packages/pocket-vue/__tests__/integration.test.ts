@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { createApp } from '../src/app'
 import { reactive } from '@vue/reactivity'
 import { nextTick } from '../src/scheduler'
@@ -161,32 +161,24 @@ describe('integration tests', () => {
 
   describe('lifecycle and cleanup', () => {
     it('should clean up effects when unmounted', async () => {
-      container.innerHTML = '<div v-effect="trackEffect()"></div>'
+      container.innerHTML = '<div v-effect="trackEffect(count)"></div>'
 
-      let callCount = 0
-      const app = createApp({
-        trackEffect() {
-          callCount++
-        }
-      })
+      const trackEffect = vi.fn()
+      const data = reactive({ count: 0, trackEffect })
+      const app = createApp(data)
       app.mount(container)
-
-      // Wait for effect to run
       await nextTick()
+      expect(trackEffect).toHaveBeenCalledWith(0)
 
-      // The effect should have been called at least once
-      expect(callCount).toBeGreaterThan(0)
+      data.count = 1
+      await nextTick()
+      expect(trackEffect).toHaveBeenCalledTimes(2)
+      expect(trackEffect).toHaveBeenLastCalledWith(1)
 
-      const initialCallCount = callCount
-
-      // Properly unmount the app
       app.unmount()
-
-      // Wait to see if effect runs again (it shouldn't)
+      data.count = 2
       await nextTick()
-
-      // The effect should not run again after unmount
-      expect(callCount).toBe(initialCallCount)
+      expect(trackEffect).toHaveBeenCalledTimes(2)
     })
 
     it('should handle conditional rendering', async () => {
@@ -260,44 +252,70 @@ describe('integration tests', () => {
     })
   })
 
-  describe('performance optimizations', () => {
-    it('should batch DOM updates', () => {
-      container.innerHTML = `
-        <div>{{ count }}</div>
-        <div>{{ count }}</div>
-        <div>{{ count }}</div>
-      `
-
+  describe('rendering edge cases', () => {
+    it('renders the final value after rapid updates', async () => {
+      container.innerHTML = '<div>{{ count }}</div>'
       const data = reactive({ count: 0 })
       const app = createApp(data)
       app.mount(container)
-
-      const spy = vi.spyOn(container, 'querySelectorAll')
-
-      data.count = 1
-
-      expect(spy).not.toHaveBeenCalled()
+      for (let i = 0; i < 1000; i++) data.count = i
+      await nextTick()
+      expect(container.querySelector('div')?.textContent).toBe('999')
+      app.unmount()
     })
 
-    it('should avoid unnecessary re-renders', () => {
-      container.innerHTML = `
-        <div>{{ staticValue }}</div>
-        <div>{{ dynamicValue }}</div>
-      `
-
-      const data = reactive({
-        staticValue: 'static',
-        dynamicValue: 'dynamic'
-      })
-      const app = createApp(data)
+    it('renders a large list', () => {
+      container.innerHTML = '<div v-for="item in items">{{ item }}</div>'
+      const items = Array.from({ length: 10000 }, (_, i) => `Item ${i}`)
+      const app = createApp({ items })
       app.mount(container)
+      const rendered = container.querySelectorAll('div')
+      expect(rendered.length).toBe(10000)
+      expect(rendered[0]?.textContent).toBe('Item 0')
+      expect(rendered[9999]?.textContent).toBe('Item 9999')
+      app.unmount()
+    })
 
-      const staticDiv = container.querySelector('div:first-child')
-      const originalText = staticDiv?.textContent
+    it('renders HTML in interpolation as text', () => {
+      container.innerHTML = '<div>{{ content }}</div>'
+      const app = createApp({ content: '<script>alert("xss")</script>' })
+      app.mount(container)
+      const div = container.querySelector('div')!
+      expect(div.textContent).toBe('<script>alert("xss")</script>')
+      expect(div.innerHTML).toBe('&lt;script&gt;alert("xss")&lt;/script&gt;')
+      expect(div.querySelector('script')).toBeNull()
+      app.unmount()
+    })
 
-      data.dynamicValue = 'updated'
+    it('renders circular objects in interpolation', () => {
+      container.innerHTML = '<div>{{ obj }}</div>'
+      const obj: any = {}
+      obj.self = obj
+      const app = createApp({ obj })
+      app.mount(container)
+      expect(container.querySelector('div')?.textContent).toBe('[Object]')
+      app.unmount()
+    })
 
-      expect(staticDiv?.textContent).toBe(originalText)
+    it('renders an invalid nested expression as empty text', () => {
+      container.innerHTML = '<div>{{ malformed.expression[0] }}</div>'
+      const app = createApp({})
+      app.mount(container)
+      expect(container.querySelector('div')?.textContent).toBe('')
+      app.unmount()
+    })
+
+    it('mounts different form controls together', () => {
+      container.innerHTML = '<input v-model="value"><select v-model="selected"><option value="1">One</option><option value="2">Two</option></select><textarea v-model="text"></textarea><button @click="handleClick">Click</button>'
+      const handleClick = vi.fn()
+      const app = createApp({ value: 'test', selected: '1', text: 'textarea test', handleClick })
+      app.mount(container)
+      expect(container.querySelector('input')?.value).toBe('test')
+      expect(container.querySelector('select')?.value).toBe('1')
+      expect(container.querySelector('textarea')?.value).toBe('textarea test')
+      container.querySelector('button')?.click()
+      expect(handleClick).toHaveBeenCalledOnce()
+      app.unmount()
     })
   })
 })

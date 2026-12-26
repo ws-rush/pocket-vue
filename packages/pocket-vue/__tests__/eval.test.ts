@@ -259,10 +259,10 @@ describe('execute', () => {
     consoleErrorSpy.mockRestore()
   })
 
-  it('should cache compiled functions', () => {
+  it('should execute a repeated expression each time', () => {
     const exp = 'sideEffect()'
     execute(scope, exp, el)
-    execute(scope, exp, el) // Should use cached function
+    execute(scope, exp, el)
 
     expect(scope.sideEffect).toHaveBeenCalledTimes(2)
   })
@@ -323,41 +323,12 @@ describe('execute', () => {
     consoleWarnSpy.mockRestore()
   })
 
-  it('should invalidate cache on execution error', () => {
+  it('should handle runtime errors when repeating an expression', () => {
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
 
-    // Create a function that will be cached initially
-    const exp = 'count + 1'
-    execute(scope, exp, el) // Should cache the function
-
-    // Now execute with an expression that causes runtime error
-    const errorExp = 'nonexistent.property.access'
-    const result = execute(scope, errorExp, el)
-
-    expect(result).toBeUndefined()
-    expect(consoleErrorSpy).toHaveBeenCalled()
-
-    // The error expression should be removed from cache
-    // We can't directly test the cache, but we can verify the error was logged
-    expect(consoleErrorSpy).toHaveBeenCalledWith(
-      expect.stringContaining('Error executing expression'),
-      expect.any(Error)
-    )
-
-    consoleErrorSpy.mockRestore()
-  })
-
-  it('should handle runtime errors in cached functions', () => {
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    // First execute a valid expression to cache it
     const exp = 'sideEffect()'
     execute(scope, exp, el)
-
-    // Now modify scope to cause runtime error on next execution
     scope.sideEffect = () => { throw new Error('runtime error') }
-
-    // Execute again - should handle the error and remove from cache
     const result = execute(scope, exp, el)
 
     expect(result).toBeUndefined()

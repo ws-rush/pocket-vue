@@ -17,6 +17,31 @@ describe("bind directive", () => {
   });
 
   describe("v-bind", () => {
+    it("updates an attribute on a custom element", async () => {
+      if (!customElements.get("pocket-bind-test")) {
+        customElements.define("pocket-bind-test", class extends HTMLElement {});
+      }
+      container.innerHTML = '<pocket-bind-test :data-value="value"></pocket-bind-test>';
+      const data = reactive({ value: "initial" });
+      const app = createApp(data);
+      app.mount(container);
+      const element = container.querySelector("pocket-bind-test")!;
+      expect(element.getAttribute("data-value")).toBe("initial");
+      data.value = "updated";
+      await nextTick();
+      expect(element.getAttribute("data-value")).toBe("updated");
+      app.unmount();
+    });
+
+    it("binds ARIA and role attributes", () => {
+      container.innerHTML = '<button :aria-label="label" :role="role">Click</button>';
+      const app = createApp({ label: "Accessible button", role: "tab" });
+      app.mount(container);
+      const button = container.querySelector("button")!;
+      expect(button.getAttribute("aria-label")).toBe("Accessible button");
+      expect(button.getAttribute("role")).toBe("tab");
+      app.unmount();
+    });
     it("preserves static SVG classes while toggling a dynamic class", async () => {
       container.innerHTML = `<svg class="w-4 h-4" :class="{ 'rotate-180': expanded }"></svg>`;
       const app = createApp({ expanded: false });
