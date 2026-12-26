@@ -14,3 +14,6 @@ reports/
 decision.tsv
 **/test-results/
 **/playwright-report/
+
+# local-only UI sandbox, not part of the repo
+uis/basecoat/

@@ -26,5 +26,3 @@ jobs:
       - run: pnpm build
       - name: Verify Pines behavior and visibility checks
         run: pnpm pines test:dev && pnpm pines test tests/interactions.spec.mjs tests/harness.spec.mjs tests/gallery.spec.mjs
-      - name: Verify Basecoat examples and interactions
-        run: pnpm basecoat check && pnpm basecoat test
