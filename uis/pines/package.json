@@ -9,7 +9,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:dev": "node --test tests/dev-source.test.mjs"
   },
   "dependencies": {
     "highlight.js": "^11.12.0",

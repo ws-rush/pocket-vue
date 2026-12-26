@@ -27,6 +27,14 @@ The output in `uis/pines/dist/` includes the compiled assets, catalog, and uncha
 
 Tailwind CSS 4 compiles the styles. Native browser APIs provide some overlay behavior. A popover is not a modal focus trap.
 
+## Use the gallery
+
+The home page lists guides, elements, and nested examples. Links use `?start=introduction`, `?element=tabs`, or `?element=tabs-examples/example-01`. Detail pages keep the Pines logo and Back to list link.
+
+Component pages offer Preview and HTML tabs. Switching views preserves the running example. Reset remounts the original example, while Copy HTML copies the exact fetched fragment, not the rendered DOM. Arrow keys, Home, and End navigate the view tabs. The development server serves fragments unchanged so copied HTML does not include Vite's development script.
+
+The theme button changes gallery chrome and the HTML panel. It remembers your choice in `pines-theme` local storage when available. Unchanged snippets keep their authored colors on a light preview panel. Failed catalog or fragment requests show an error instead of an empty preview.
+
 ## Run browser checks
 
 Install Playwright's managed Chromium once:
@@ -43,7 +51,14 @@ To use system Chromium instead:
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm pines test
 ```
 
-The suite opens the production build at desktop and mobile widths. It checks named interaction cases and visibility guards. PR CI runs the interaction and visibility tests after the builds. Separate verifier tests reject hidden, transparent, and offscreen components, even when site chrome remains visible.
+Run the development-source check and the gallery checks after building:
+
+```bash
+pnpm pines test:dev
+PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm pines test tests/gallery.spec.mjs
+```
+
+The suite opens the production build at desktop and mobile widths. Gallery checks cover navigation, themes, exact source and clipboard contents, state preservation, reset, keyboard tabs, and fetch errors. PR CI also runs interaction and visibility tests. Separate verifier tests reject hidden, transparent, and offscreen components, even when site chrome remains visible.
 
 Reports and browser diagnostics go to `uis/pines/test-results/`. Missing images and failed browser operations remain failures.
 

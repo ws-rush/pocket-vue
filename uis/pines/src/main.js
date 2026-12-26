@@ -1,11 +1,7 @@
-/**
- * Entry point for the Pines UI Library reference site.
- *
- * Powered by pocket-vue.
- */
 import { createApp } from 'pocket-vue'
-import './app.js'
+import { Gallery } from './app.js'
 
-const app = createApp()
-
-window.mountPocketVue = (el = document.documentElement) => app.mount(el)
+const app = createApp({ Gallery }).mount('#pines-gallery')
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) app.unmount()
+})

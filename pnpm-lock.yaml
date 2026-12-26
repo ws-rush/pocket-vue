@@ -88,6 +88,28 @@ importers:
         specifier: ^4.0.2
         version: 4.0.2(@types/node@24.5.2)(@vitest/browser-playwright@4.0.2)(happy-dom@21.0.4)(jiti@2.7.0)(jsdom@24.1.3)(lightningcss@1.33.0)(terser@5.51.4)
 
+  uis/basecoat:
+    dependencies:
+      basecoat-css:
+        specifier: 1.5.2
+        version: 1.5.2
+      pocket-vue:
+        specifier: workspace:*
+        version: link:../../packages/pocket-vue
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.3.3
+        version: 4.3.4(vite@5.4.21(@types/node@24.5.2)(lightningcss@1.33.0)(terser@5.51.4))
+      playwright:
+        specifier: 1.56.1
+        version: 1.56.1
+      tailwindcss:
+        specifier: ^4.3.3
+        version: 4.3.4
+      vite:
+        specifier: ^5.4.11
+        version: 5.4.21(@types/node@24.5.2)(lightningcss@1.33.0)(terser@5.51.4)
+
   uis/pines:
     dependencies:
       highlight.js:
@@ -1583,6 +1605,9 @@ packages:
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
+
+  basecoat-css@1.5.2:
+    resolution: {integrity: sha512-zjiFnRRMd+H5n9wX0k7eoIVT7Z1cUIKSCTimCealL71Po03Fp5crbo2bpxSqGcDhit+lPv2JtIIS6Q2DGiwtnQ==}
 
   baseline-browser-mapping@2.11.35:
     resolution: {integrity: sha512-GNk8KX52CHqeNKGk8+7tZnQab/2k1t/BgrUHPKNdijzpEhF1saPQZHVKb6m5loSAxB39gyrTYw34Qf9CQ3u1qQ==}
@@ -4780,6 +4805,8 @@ snapshots:
     optional: true
 
   balanced-match@4.0.4: {}
+
+  basecoat-css@1.5.2: {}
 
   baseline-browser-mapping@2.11.35: {}
 
