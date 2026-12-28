@@ -1,0 +1,42 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="BasecoatDataTable()" class="w-full" data-table>
+  <label class="sr-only" for="payments-filter">Filter payments</label>
+  <input id="payments-filter" class="mb-4 h-8 w-full max-w-sm min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" placeholder="Filter emails..." type="search" data-table-filter :value="query" @input="query = $event.target.value">
+  <div class="relative w-full overflow-x-auto">
+    <table class="w-full caption-bottom text-sm">
+      <caption class="mt-4 text-sm text-muted-foreground">Recent payments</caption>
+      <thead class="[&_tr]:border-b"><tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"><th class="h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-foreground" scope="col">Status</th><th class="h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-foreground" scope="col" :aria-sort="sortDirection"><button type="button" data-table-sort @click="toggleSort">Email <span aria-hidden="true">↕</span></button></th><th class="h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-foreground" scope="col">Amount</th></tr></thead>
+      <tbody class="[&_tr:last-child]:border-0">
+        <tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted" v-for="row in visibleRows" :key="row.email"><td class="p-2 align-middle whitespace-nowrap">{{ row.status }}</td><td class="p-2 align-middle whitespace-nowrap">{{ row.email }}</td><td class="p-2 align-middle whitespace-nowrap">{{ row.amount }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-table-status role="status" class="mt-3 text-sm text-muted-foreground">{{ visibleRows.length }} of {{ rows.length }} rows</p>
+</div>
+<script>
+function BasecoatDataTable() {
+  return {
+    query: '',
+    sortDirection: 'none',
+    rows: [
+      { status: 'Success', email: 'alex@example.com', amount: '$316.00' },
+      { status: 'Processing', email: 'jordan@example.com', amount: '$242.00' },
+      { status: 'Success', email: 'sam@example.com', amount: '$837.00' },
+      { status: 'Failed', email: 'taylor@example.com', amount: '$721.00' }
+    ],
+    get visibleRows() {
+      const query = this.query.trim().toLocaleLowerCase();
+      const rows = this.rows.filter(row => (row.status + ' ' + row.email + ' ' + row.amount).toLocaleLowerCase().includes(query));
+      if (this.sortDirection !== 'none') {
+        const direction = this.sortDirection === 'ascending' ? 1 : -1;
+        rows.sort((a, b) => direction * a.email.localeCompare(b.email, undefined, { numeric: true, sensitivity: 'base' }));
+      }
+      return rows;
+    },
+    toggleSort() {
+      this.sortDirection = this.sortDirection === 'ascending' ? 'descending' : 'ascending';
+    }
+  };
+}
+</script>
+</div>

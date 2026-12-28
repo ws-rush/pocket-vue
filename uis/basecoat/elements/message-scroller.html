@@ -1,0 +1,42 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="BasecoatMessageScroller()" @vue:mounted="init" class="flex w-full max-w-sm flex-col gap-4 overflow-hidden rounded-xl bg-card pt-4 text-sm text-card-foreground ring-1 ring-foreground/10" data-message-scroller>
+  <header class="@container grid auto-rows-min grid-rows-[auto_auto] items-start gap-1 rounded-t-xl px-4"><h2 class="text-base leading-snug font-medium">Messages</h2><p class="text-sm text-muted-foreground">A scrollable conversation</p></header>
+  <section ref="viewport" class="h-48 overflow-auto px-4" tabindex="0" aria-label="Conversation" @scroll.passive="measure">
+    <ol ref="messages" class="grid gap-4"><li class="rounded-lg bg-muted p-3">Welcome to the conversation.</li><li class="rounded-lg bg-muted p-3">Messages stay inside this scroll area.</li><li class="rounded-lg bg-muted p-3">Scroll to read previous messages.</li><li class="rounded-lg bg-muted p-3">You have reached the latest message.</li></ol>
+  </section>
+  <footer class="flex items-center rounded-b-xl border-t bg-muted/50 p-4"><button class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50" type="button" data-scroll-bottom :disabled="atBottom" @click="latest">Scroll to latest</button></footer>
+</div>
+<script>
+function BasecoatMessageScroller() {
+  return {
+    atBottom: false,
+    measure() {
+      const viewport = this.$refs.viewport;
+      this.atBottom = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 2;
+    },
+    latest() {
+      const viewport = this.$refs.viewport;
+      viewport.scrollTop = viewport.scrollHeight;
+      this.measure();
+    },
+    refresh() {
+      if (this.atBottom) this.latest();
+      else this.measure();
+    },
+    init() {
+      const viewport = this.$refs.viewport;
+      const view = viewport.ownerDocument.defaultView;
+      const mutation = view.MutationObserver ? new view.MutationObserver(() => this.refresh()) : null;
+      const resize = view.ResizeObserver ? new view.ResizeObserver(() => this.refresh()) : null;
+      if (mutation) mutation.observe(viewport, { childList: true, subtree: true, characterData: true });
+      if (resize) { resize.observe(viewport); resize.observe(this.$refs.messages); }
+      this.latest();
+      return () => {
+        if (mutation) mutation.disconnect();
+        if (resize) resize.disconnect();
+      };
+    }
+  };
+}
+</script>
+</div>

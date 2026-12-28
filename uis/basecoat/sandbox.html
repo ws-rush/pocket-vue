@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Basecoat standalone examples</title></head>
+  <body>
+    <main class="mx-auto grid max-w-3xl gap-8 p-8"><h1 class="text-2xl font-semibold">Standalone component examples</h1><div id="examples" class="grid gap-8"></div><button id="remount" type="button" class="inline-flex h-8 w-fit shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50">Remount examples</button></main>
+    <script type="module">
+      import { createApp } from 'pocket-vue'
+      import './components.css'
+      const sources = import.meta.glob('./elements/*.html', { query: '?raw', import: 'default', eager: true })
+      const params = new URLSearchParams(location.search)
+      const component = params.get('component') || 'tabs'
+      const source = sources[`./elements/${component}.html`]
+      if (!source) throw new Error('Unknown component')
+      const count = Math.min(3, Math.max(1, Number(params.get('instances')) || 1))
+      const host = document.getElementById('examples')
+      let app
+      function mount() {
+        app?.unmount()
+        host.removeAttribute('data-ready')
+        host.replaceChildren()
+        for (let instance = 0; instance < count; instance++) {
+          const template = document.createElement('template')
+          template.innerHTML = source
+          const ids = new Map()
+          for (const el of template.content.querySelectorAll('[id]')) {
+            ids.set(el.id, `instance-${instance}-${el.id}`)
+            el.id = ids.get(el.id)
+          }
+          for (const el of template.content.querySelectorAll('*')) {
+            for (const attr of ['for', 'aria-controls', 'aria-labelledby', 'data-dialog-open']) {
+              if (!el.hasAttribute(attr)) continue
+              el.setAttribute(attr, el.getAttribute(attr).split(/\s+/).map(value => ids.get(value) || value).join(' '))
+            }
+          }
+          host.append(template.content)
+        }
+        for (const original of host.querySelectorAll('script')) {
+          const script = document.createElement('script')
+          for (const { name, value } of original.attributes) script.setAttribute(name, value)
+          script.textContent = original.textContent
+          original.replaceWith(script)
+        }
+        app = createApp()
+        app.mount(host)
+        host.dataset.ready = 'true'
+      }
+      mount()
+      document.getElementById('remount').addEventListener('click', mount)
+    </script>
+  </body>
+</html>

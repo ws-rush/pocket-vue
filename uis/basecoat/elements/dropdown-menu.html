@@ -1,0 +1,123 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div ref="root" v-scope="BasecoatDropdownMenu()" @vue:mounted="init" @keydown="onKeydown($event)" @focusout="onFocusout($event)">
+  <div id="demo-dropdown-menu" class="relative inline-flex">
+    <button ref="trigger" type="button" id="demo-dropdown-menu-trigger" aria-haspopup="menu" aria-controls="demo-dropdown-menu-menu" :aria-expanded="open" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50" @click="open ? close(false) : show('first')">Open</button>
+    <div ref="panel" id="demo-dropdown-menu-popover" data-popover :aria-hidden="!open" :hidden="!open" :inert="!open" :style="panelStyle" :data-side="side" class="absolute z-50 flex w-40 min-w-[anchor-size(width)] flex-col gap-0 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 aria-hidden:invisible aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none">
+      <div class="outline-hidden" role="menu" id="demo-dropdown-menu-menu" aria-labelledby="demo-dropdown-menu-trigger" @click="activate($event)">
+        <div role="group" aria-labelledby="demo-dropdown-account">
+          <div class="flex px-1.5 py-1 text-xs font-medium text-muted-foreground" data-group-label aria-hidden="true" id="demo-dropdown-account">My Account</div>
+          <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @focus="active = 0"><span>Profile</span><kbd class="ms-auto shrink-0 ps-8 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⇧⌘P</kbd></div>
+          <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @focus="active = 1"><span>Billing</span><kbd class="ms-auto shrink-0 ps-8 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘B</kbd></div>
+          <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @focus="active = 2"><span>Settings</span><kbd class="ms-auto shrink-0 ps-8 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘S</kbd></div>
+        </div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div role="group">
+          <div class="relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @focus="active = 3">Team</div>
+          <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @focus="active = 4"><span>New Team</span><kbd class="ms-auto shrink-0 ps-8 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘+T</kbd></div>
+        </div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div role="group">
+          <div class="relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @focus="active = 5">GitHub</div>
+          <div class="relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @focus="active = 6">Support</div>
+          <div class="relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" aria-disabled="true" tabindex="-1">API</div>
+        </div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div role="group">
+          <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @focus="active = 7"><span>Log out</span><kbd class="ms-auto shrink-0 ps-8 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⇧⌘Q</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function BasecoatDropdownMenu() {
+  return {
+    open: false,
+    active: -1,
+    selected: '',
+    alive: true,
+    side: 'bottom',
+    panelStyle: { position: 'fixed', inset: 'auto', margin: '0', translate: 'none', maxWidth: 'calc(100vw - 16px)', maxHeight: 'calc(100vh - 16px)', overflowY: 'auto' },
+    items() {
+      return Array.from(this.$refs.panel.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"])'));
+    },
+    show(edge) {
+      this.open = true;
+      queueMicrotask(() => {
+        if (!this.alive || !this.open) return;
+        this.position();
+        const items = this.items();
+        this.active = edge === 'last' ? items.length - 1 : 0;
+        if (items[this.active]) items[this.active].focus({ preventScroll: true });
+      });
+    },
+    close(restore) {
+      this.open = false;
+      this.active = -1;
+      if (restore) this.$refs.trigger.focus({ preventScroll: true });
+    },
+    activate(event) {
+      const item = event.target.closest('[role="menuitem"]');
+      if (!item || !this.$refs.panel.contains(item)) return;
+      if (item.getAttribute('aria-disabled') === 'true') { event.preventDefault(); return; }
+      this.selected = item.querySelector('span')?.textContent || item.textContent.trim();
+      this.close(true);
+    },
+    onKeydown(event) {
+      if (event.key === 'Escape' && this.open) {
+        event.preventDefault(); event.stopPropagation(); this.close(true); return;
+      }
+      const movement = ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key);
+      if (event.target === this.$refs.trigger && movement) {
+        event.preventDefault(); this.show(event.key === 'ArrowUp' || event.key === 'End' ? 'last' : 'first'); return;
+      }
+      if (!this.open || !this.$refs.panel.contains(event.target)) return;
+      if (movement) {
+        event.preventDefault();
+        const items = this.items();
+        const current = items.indexOf(event.target.closest('[role="menuitem"]'));
+        this.active = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+          : (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        if (items[this.active]) items[this.active].focus({ preventScroll: true });
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        const item = event.target.closest('[role="menuitem"]');
+        if (item && item.getAttribute('aria-disabled') !== 'true') item.click();
+      }
+    },
+    onFocusout(event) {
+      if (this.open && !this.$refs.root.contains(event.relatedTarget)) this.close(false);
+    },
+    position() {
+      if (!this.open) return;
+      const rect = this.$refs.trigger.getBoundingClientRect();
+      const panel = this.$refs.panel;
+      const win = panel.ownerDocument.defaultView;
+      const below = win.innerHeight - rect.bottom - 12;
+      const above = rect.top - 12;
+      this.side = panel.offsetHeight > below && above > below ? 'top' : 'bottom';
+      const available = Math.max(0, this.side === 'top' ? above : below);
+      this.panelStyle = { ...this.panelStyle,
+        minWidth: Math.min(rect.width, Math.max(0, win.innerWidth - 16)) + 'px',
+        left: Math.max(8, Math.min(rect.left, win.innerWidth - panel.offsetWidth - 8)) + 'px',
+        top: (this.side === 'top' ? Math.max(8, rect.top - Math.min(panel.offsetHeight, available) - 4) : rect.bottom + 4) + 'px',
+        maxHeight: available + 'px'
+      };
+    },
+    init() {
+      const root = this.$refs.root;
+      const doc = root.ownerDocument;
+      const win = doc.defaultView;
+      const controller = new win.AbortController();
+      const outside = event => { if (this.open && !root.contains(event.target)) this.close(false); };
+      const reposition = () => this.position();
+      doc.addEventListener('pointerdown', outside, { signal: controller.signal });
+      doc.addEventListener('focusin', outside, { signal: controller.signal });
+      win.addEventListener('resize', reposition, { signal: controller.signal });
+      win.addEventListener('scroll', reposition, { capture: true, passive: true, signal: controller.signal });
+      return () => { this.alive = false; controller.abort(); };
+    }
+  };
+}
+</script>
+</div>

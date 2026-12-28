@@ -1,0 +1,52 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="BasecoatQuestionnaire()" class="w-full max-w-sm">
+<form class="flex w-full flex-col gap-4 overflow-hidden rounded-xl bg-card pt-4 text-sm text-card-foreground ring-1 ring-foreground/10" data-questionnaire @submit.prevent="advance" @keydown="onKeydown($event)">
+  <header class="@container grid auto-rows-min grid-rows-[auto_auto] items-start gap-1 rounded-t-xl px-4"><p class="text-sm text-muted-foreground" data-question-progress>{{ complete ? 'Completed' : 'Question ' + (step + 1) + ' of 2' }}</p><h2 class="text-base leading-snug font-medium">Tell us about your project</h2></header>
+  <section class="px-4">
+    <fieldset data-question :hidden="complete || step !== 0" :disabled="complete || step !== 0">
+      <legend class="mb-3 font-medium">What are you building?</legend>
+      <label class="mb-2 flex items-center gap-2"><input ref="projectChoice" class="relative flex size-4 shrink-0 appearance-none rounded-full border border-input outline-none checked:border-primary checked:bg-primary checked:text-primary-foreground checked:before:absolute checked:before:top-1/2 checked:before:left-1/2 checked:before:size-2 checked:before:-translate-x-1/2 checked:before:-translate-y-1/2 checked:before:rounded-full checked:before:bg-primary-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:checked:border-primary dark:bg-input/30 dark:checked:bg-primary dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="radio" name="project" value="website" required v-model="answers.project" :disabled="complete || step !== 0"> A website</label>
+      <label class="flex items-center gap-2"><input class="relative flex size-4 shrink-0 appearance-none rounded-full border border-input outline-none checked:border-primary checked:bg-primary checked:text-primary-foreground checked:before:absolute checked:before:top-1/2 checked:before:left-1/2 checked:before:size-2 checked:before:-translate-x-1/2 checked:before:-translate-y-1/2 checked:before:rounded-full checked:before:bg-primary-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:checked:border-primary dark:bg-input/30 dark:checked:bg-primary dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="radio" name="project" value="application" v-model="answers.project" :disabled="complete || step !== 0"> An application</label>
+    </fieldset>
+    <fieldset data-question :hidden="complete || step !== 1" :disabled="complete || step !== 1">
+      <legend class="mb-3 font-medium">What is your project called?</legend>
+      <label class="sr-only" for="project-name">Project name</label>
+      <input ref="projectName" id="project-name" name="name" class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" placeholder="My project" required v-model="answers.name" :disabled="complete || step !== 1">
+    </fieldset>
+    <p data-question-result role="status" :hidden="!complete">Thanks. Your answers are ready.</p>
+  </section>
+  <footer class="flex items-center gap-2 rounded-b-xl border-t bg-muted/50 p-4">
+    <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50" data-question-back :disabled="complete || step === 0" @click="back">Back</button>
+    <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50" data-question-next :disabled="complete" @click="advance">{{ complete ? 'Completed' : step === 1 ? 'Finish' : 'Next' }}</button>
+  </footer>
+</form>
+</div>
+<script>
+function BasecoatQuestionnaire() {
+  return {
+    step: 0,
+    complete: false,
+    answers: { project: '', name: '' },
+    advance() {
+      if (this.complete) return;
+      const control = this.step === 0 ? this.$refs.projectChoice : this.$refs.projectName;
+      if (!control.checkValidity()) {
+        control.reportValidity();
+        control.focus();
+        return;
+      }
+      if (this.step === 1) this.complete = true;
+      else this.step += 1;
+    },
+    back() {
+      if (!this.complete && this.step > 0) this.step -= 1;
+    },
+    onKeydown(event) {
+      if (event.defaultPrevented || event.key !== 'Enter' || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !event.target.matches('input') || event.target.disabled) return;
+      event.preventDefault();
+      this.advance();
+    }
+  };
+}
+</script>
+</div>

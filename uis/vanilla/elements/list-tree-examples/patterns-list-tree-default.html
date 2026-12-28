@@ -1,0 +1,92 @@
+<!-- Adapted from Canonical Ltd., Vanilla Framework 4.61.0, LGPL-3.0.
+Source: templates/docs/examples/patterns/list-tree/default.html
+Revision: 0afdee45c2e14373e9c0df9c3f846148f08f84c9 -->
+<div data-vanilla-example="list-tree-examples/patterns-list-tree-default" ref="root" v-scope="VanillaListTreePatternsListTreeDefault()">
+<ul @focusin="focused = $event.target.dataset.treeControl || focused" @keydown="onKeydown($event)" aria-label="Example project files" class="mb-6 list-disc ml-1 pl-2 list-none" ref="tree" role="tree">
+<li :aria-expanded="expanded.folder" :aria-selected="selected === 'folder'" aria-expanded="false" class="mt-0.5 pl-8 relative focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring" role="treeitem">
+<button :aria-expanded="expanded.folder" :tabindex="focused === 'folder' ? 0 : -1" @click="expanded.folder = !expanded.folder; selected = 'folder'" aria-controls="vf-patterns-list-tree-default-sub-1" aria-expanded="false" class="[&[aria-expanded=false]::before]:size-icon cursor-pointer border-control bg-canvas px-4 py-1.5 text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 focus-visible:outline-solid focus-visible:-outline-offset-ring [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:outline-[color:buttontext] [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:[outline-style:dotted] [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:[outline-width:1px] inline-block text-ink mt-0 mr-0 mb-0 -ml-8 pt-0 pr-2 pb-0 pl-8 font-normal no-underline [background-position-x:0] [background-position-y:0] border-0 border-none border-current [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active)]:bg-transparent [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control [&:is(:hover:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active))]:bg-canvas [&:active:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover,[aria-expanded=true])]:bg-pressed [&:is(:hover,[data-is-active])]:text-link hover:underline motion-safe:duration-0 [&[aria-expanded=false]::before]:[content:'_'] [&[aria-expanded=false]::before]:pointer-events-none [&[aria-expanded=false]::before]:block [&[aria-expanded=false]::before]:absolute [&[aria-expanded=false]::before]:top-1 [&[aria-expanded=false]::before]:left-0 [&[aria-expanded=false]::before]:bg-select-chevron [&[aria-expanded=false]::before]:[transform:rotate(-90deg)]" data-tree-control="folder" id="vf-patterns-list-tree-default-sub-1-btn" type="button" :data-is-active="(selected === 'folder') ? '' : null">/folder</button>
+<ul :aria-hidden="!expanded.folder" :hidden="!expanded.folder" aria-hidden="true" aria-labelledby="vf-patterns-list-tree-default-sub-1-btn" class="[&[aria-hidden=false]::before]:size-icon mb-6 ml-4 list-disc pl-4 [&[aria-hidden=false]:not(:is([data-vanilla-example='list-tree-examples/patterns-list-tree-default']_[hidden]))]:block hidden list-none m-0 p-0 [&[aria-hidden=false]::before]:[content:'_'] [&[aria-hidden=false]::before]:pointer-events-none [&[aria-hidden=false]::before]:block [&[aria-hidden=false]::before]:absolute [&[aria-hidden=false]::before]:top-1 [&[aria-hidden=false]::before]:left-0 [&[aria-hidden=false]::before]:bg-select-chevron" hidden="" id="vf-patterns-list-tree-default-sub-1" role="group">
+<li :aria-selected="selected === 'file'" class="mt-0.5 pl-8 relative focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring" role="treeitem">
+<a :tabindex="focused === 'file' ? 0 : -1" @click="selected = 'file'" class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&:is([data-is-active],:hover)]:text-link [&:visited:not([data-is-active],:hover)]:text-visited text-ink cursor-pointer" data-tree-control="file" href="#vf-patterns-list-tree-default-tree-entry-0" id="vf-patterns-list-tree-default-tree-entry-0" tabindex="0" :data-is-active="(selected === 'file') ? '' : null">file</a>
+</li>
+</ul>
+</li>
+<li :aria-selected="selected === 'charm-helpers-sync.yaml'" class="mt-0.5 pl-8 relative focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring" role="treeitem">
+<a :tabindex="focused === 'charm-helpers-sync.yaml' ? 0 : -1" @click="selected = 'charm-helpers-sync.yaml'" class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&:is([data-is-active],:hover)]:text-link [&:visited:not([data-is-active],:hover)]:text-visited text-ink cursor-pointer" data-tree-control="charm-helpers-sync.yaml" href="#vf-patterns-list-tree-default-tree-entry-1" id="vf-patterns-list-tree-default-tree-entry-1" tabindex="0" :data-is-active="(selected === 'charm-helpers-sync.yaml') ? '' : null">
+      charm-helpers-sync.yaml
+    </a>
+</li>
+<li :aria-selected="selected === 'config.yaml'" class="mt-0.5 pl-8 relative focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring" role="treeitem">
+<a :tabindex="focused === 'config.yaml' ? 0 : -1" @click="selected = 'config.yaml'" class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&:is([data-is-active],:hover)]:text-link [&:visited:not([data-is-active],:hover)]:text-visited text-ink cursor-pointer" data-tree-control="config.yaml" href="#vf-patterns-list-tree-default-tree-entry-2" id="vf-patterns-list-tree-default-tree-entry-2" tabindex="0" :data-is-active="(selected === 'config.yaml') ? '' : null">
+      config.yaml
+    </a>
+</li>
+<li :aria-expanded="expanded.files" :aria-selected="selected === 'files'" aria-expanded="false" class="mt-0.5 pl-8 relative focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring" role="treeitem">
+<button :aria-expanded="expanded.files" :tabindex="focused === 'files' ? 0 : -1" @click="expanded.files = !expanded.files; selected = 'files'" aria-controls="vf-patterns-list-tree-default-sub-2" aria-expanded="false" class="[&[aria-expanded=false]::before]:size-icon cursor-pointer border-control bg-canvas px-4 py-1.5 text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 focus-visible:outline-solid focus-visible:-outline-offset-ring [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:outline-[color:buttontext] [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:[outline-style:dotted] [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:[outline-width:1px] inline-block text-ink mt-0 mr-0 mb-0 -ml-8 pt-0 pr-2 pb-0 pl-8 font-normal no-underline [background-position-x:0] [background-position-y:0] border-0 border-none border-current [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active)]:bg-transparent [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control [&:is(:hover:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active))]:bg-canvas [&:active:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover,[aria-expanded=true])]:bg-pressed [&:is(:hover,[data-is-active])]:text-link hover:underline motion-safe:duration-0 [&[aria-expanded=false]::before]:[content:'_'] [&[aria-expanded=false]::before]:pointer-events-none [&[aria-expanded=false]::before]:block [&[aria-expanded=false]::before]:absolute [&[aria-expanded=false]::before]:top-1 [&[aria-expanded=false]::before]:left-0 [&[aria-expanded=false]::before]:bg-select-chevron [&[aria-expanded=false]::before]:[transform:rotate(-90deg)]" data-tree-control="files" id="vf-patterns-list-tree-default-sub-2-btn" type="button" :data-is-active="(selected === 'files') ? '' : null">/files</button>
+<ul :aria-hidden="!expanded.files" :hidden="!expanded.files" aria-hidden="true" aria-labelledby="vf-patterns-list-tree-default-sub-2-btn" class="[&[aria-hidden=false]::before]:size-icon mb-6 ml-4 list-disc pl-4 [&[aria-hidden=false]:not(:is([data-vanilla-example='list-tree-examples/patterns-list-tree-default']_[hidden]))]:block hidden list-none m-0 p-0 [&[aria-hidden=false]::before]:[content:'_'] [&[aria-hidden=false]::before]:pointer-events-none [&[aria-hidden=false]::before]:block [&[aria-hidden=false]::before]:absolute [&[aria-hidden=false]::before]:top-1 [&[aria-hidden=false]::before]:left-0 [&[aria-hidden=false]::before]:bg-select-chevron" hidden="" id="vf-patterns-list-tree-default-sub-2" role="group">
+<li :aria-selected="selected === 'default_rsync'" class="mt-0.5 pl-8 relative focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring" role="treeitem">
+<a :tabindex="focused === 'default_rsync' ? 0 : -1" @click="selected = 'default_rsync'" class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&:is([data-is-active],:hover)]:text-link [&:visited:not([data-is-active],:hover)]:text-visited text-ink cursor-pointer" data-tree-control="default_rsync" href="#vf-patterns-list-tree-default-tree-entry-3" id="vf-patterns-list-tree-default-tree-entry-3" tabindex="0" :data-is-active="(selected === 'default_rsync') ? '' : null">
+          default_rsync
+        </a>
+</li>
+<li :aria-selected="selected === 'nagios_plugin.py'" class="mt-0.5 pl-8 relative focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring" role="treeitem">
+<a :tabindex="focused === 'nagios_plugin.py' ? 0 : -1" @click="selected = 'nagios_plugin.py'" class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&:is([data-is-active],:hover)]:text-link [&:visited:not([data-is-active],:hover)]:text-visited text-ink cursor-pointer" data-tree-control="nagios_plugin.py" href="#vf-patterns-list-tree-default-tree-entry-4" id="vf-patterns-list-tree-default-tree-entry-4" tabindex="0" :data-is-active="(selected === 'nagios_plugin.py') ? '' : null">
+          nagios_plugin.py
+        </a>
+</li>
+<li :aria-expanded="expanded.plugins" :aria-selected="selected === 'plugins'" aria-expanded="false" class="mt-0.5 pl-8 relative focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring" role="treeitem">
+<button :aria-expanded="expanded.plugins" :tabindex="focused === 'plugins' ? 0 : -1" @click="expanded.plugins = !expanded.plugins; selected = 'plugins'" aria-controls="vf-patterns-list-tree-default-sub-3" aria-expanded="false" class="[&[aria-expanded=false]::before]:size-icon cursor-pointer border-control bg-canvas px-4 py-1.5 text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 focus-visible:outline-solid focus-visible:-outline-offset-ring [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:outline-[color:buttontext] [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:[outline-style:dotted] [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:[outline-width:1px] inline-block text-ink mt-0 mr-0 mb-0 -ml-8 pt-0 pr-2 pb-0 pl-8 font-normal no-underline [background-position-x:0] [background-position-y:0] border-0 border-none border-current [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active)]:bg-transparent [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control [&:is(:hover:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active))]:bg-canvas [&:active:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover,[aria-expanded=true])]:bg-pressed [&:is(:hover,[data-is-active])]:text-link hover:underline motion-safe:duration-0 [&[aria-expanded=false]::before]:[content:'_'] [&[aria-expanded=false]::before]:pointer-events-none [&[aria-expanded=false]::before]:block [&[aria-expanded=false]::before]:absolute [&[aria-expanded=false]::before]:top-1 [&[aria-expanded=false]::before]:left-0 [&[aria-expanded=false]::before]:bg-select-chevron [&[aria-expanded=false]::before]:[transform:rotate(-90deg)]" data-tree-control="plugins" id="vf-patterns-list-tree-default-sub-3-btn" type="button" :data-is-active="(selected === 'plugins') ? '' : null">/plugins</button>
+<ul :aria-hidden="!expanded.plugins" :hidden="!expanded.plugins" aria-hidden="true" aria-labelledby="vf-patterns-list-tree-default-sub-3-btn" class="[&[aria-hidden=false]::before]:size-icon mb-6 ml-4 list-disc pl-4 [&[aria-hidden=false]:not(:is([data-vanilla-example='list-tree-examples/patterns-list-tree-default']_[hidden]))]:block hidden list-none m-0 p-0 [&[aria-hidden=false]::before]:[content:'_'] [&[aria-hidden=false]::before]:pointer-events-none [&[aria-hidden=false]::before]:block [&[aria-hidden=false]::before]:absolute [&[aria-hidden=false]::before]:top-1 [&[aria-hidden=false]::before]:left-0 [&[aria-hidden=false]::before]:bg-select-chevron" hidden="" id="vf-patterns-list-tree-default-sub-3" role="group">
+<li :aria-selected="selected === 'check_mem.pl'" class="mt-0.5 pl-8 relative focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring" role="treeitem">
+<a :tabindex="focused === 'check_mem.pl' ? 0 : -1" @click="selected = 'check_mem.pl'" class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&:is([data-is-active],:hover)]:text-link [&:visited:not([data-is-active],:hover)]:text-visited text-ink cursor-pointer" data-tree-control="check_mem.pl" href="#vf-patterns-list-tree-default-tree-entry-5" id="vf-patterns-list-tree-default-tree-entry-5" tabindex="0" :data-is-active="(selected === 'check_mem.pl') ? '' : null">
+              check_mem.pl
+            </a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p role="status" class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Selected project entry {{ selected }}. File contents are not loaded.</p><script>
+function VanillaListTreePatternsListTreeDefault() {
+      return {
+        expanded: { folder: false, files: false, plugins: false },
+        focused: 'folder',
+        selected: 'folder',
+        onKeydown(event) {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          const control = event.target.closest('[data-tree-control]');
+          if (!control || !this.$refs.tree.contains(control)) return;
+          const key = event.key;
+          if (key === ' ' && control.tagName === 'A') {
+            event.preventDefault();
+            control.click();
+            return;
+          }
+          if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key)) return;
+          event.preventDefault();
+          const controls = Array.from(this.$refs.tree.querySelectorAll('[data-tree-control]')).filter(item => !item.closest('[hidden]'));
+          const index = controls.indexOf(control);
+          const id = control.dataset.treeControl;
+          const branch = Object.prototype.hasOwnProperty.call(this.expanded, id);
+          let target;
+          if (key === 'Home') target = controls[0];
+          else if (key === 'End') target = controls[controls.length - 1];
+          else if (key === 'ArrowDown') target = controls[Math.min(index + 1, controls.length - 1)];
+          else if (key === 'ArrowUp') target = controls[Math.max(index - 1, 0)];
+          else if (key === 'ArrowRight' && branch) {
+            if (this.expanded[id]) target = controls[index + 1];
+            else this.expanded[id] = true;
+          } else if (key === 'ArrowLeft') {
+            if (branch && this.expanded[id]) this.expanded[id] = false;
+            else {
+              const group = control.closest('[role="group"]');
+              if (group) target = control.ownerDocument.getElementById(group.getAttribute('aria-labelledby'));
+            }
+          }
+          if (target) target.focus();
+        }
+      };
+    }
+</script></div>

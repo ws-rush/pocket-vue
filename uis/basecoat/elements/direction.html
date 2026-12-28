@@ -1,0 +1,30 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div class="flex w-full max-w-sm flex-col gap-4 overflow-hidden rounded-xl bg-card pt-4 text-sm text-card-foreground ring-1 ring-foreground/10" dir="rtl" lang="ar">
+  <header class="@container grid auto-rows-min grid-cols-[1fr_auto] grid-rows-[auto_auto] items-start gap-1 rounded-t-xl px-4">
+    <h2 class="text-base leading-snug font-medium">تسجيل الدخول إلى حسابك</h2>
+    <p class="text-sm text-muted-foreground">أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك</p>
+    <div class="col-start-2 row-span-2 row-start-1 self-start justify-self-end">
+      <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary underline-offset-4 transition-all outline-none select-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50">إنشاء حساب</button>
+    </div>
+  </header>
+  <section class="px-4">
+    <form id="direction-login" class="flex flex-col gap-6" @submit.prevent>
+      <div class="grid gap-2">
+        <label class="flex items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="direction-email">البريد الإلكتروني</label>
+        <input id="direction-email" class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="email" name="email" placeholder="m@example.com" required />
+      </div>
+      <div class="grid gap-2">
+        <div class="flex items-center">
+          <label class="flex items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="direction-password">كلمة المرور</label>
+          <a href="#" class="ms-auto inline-block text-sm underline-offset-4 hover:underline">نسيت كلمة المرور؟</a>
+        </div>
+        <input id="direction-password" class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="password" name="password" required />
+      </div>
+    </form>
+  </section>
+  <footer class="flex flex-col items-center gap-2 rounded-b-xl border-t bg-muted/50 p-4">
+    <button type="submit" form="direction-login" class="inline-flex h-8 w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50">تسجيل الدخول</button>
+    <button type="button" class="inline-flex h-8 w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50">تسجيل الدخول باستخدام Google</button>
+  </footer>
+</div>
+</div>

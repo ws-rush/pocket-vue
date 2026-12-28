@@ -1,0 +1,66 @@
+<!-- Adapted from Canonical Ltd., Vanilla Framework 4.61.0, LGPL-3.0.
+Source: templates/docs/examples/patterns/table-of-contents/sections.html
+Revision: 0afdee45c2e14373e9c0df9c3f846148f08f84c9 -->
+<div @vue:mounted="init" data-vanilla-example="table-of-contents-examples/patterns-table-of-contents-sections" ref="root" v-scope="VanillaTableOfContentsPatternsTableOfContentsSections()">
+<aside class="px-page-inset">
+<div class="pb-4 [&:not(:last-child)]:border-b-1 [&:not(:last-child)]:border-solid [&:not(:last-child)]:border-b-edge-subtle">
+<h2 class="mb-after-inline text-base font-strong small-caps">On this page</h2>
+<nav aria-label="Table of contents">
+<ul class="mb-6 list-none m-0 p-0">
+<li><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus block text-link pt-1 pb-1 data-[is-active]:font-strong" href="#vf-patterns-table-of-contents-sections-toc-install" data-p-table-of-contents__link="">Install from snap</a></li>
+<li><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus block text-link pt-1 pb-1 data-[is-active]:font-strong" href="#vf-patterns-table-of-contents-sections-toc-initialisation" data-p-table-of-contents__link="">Initialisation</a></li>
+<li><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus block text-link pt-1 pb-1 data-[is-active]:font-strong" href="#vf-patterns-table-of-contents-sections-toc-verification" data-p-table-of-contents__link="">Configuration verification</a>
+<ul class="list-none mt-0 mb-0 ml-4 mr-0 p-0">
+<li><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus block text-link pt-1 pb-1 data-[is-active]:font-strong" href="#vf-patterns-table-of-contents-sections-toc-networkd" data-p-table-of-contents__link="">Networkd backend</a></li>
+<li><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus block text-link pt-1 pb-1 data-[is-active]:font-strong" href="#vf-patterns-table-of-contents-sections-toc-network-manager" data-p-table-of-contents__link="">NetworkManager backend</a></li>
+</ul>
+</li>
+<li><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus block text-link pt-1 pb-1 data-[is-active]:font-strong" href="#vf-patterns-table-of-contents-sections-toc-statuses" data-p-table-of-contents__link="">Service statuses</a></li>
+</ul>
+</nav>
+</div>
+<div class="pb-4 [&:not(:last-child)]:border-b-1 [&:not(:last-child)]:border-solid [&:not(:last-child)]:border-b-edge-subtle">
+<h2 class="mb-after-inline text-base font-strong small-caps">Resources</h2>
+<nav aria-label="Resources">
+<ul class="mb-6 list-none m-0 p-0">
+<li><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus block text-link pt-1 pb-1 data-[is-active]:font-strong" href="https://documentation.ubuntu.com/" data-p-table-of-contents__link="">Documentation</a></li>
+<li><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus block text-link pt-1 pb-1 data-[is-active]:font-strong" href="https://discourse.ubuntu.com/" data-p-table-of-contents__link="">Forum</a></li>
+<li><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus block text-link pt-1 pb-1 data-[is-active]:font-strong" href="https://github.com/canonical/vanilla-framework" data-p-table-of-contents__link="">GitHub</a></li>
+</ul>
+</nav>
+</div>
+</aside>
+<section id="vf-patterns-table-of-contents-sections-toc-install" tabindex="-1" class="min-h-[55vh] scroll-mt-4"><h2 class="mb-after-title font-fine pt-before-title text-title">Install from snap</h2><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Install the snap package using your system package manager. Review the publisher and channel before installation.</p><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0"><a href="https://documentation.ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Read Ubuntu documentation</a> for configuration details.</p></section><section id="vf-patterns-table-of-contents-sections-toc-initialisation" tabindex="-1" class="min-h-[55vh] scroll-mt-4"><h2 class="mb-after-title font-fine pt-before-title text-title">Initialisation</h2><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Initialise the installed service and choose the network interfaces that it may manage. Keep a record of the initial configuration.</p><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0"><a href="https://documentation.ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Read Ubuntu documentation</a> for configuration details.</p></section><section id="vf-patterns-table-of-contents-sections-toc-verification" tabindex="-1" class="min-h-[55vh] scroll-mt-4"><h2 class="mb-after-title font-fine pt-before-title text-title">Configuration verification</h2><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Compare the running configuration with your intended settings. Confirm that required interfaces and routes are present before proceeding.</p><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0"><a href="https://documentation.ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Read Ubuntu documentation</a> for configuration details.</p></section><section id="vf-patterns-table-of-contents-sections-toc-networkd" tabindex="-1" class="min-h-[55vh] scroll-mt-4"><h2 class="mb-after-title font-fine pt-before-title text-title">Networkd backend</h2><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Inspect the generated networkd configuration and confirm that each managed interface is configured. Check the service log if an interface is unavailable.</p><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0"><a href="https://documentation.ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Read Ubuntu documentation</a> for configuration details.</p></section><section id="vf-patterns-table-of-contents-sections-toc-network-manager" tabindex="-1" class="min-h-[55vh] scroll-mt-4"><h2 class="mb-after-title font-fine pt-before-title text-title">NetworkManager backend</h2><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Inspect the active connection profiles and verify that NetworkManager owns the intended devices. Confirm DNS and routing configuration.</p><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0"><a href="https://documentation.ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Read Ubuntu documentation</a> for configuration details.</p></section><section id="vf-patterns-table-of-contents-sections-toc-statuses" tabindex="-1" class="min-h-[55vh] scroll-mt-4"><h2 class="mb-after-title font-fine pt-before-title text-title">Service statuses</h2><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Check the service status and recent log entries. Resolve failed units before you rely on the configured network.</p><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0"><a href="https://documentation.ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Read Ubuntu documentation</a> for configuration details.</p></section><script>
+function VanillaTableOfContentsPatternsTableOfContentsSections() {
+  return {
+    init() {
+      const root = this.$refs.root;
+      const doc = root.ownerDocument;
+      const win = doc.defaultView;
+      const links = [...root.querySelectorAll('[data-p-table-of-contents__link]')].filter(link => link.hash && link.origin === win.location.origin);
+      const entries = links.map(link => ({ link, section: doc.getElementById(link.hash.slice(1)) }));
+      const controller = new AbortController();
+      let frame = 0;
+      const update = () => {
+        const threshold = Math.min(120, win.innerHeight * .2);
+        let active = entries[0];
+        for (const entry of entries) { if (entry.section.getBoundingClientRect().top <= threshold) active = entry; }
+        if (win.scrollY + win.innerHeight >= doc.documentElement.scrollHeight - 2) active = entries.at(-1);
+        for (const entry of entries) {
+          entry.link.toggleAttribute('data-is-active', entry === active);
+          if (entry === active) entry.link.setAttribute('aria-current', 'location');
+          else entry.link.removeAttribute('aria-current');
+        }
+      };
+      const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+      const observer = new IntersectionObserver(update, { rootMargin: '-10% 0px -60% 0px', threshold: [0, 1] });
+      entries.forEach(entry => observer.observe(entry.section));
+      win.addEventListener('scroll', schedule, { passive: true, signal: controller.signal });
+      win.addEventListener('resize', schedule, { signal: controller.signal });
+      win.addEventListener('hashchange', schedule, { signal: controller.signal });
+      update();
+      return () => { observer.disconnect(); controller.abort(); cancelAnimationFrame(frame); };
+    }
+  };
+}
+</script></div>

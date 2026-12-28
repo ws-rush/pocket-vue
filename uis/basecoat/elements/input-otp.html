@@ -1,0 +1,38 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="BasecoatOtp()" @vue:mounted="init">
+  <div class="relative inline-flex max-w-full items-center has-disabled:opacity-50" id="otp-demo">
+    <input ref="input" class="absolute inset-0 z-20 size-full cursor-text text-left font-mono text-base leading-none tracking-[-0.5em] opacity-0 selection:bg-transparent autofill:opacity-0 disabled:cursor-not-allowed supports-[-webkit-touch-callout:none]:bg-transparent supports-[-webkit-touch-callout:none]:text-transparent supports-[-webkit-touch-callout:none]:caret-transparent supports-[-webkit-touch-callout:none]:opacity-100 supports-[-webkit-touch-callout:none]:outline-none" type="text" name="code" aria-label="Verification code" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="6" value="123456" :value="code" dir="ltr" @input="sync($event)" @change="sync($event)" @focus="focused = true; sync($event)" @blur="focused = false" @click="sync($event)" @keyup="sync($event)" @select="sync($event)">
+    <div class="pointer-events-none flex items-center gap-2 forced-colors:in-focus-within:outline-2" aria-hidden="true"><div class="flex items-center rounded-lg">
+      <span class="relative flex size-8 shrink-0 items-center justify-center border-y border-e border-input text-sm transition-all outline-none first:rounded-s-lg first:border-s last:rounded-e-lg data-active:z-10 data-active:border-ring data-active:ring-3 data-active:ring-ring/50 data-caret:after:pointer-events-none data-caret:after:absolute data-caret:after:h-4 data-caret:after:w-px data-caret:after:bg-foreground motion-safe:data-caret:after:animate-caret motion-reduce:transition-none dark:bg-input/30 forced-colors:data-active:outline-2" v-for="index in [0, 1, 2, 3, 4, 5]" :key="index" :data-active="focused && (index === start || index > start && index < end) ? '' : null" :data-caret="focused && index === start && start === end && !code[index] ? '' : null" v-text="code[index] || ''"></span>
+    </div></div>
+  </div>
+</div>
+<script>
+function BasecoatOtp() {
+  return {
+    code: '123456',
+    focused: false,
+    start: 0,
+    end: 0,
+    sync(event) {
+      const input = event.target
+      this.code = input.value.replace(/[^0-9]/g, '').slice(0, 6)
+      if (input.value !== this.code) input.value = this.code
+      this.start = Math.min(input.selectionStart ?? this.code.length, 5)
+      this.end = input.selectionEnd ?? this.start
+    },
+    init() {
+      const controller = new AbortController()
+      let active = true
+      const input = this.$refs.input
+      input.form?.addEventListener('reset', event => {
+        queueMicrotask(() => {
+          if (active && !event.defaultPrevented) this.sync({ target: input })
+        })
+      }, { signal: controller.signal })
+      return () => { active = false; controller.abort() }
+    }
+  }
+}
+</script>
+</div>

@@ -1,0 +1,38 @@
+<div class="flex w-full max-w-sm items-center justify-center gap-4">
+<div v-scope="BasecoatAccordion()" class="w-full max-w-sm">
+<section class="flex w-full max-w-[440px] flex-col">
+  <details class="group not-last:border-b [&::details-content]:opacity-0 open:[&::details-content]:opacity-100" :open="openItem === 0" @toggle="toggle(0, $event)">
+    <summary class="relative flex w-full flex-1 cursor-pointer list-none items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden" :aria-expanded="openItem === 0">
+      What are your shipping options?
+      <svg class="pointer-events-none ms-auto size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section class="overflow-hidden pt-0 pb-2.5 text-sm">We offer standard (5-7 days), express (2-3 days), and overnight shipping. Free shipping on international orders.</section>
+  </details>
+  <details class="group not-last:border-b [&::details-content]:opacity-0 open:[&::details-content]:opacity-100" :open="openItem === 1" @toggle="toggle(1, $event)">
+    <summary class="relative flex w-full flex-1 cursor-pointer list-none items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden" :aria-expanded="openItem === 1">
+      What is your return policy?
+      <svg class="pointer-events-none ms-auto size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section class="overflow-hidden pt-0 pb-2.5 text-sm">You can return items within 30 days of delivery. Items must be unused and in their original packaging.</section>
+  </details>
+  <details class="group not-last:border-b [&::details-content]:opacity-0 open:[&::details-content]:opacity-100" :open="openItem === 2" @toggle="toggle(2, $event)">
+    <summary class="relative flex w-full flex-1 cursor-pointer list-none items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden" :aria-expanded="openItem === 2">
+      How can I contact customer support?
+      <svg class="pointer-events-none ms-auto size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section class="overflow-hidden pt-0 pb-2.5 text-sm">Email support@example.com or use live chat during business hours.</section>
+  </details>
+</section>
+</div>
+<script>
+function BasecoatAccordion() {
+  return {
+    openItem: 0,
+    toggle(index, event) {
+      if (event.currentTarget.open) this.openItem = index;
+      else if (this.openItem === index) this.openItem = null;
+    }
+  };
+}
+</script>
+</div>

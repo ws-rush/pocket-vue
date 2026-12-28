@@ -1,0 +1,87 @@
+<div class="flex w-full max-w-[400px] items-center justify-center gap-4">
+<div v-scope="BasecoatTabs()" @vue:mounted="init" class="w-full max-w-[400px]">
+<div class="flex w-full flex-col gap-2 has-[[aria-orientation=vertical]]:flex-row" id="demo-tabs-with-panels">
+  <nav ref="tablist" role="tablist" aria-label="Settings" :aria-orientation="orientation" class="group inline-flex h-8 w-full items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground aria-[orientation=vertical]:h-fit aria-[orientation=vertical]:flex-col" @keydown="onKeydown($event)">
+    <button class="relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all outline-none group-aria-[orientation=vertical]:w-full group-aria-[orientation=vertical]:justify-start after:absolute after:bg-foreground after:opacity-0 after:transition-opacity hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-sm dark:text-muted-foreground dark:hover:text-foreground aria-selected:dark:border-input aria-selected:dark:bg-input/30 aria-selected:dark:text-foreground" type="button" role="tab" id="demo-tabs-with-panels-tab-1" aria-controls="demo-tabs-with-panels-panel-1" :aria-selected="selected === 0" :tabindex="selected === 0 ? 0 : -1" @click="select(0)">Account</button>
+    <button class="relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all outline-none group-aria-[orientation=vertical]:w-full group-aria-[orientation=vertical]:justify-start after:absolute after:bg-foreground after:opacity-0 after:transition-opacity hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-sm dark:text-muted-foreground dark:hover:text-foreground aria-selected:dark:border-input aria-selected:dark:bg-input/30 aria-selected:dark:text-foreground" type="button" role="tab" id="demo-tabs-with-panels-tab-2" aria-controls="demo-tabs-with-panels-panel-2" :aria-selected="selected === 1" :tabindex="selected === 1 ? 0 : -1" @click="select(1)">Password</button>
+  </nav>
+  <div class="flex-1 text-sm outline-none" role="tabpanel" id="demo-tabs-with-panels-panel-1" aria-labelledby="demo-tabs-with-panels-tab-1" tabindex="0" :hidden="selected !== 0">
+    <div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-card pt-4 text-sm text-card-foreground ring-1 ring-foreground/10">
+      <header class="@container grid auto-rows-min grid-rows-[auto_auto] items-start gap-1 rounded-t-xl px-4">
+        <h2 class="text-base leading-snug font-medium">Account</h2>
+        <p class="text-sm text-muted-foreground">Make changes to your account here. Click save when you're done.</p>
+      </header>
+      <section class="px-4">
+        <form class="grid gap-4">
+          <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+            <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-tabs-account-name">Name</label>
+            <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="text" id="demo-tabs-account-name" value="Pedro Duarte" />
+          </div>
+          <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+            <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-tabs-account-username">Username</label>
+            <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="text" id="demo-tabs-account-username" value="@peduarte" />
+          </div>
+        </form>
+      </section>
+      <footer class="flex items-center rounded-b-xl border-t bg-muted/50 p-4"><button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50">Save changes</button></footer>
+    </div>
+  </div>
+  <div class="flex-1 text-sm outline-none" role="tabpanel" id="demo-tabs-with-panels-panel-2" aria-labelledby="demo-tabs-with-panels-tab-2" tabindex="0" :hidden="selected !== 1">
+    <div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-card pt-4 text-sm text-card-foreground ring-1 ring-foreground/10">
+      <header class="@container grid auto-rows-min grid-rows-[auto_auto] items-start gap-1 rounded-t-xl px-4">
+        <h2 class="text-base leading-snug font-medium">Password</h2>
+        <p class="text-sm text-muted-foreground">Change your password here. After saving, you'll be logged out.</p>
+      </header>
+      <section class="px-4">
+        <form class="grid gap-4">
+          <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+            <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-tabs-password-current">Current password</label>
+            <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="password" id="demo-tabs-password-current" />
+          </div>
+          <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+            <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-tabs-password-new">New password</label>
+            <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="password" id="demo-tabs-password-new" />
+          </div>
+        </form>
+      </section>
+      <footer class="flex items-center rounded-b-xl border-t bg-muted/50 p-4"><button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50">Save password</button></footer>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+function BasecoatTabs() {
+  return {
+    selected: 0,
+    orientation: 'horizontal',
+    disabled(tab) {
+      return !tab || tab.disabled || tab.hasAttribute('disabled') || tab.getAttribute('aria-disabled') === 'true' || (tab.hasAttribute('data-disabled') && tab.getAttribute('data-disabled') !== 'false');
+    },
+    init() {
+      const tabs = Array.from(this.$refs.tablist.children);
+      if (this.disabled(tabs[this.selected])) this.selected = tabs.findIndex(tab => !this.disabled(tab));
+    },
+    select(index) {
+      if (!this.disabled(this.$refs.tablist.children[index])) this.selected = index;
+    },
+    onKeydown(event) {
+      const list = this.$refs.tablist;
+      const tabs = Array.from(list.children);
+      const current = tabs.indexOf(event.target);
+      if (current < 0 || this.disabled(event.target) || event.altKey || event.ctrlKey || event.metaKey) return;
+      const vertical = list.getAttribute('aria-orientation') === 'vertical';
+      const direction = list.ownerDocument.defaultView.getComputedStyle(list).direction === 'rtl' ? -1 : 1;
+      const delta = vertical ? { ArrowUp: -1, ArrowDown: 1 }[event.key] : { ArrowLeft: -direction, ArrowRight: direction }[event.key];
+      if (delta === undefined && !['Home', 'End', 'Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      const enabled = tabs.filter(tab => !this.disabled(tab));
+      const next = event.key === 'Home' ? enabled[0] : event.key === 'End' ? enabled[enabled.length - 1] : delta === undefined ? event.target : enabled[(enabled.indexOf(event.target) + delta + enabled.length) % enabled.length];
+      if (next) {
+        this.selected = tabs.indexOf(next);
+        next.focus();
+      }
+    }
+  };
+}
+</script>
+</div>

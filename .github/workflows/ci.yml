@@ -24,5 +24,9 @@ jobs:
       - run: pnpm test:once
       - run: pnpm pocket-vue test:release
       - run: pnpm build
+      - name: Verify Basecoat examples
+        run: pnpm basecoat check && pnpm basecoat test
+      - name: Verify Vanilla examples
+        run: pnpm vanilla test
       - name: Verify Pines behavior and visibility checks
         run: pnpm pines test:dev && pnpm pines test tests/interactions.spec.mjs tests/harness.spec.mjs tests/gallery.spec.mjs

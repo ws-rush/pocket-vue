@@ -1,0 +1,31 @@
+Vanilla Framework example images and CSS artwork
+
+Source and example selection by Canonical Ltd.
+Vanilla Framework 4.61.0, revision 0afdee45c2e14373e9c0df9c3f846148f08f84c9.
+https://github.com/canonical/vanilla-framework/tree/0afdee45c2e14373e9c0df9c3f846148f08f84c9
+
+The pinned project's CONTRIBUTING.md states that project content is licensed
+CC BY-SA 4.0 and the underlying formatting and display code is LGPLv3.
+See UPSTREAM-CONTRIBUTING.md and CC-BY-SA-4.0.txt. This is the project's
+content notice, not a claim that Canonical owns every referenced logo.
+
+The illustration bytes are unmodified downloads of the exact URLs in
+SOURCES.json. Cloudinary's existing transforms are retained as separate
+1x and 2x assets. The download request uses Accept: */* and does not
+recompress or edit images. Existing SVG metadata remains intact.
+No additional asset-specific licence notice was supplied in the
+downloaded SVG metadata or HTTP headers. Embedded colour profiles retain
+Copyright (c) 1998 Hewlett-Packard Company and Copyright 2000 Adobe Systems
+Incorporated where present. SOURCES.json identifies the affected files.
+Those profile notices do not identify the photographer or image creator.
+
+Canonical and Ubuntu marks belong to Canonical Ltd. Third-party logos and
+product marks belong to their respective owners. Copyright licences do not
+grant trademark rights. These are the original documentation illustrations,
+not endorsements of this port. Review the owners' brand and usage terms
+before reusing marks outside these examples.
+https://canonical.com/legal/intellectual-property-policy
+https://design.ubuntu.com/brand
+
+Retain this notice, SOURCES.json, UPSTREAM-CONTRIBUTING.md, CC-BY-SA-4.0.txt,
+and the embedded image metadata when copying the images directory.

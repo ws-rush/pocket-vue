@@ -1,0 +1,24 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/divided-section/no-description.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="divided-section-examples/patterns-divided-section-no-description">
+
+<section class="pb-section">
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-page px-page-inset">
+<hr class="border-0 border-t border-edge h-px bg-edge w-full mt-0 mb-2 relative max-lg:col-span-4 border-none border-current lg:col-span-8">
+<div class="col-span-4">
+<h2 class="mb-after-title font-fine pt-before-title text-title">The quick brown fox jumps over the lazy dog</h2></div>
+<div class="col-span-4">
+<ol class="list-decimal pl-4 flex mb-0 ml-0 [counter-reset:p-stepped-list-counter_0] flex-col list-none after:clear-both after:content-[''] after:block p-0!"><li class="ml-0 [counter-increment:p-stepped-list-counter_1] float-none w-full relative overflow-visible pb-0! before:font-strong">
+<div class="before:font-strong before:[content:counter(p-stepped-list-counter)_'.'] before:text-right before:w-6 before:h-6 before:mr-6 before:block before:absolute before:left-0 pb-6 ml-0 pl-12 list-none relative"><h3 class="max-w-prose not-italic mb-4 text-base font-strong p-0!">To get started, install the MicroCeph snap with the following command on each node to be used in the cluster:</h3><div><pre class="mb-6 overflow-auto bg-code px-4 py-2 font-mono text-ink">sudo snap install microceph</pre>
+</div></div>
+</li><hr class="border-0 border-t border-edge h-px bg-edge-subtle w-full mt-0 mb-2 relative border-none border-current"><li class="ml-0 [counter-increment:p-stepped-list-counter_1] float-none w-full relative overflow-visible pb-0! before:font-strong">
+<div class="before:font-strong before:[content:counter(p-stepped-list-counter)_'.'] before:text-right before:w-6 before:h-6 before:mr-6 before:block before:absolute before:left-0 pb-6 ml-0 pl-12 list-none relative"><h3 class="max-w-prose not-italic mb-4 text-base font-strong p-0!">Then bootstrap the cluster:</h3><div><pre class="mb-6 overflow-auto bg-code px-4 py-2 font-mono text-ink">sudo microceph cluster bootstrap</pre>
+</div></div>
+</li><hr class="border-0 border-t border-edge h-px bg-edge-subtle w-full mt-0 mb-2 relative border-none border-current"><li class="ml-0 [counter-increment:p-stepped-list-counter_1] float-none w-full relative overflow-visible pb-0! before:font-strong">
+<div class="before:font-strong before:[content:counter(p-stepped-list-counter)_'.'] before:text-right before:w-6 before:h-6 before:mr-6 before:block before:absolute before:left-0 ml-0 pl-12 list-none relative"><h3 class="max-w-prose not-italic mb-4 text-base font-strong p-0!">Check the cluster status with the following command:</h3><div><pre class="mb-6 overflow-auto bg-code px-4 py-2 font-mono text-ink">sudo microceph.ceph status</pre>
+</div><div><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Here you should see that there is a single node in the cluster.</p></div></div>
+</li></ol>
+</div>
+</div>
+</section>
+
+</div>

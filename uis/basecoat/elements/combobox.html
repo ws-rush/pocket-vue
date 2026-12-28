@@ -1,0 +1,124 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="BasecoatCombobox()" @vue:mounted="init" ref="root" @keydown="onKeydown($event)" @focusout="onFocusout($event)">
+  <div id="framework-combobox" class="relative inline-flex w-fit flex-col" :data-value="value">
+    <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent py-1 ps-2.5 pe-8 text-base outline-hidden transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" ref="control" type="text" role="combobox" aria-label="Framework" placeholder="Select a framework" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-haspopup="listbox" :aria-expanded="String(open)" aria-controls="framework-combobox-listbox" :aria-activedescendant="open && active ? uid + '-' + active : null" v-model="text" @click="show()" @input="filter($event.target.value)" />
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute end-2.5 top-1/2 size-4 shrink-0 -translate-y-1/2 text-muted-foreground"><path d="m6 9 6 6 6-6" /></svg>
+    <div class="absolute start-0 top-full isolate z-50 mt-1 flex max-h-72 w-max min-w-[max(100%,9rem)] flex-col gap-0 overflow-hidden rounded-lg bg-popover p-0 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 aria-hidden:invisible aria-hidden:-translate-y-2 aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none" id="framework-combobox-popover" data-popover :aria-hidden="String(!open)" :hidden="!open" v-show="open">
+      <div class="max-h-[min(18rem,var(--available-height,18rem))] scroll-py-1 overflow-x-hidden overflow-y-auto p-1 outline-hidden not-has-[[role=option]]:p-0 not-has-[[role=option]]:before:block not-has-[[role=option]]:before:px-3 not-has-[[role=option]]:before:py-2 not-has-[[role=option]]:before:text-center not-has-[[role=option]]:before:text-sm not-has-[[role=option]]:before:text-muted-foreground not-has-[[role=option]]:before:content-[attr(data-empty)]" role="listbox" id="framework-combobox-listbox" aria-label="Frameworks" aria-orientation="vertical" data-empty="No items found.">
+        <div class="relative flex w-full cursor-default items-center gap-2 truncate rounded-md py-1 ps-1.5 pe-8 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden aria-selected:bg-[image:var(--check-icon)] aria-selected:bg-size-[0.875rem] aria-selected:bg-position-[center_right_0.5rem] aria-selected:bg-no-repeat data-active:bg-accent data-active:text-accent-foreground rtl:aria-selected:bg-position-[center_left_0.5rem]" v-for="option in visible" :key="option.value" :ref="'option-' + option.value" :id="uid + '-' + option.value" role="option" :data-value="option.value" :aria-selected="String(value === option.value)" :aria-disabled="String(option.disabled)" :data-active="active === option.value ? '' : null" tabindex="-1" @pointerdown.prevent @pointermove="if (!option.disabled) active = option.value" @click="choose(option)">{{ option.label }}</div>
+      </div>
+      <span role="status" class="sr-only">{{ visible.length ? '' : 'No items found.' }}</span>
+    </div>
+    <input ref="field" type="hidden" name="framework" :value="value" />
+  </div>
+</div>
+<script>
+function BasecoatCombobox() {
+  return {
+    open: false,
+    value: '',
+    text: '',
+    query: '',
+    active: '',
+    disposed: false,
+    uid: 'bc-combobox-' + Math.random().toString(36).slice(2),
+    options: [
+      { value: 'Next.js', label: 'Next.js', disabled: false },
+      { value: 'SvelteKit', label: 'SvelteKit', disabled: false },
+      { value: 'Nuxt.js', label: 'Nuxt.js', disabled: false },
+      { value: 'Remix', label: 'Remix', disabled: false },
+      { value: 'Astro', label: 'Astro', disabled: false }
+    ],
+    get visible() {
+      return this.options.filter(option => option.label.toLocaleLowerCase().includes(this.query.trim().toLocaleLowerCase()));
+    },
+    get enabled() { return this.visible.filter(option => !option.disabled); },
+    show(last = false) {
+      if (this.open) return;
+      this.open = true;
+      this.query = '';
+      this.active = this.enabled.find(option => option.value === this.value)?.value || (last ? this.enabled.at(-1) : this.enabled[0])?.value || '';
+      this.scrollActive();
+    },
+    close() {
+      this.open = false;
+      this.query = '';
+      this.active = '';
+      this.text = this.options.find(option => option.value === this.value)?.label || '';
+    },
+    notify() {
+      const field = this.$refs.field;
+      field.value = this.value;
+      const Event = field.ownerDocument.defaultView.Event;
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      field.dispatchEvent(new Event('change', { bubbles: true }));
+    },
+    filter(text) {
+      this.text = text;
+      this.query = text;
+      this.open = true;
+      if (this.value) {
+        this.value = '';
+        this.notify();
+      }
+      this.active = this.enabled[0]?.value || '';
+      this.scrollActive();
+    },
+    choose(option) {
+      if (!option || option.disabled) return;
+      this.value = option.value;
+      this.notify();
+      this.close();
+      this.$refs.control.focus();
+    },
+    scrollActive() {
+      this.$nextTick(() => {
+        if (!this.disposed && this.open) this.$refs['option-' + this.active]?.[0]?.scrollIntoView({ block: 'nearest' });
+      });
+    },
+    onKeydown(event) {
+      if (event.isComposing) return;
+      if (event.key === 'Escape' && this.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.close();
+      } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        if (!this.open) this.show(event.key === 'ArrowUp' || event.key === 'End');
+        else {
+          const options = this.enabled;
+          const index = options.findIndex(option => option.value === this.active);
+          const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : event.key === 'ArrowDown' ? (index + 1) % options.length : index < 0 ? options.length - 1 : (index - 1 + options.length) % options.length;
+          this.active = options[next]?.value || '';
+          this.scrollActive();
+        }
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (this.open) this.choose(this.enabled.find(option => option.value === this.active));
+        else this.show();
+      }
+    },
+    onFocusout(event) {
+      if (!this.$refs.root.contains(event.relatedTarget)) this.close();
+    },
+    init() {
+      this.disposed = false;
+      const controller = new AbortController();
+      const root = this.$refs.root;
+      root.ownerDocument.addEventListener('pointerdown', event => {
+        if (this.open && !root.contains(event.target)) this.close();
+      }, { signal: controller.signal });
+      this.$refs.field.form?.addEventListener('reset', event => {
+        this.$nextTick(() => {
+          if (!this.disposed && !event.defaultPrevented) {
+            this.value = '';
+            this.close();
+          }
+        });
+      }, { signal: controller.signal });
+      return () => { this.disposed = true; controller.abort(); };
+    }
+  };
+}
+</script>
+</div>

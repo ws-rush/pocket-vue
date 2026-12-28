@@ -1,0 +1,383 @@
+/* Vanilla's Tailwind v4 design system. The importing app owns source discovery.
+   Adapted from Canonical Ltd., Vanilla Framework 4.61.0 (LGPL-3.0; see LICENSE.vanilla). */
+@import "tailwindcss" source(none);
+@import "./styles/icons.css";
+
+@theme {
+  /* Keep sm: and lg: consistent with the existing gallery. */
+  --breakpoint-*: initial;
+  --breakpoint-xs: 28.75rem;       /* 460px */
+  --breakpoint-sm: 38.75rem;       /* 620px */
+  --breakpoint-lg: 64.75rem;       /* 1036px */
+  --breakpoint-docs: 79.75rem;     /* desktop + one sidebar */
+  --breakpoint-breakout: 94rem;
+  --breakpoint-wide: 105.0625rem;  /* 1681px */
+  --breakpoint-full: 123.75rem;
+
+  /* Widths and container queries: max-w-prose, max-w-page, @list-md:grid-cols-2. */
+  --max-width-prose: 40em;
+  --container-page: 80rem;
+  --container-breakout: 108rem;
+  --container-drawer: 20rem;
+  --container-menu: 21rem;
+  --container-nav-item: 20em;
+  --container-list-md: 66ch;
+  --container-list-lg: 100ch;
+
+  /* mx-auto grid max-w-page grid-cols-page gap-x-gutter px-page-inset
+     Vanilla's .row is 4/6/12 columns; .grid-row is 4/4/8. */
+  --grid-template-columns-row: repeat(4, minmax(0, 1fr));
+  --grid-template-columns-page: repeat(4, minmax(0, 1fr));
+  --grid-template-columns-sidebar: var(--spacing-sidebar) minmax(0, 1fr);
+  --grid-template-columns-docs-compact: var(--spacing-sidebar) minmax(0, 1fr) min-content;
+  --grid-template-columns-docs: var(--spacing-sidebar) minmax(0, 1fr) var(--spacing-sidebar);
+  --grid-template-columns-breakout: minmax(14rem, 1fr) minmax(0, var(--container-page)) minmax(14rem, 1fr);
+  --grid-template-columns-app: min-content minmax(0, 1fr) minmax(0, min-content);
+  --spacing: 0.25rem;
+  --spacing-page-inset: 1rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-section-shallow: 1.5rem;
+  --spacing-section: 2rem;
+  --spacing-section-deep: 4rem;
+  --spacing-navbar: 3.5rem;
+  --spacing-under-navbar: calc(100dvh - var(--spacing-navbar));
+  --spacing-rail: 4rem;
+  --spacing-sidebar: 15rem;
+  --spacing-icon: 1rem;
+  --spacing-indicator: 0.1875rem;
+  --aspect-suru: 5.5201698514;
+
+  /* H1/H2: text-title font-strong / font-fine. H3/H4: text-heading font-strong / font-book.
+     H5/H6: text-base font-strong / italic. Use text-display for the display heading. */
+  --font-sans: "Ubuntu variable", Ubuntu, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Ubuntu Mono variable", "Ubuntu Mono", Consolas, Monaco, ui-monospace, monospace;
+  --font-weight-fine: 180;
+  --font-weight-book: 275;
+  --font-weight-strong: 550;
+  --text-display: 4rem;
+  --text-display--line-height: 4.5rem;
+  --text-display--font-weight: 100;
+  --text-title: 2rem;
+  --text-title--line-height: 2.5rem;
+  --text-wordmark: 1.3rem;
+  --text-wordmark--line-height: 1rem;
+  --text-wordmark--font-weight: 300;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 2rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --tracking-caps: 0.05em;
+
+  /* Ubuntu baseline offsets. Pair pt-before-title with mb-after-title, etc.
+     Each pair adds 1.5rem (display through body) or 1rem (small text). */
+  --spacing-before-display: 0.34313rem;
+  --spacing-after-display: calc(1.5rem - var(--spacing-before-display));
+  --spacing-before-title: 0.53875rem;
+  --spacing-after-title: calc(1.5rem - var(--spacing-before-title));
+  --spacing-before-heading: 0.46917rem;
+  --spacing-after-heading: calc(1.5rem - var(--spacing-before-heading));
+  --spacing-before-body: 0.41rem;
+  --spacing-after-body: calc(1.5rem - var(--spacing-before-body));
+  --spacing-before-sm: 0.0775rem;
+  --spacing-after-sm: calc(1rem - var(--spacing-before-sm));
+  --spacing-before-xs: 0.245rem;
+  --spacing-after-xs: calc(1rem - var(--spacing-before-xs));
+  --spacing-after-inline: 0.59rem;
+
+  /* border-action py-control mb-after-control; dense and small are distinct. */
+  --border-width-action: 1.5px;
+  --spacing-control: calc(var(--spacing-before-body) - var(--border-width-action));
+  --spacing-control-dense: calc(0.16rem - var(--border-width-action));
+  --spacing-control-sm: max(0px, var(--spacing-before-sm) - var(--border-width-action));
+  --spacing-after-control: 1.18rem;
+  --spacing-after-control-sm: 0.68rem;
+  --spacing-after-dense: 0.09rem;
+  --spacing-inset: calc(1rem - 1px);
+  --spacing-inset-sm: calc(0.5rem - 1px);
+  --outline-width-ring: 0.1875rem;
+  --outline-offset-ring: 0.1875rem;
+  --opacity-disabled: 0.33;
+  --radius-track: 0.1875rem;
+  --radius-pill: 1rem;
+
+  /* Semantic utilities follow the nearest color-scheme, including nested themes.
+     Prefer bg-canvas text-ink border-edge over pairs of light and dark classes. */
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-brand: #e95420;
+  --color-brand-hover: #da4816;
+  --color-brand-active: #cc4414;
+  --color-aubergine: #77216f;
+  --color-canvas: light-dark(#fff, #262626);
+  --color-surface: light-dark(#f7f7f7, #202020);
+  --color-native-face: #f5f5f5; /* Light native file-picker face, even on a dark canvas. */
+  --color-field: light-dark(#f5f5f5, #2f2f2f);
+  --color-rollover: light-dark(#f2f2f2, #313131);
+  --color-pressed: light-dark(#ebebeb, #373737);
+  --color-overlay: rgb(17 17 17 / 85%);
+  --color-charcoal: #111;
+  --color-status-inactive: #cdcdcd;
+  --color-status-alert: #f99b11;
+
+  /* Fixed syntax colors from the Vanilla code palette. */
+  --color-syntax-symbol: var(--color-aubergine);
+  --color-syntax-string: #0e811f;
+  --color-syntax-operator: #a86500;
+  --color-syntax-keyword: #06c;
+  --color-syntax-function: #c7162b;
+  --color-syntax-variable: #dc3023;
+}
+
+/* Range gradients in :style use these two theme values directly. */
+@theme static {
+  --color-link: light-dark(#06c, #69c);
+  --color-edge: light-dark(#0003, #fff3);
+}
+
+/* Inline paired colors at the utility, not the root: Vite's Lightning CSS
+   lowers light-dark() to variables that must resolve inside the local scheme. */
+@theme inline {
+  --color-accent: light-dark(#0f95a1, #70bbc2);
+  --color-code: light-dark(rgb(0 0 0 / 3%), rgb(255 255 255 / 15%));
+  --color-ink: light-dark(#000, #fff);
+  --color-muted: light-dark(#0009, #fff9);
+  --color-inactive: light-dark(rgb(0 0 0 / 75%), rgb(255 255 255 / 75%));
+  --color-visited: light-dark(#7d42b8, #a679d2);
+  --color-focus: light-dark(#2e96ff, #9cf);
+  --color-positive-focus: light-dark(#003008, #9cf);
+  --color-edge-subtle: light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%));
+  --color-control: light-dark(#707070, #939393);
+
+  /* Unnumbered = status mark/border. 50/100/200 = tint, hover, active.
+     Fixed fills are for labels; 600/700/800 are solid actions with white text. */
+  --color-neutral: light-dark(#707070, #a6a6a6);
+  --color-neutral-50: light-dark(#f2f2f2, rgb(255 255 255 / 15%));
+  --color-neutral-100: light-dark(#e5e5e5, rgb(255 255 255 / 20%));
+  --color-neutral-200: light-dark(#dedede, rgb(255 255 255 / 25%));
+  --color-neutral-500: #666;
+  --color-success: light-dark(#0e8420, #62a36c);
+  --color-success-50: light-dark(hsl(129 90% 39% / 10%), hsl(129 90% 39% / 20%));
+  --color-success-100: light-dark(hsl(129 100% 39% / 15%), hsl(129 100% 39% / 30%));
+  --color-success-200: light-dark(hsl(129 100% 39% / 18%), hsl(129 100% 39% / 36%));
+  --color-success-500: #0e8420;
+  --color-success-600: light-dark(#0e8420, #008013);
+  --color-success-700: light-dark(#0c6d1a, #00670f);
+  --color-success-800: light-dark(#0a5f17, #00570d);
+  --color-success-950: #003008;
+  --color-success-solid: --theme(--color-success-600 inline);
+  --color-danger: light-dark(#c7162b, #d17b85);
+  --color-danger-50: light-dark(hsl(354 100% 39% / 10%), hsl(353 100% 70% / 20%));
+  --color-danger-100: light-dark(hsl(354 100% 39% / 15%), hsl(353 100% 70% / 30%));
+  --color-danger-200: light-dark(hsl(354 100% 39% / 18%), hsl(353 100% 70% / 36%));
+  --color-danger-500: #c7162b;
+  --color-danger-600: light-dark(#c7162b, #a11223);
+  --color-danger-700: light-dark(#b01326, #8a0f1e);
+  --color-danger-800: light-dark(#a21223, #7c0e1b);
+  --color-danger-solid: --theme(--color-danger-600 inline);
+  --color-caution: light-dark(#cc7900, #c48831);
+  --color-caution-50: light-dark(hsl(27 100% 39% / 10%), hsl(27 100% 50% / 20%));
+  --color-caution-100: light-dark(hsl(27 100% 39% / 15%), hsl(27 100% 60% / 30%));
+  --color-caution-200: light-dark(hsl(27 100% 39% / 18%), hsl(27 100% 50% / 36%));
+  --color-caution-700: #cc7900;
+  --color-info: light-dark(#24598f, #5ea6ed);
+  --color-info-50: light-dark(hsl(210 100% 39% / 10%), hsl(210 100% 50% / 20%));
+  --color-info-100: light-dark(hsl(210 100% 39% / 15%), hsl(210 100% 50% / 30%));
+  --color-info-200: light-dark(hsl(210 100% 39% / 18%), hsl(210 100% 50% / 36%));
+  --color-info-500: #24598f;
+
+  --color-suru: light-dark(#f3f3f3, #262626);
+  --inset-shadow-divider: inset 0 1px 0 --theme(--color-edge-subtle inline);
+  --inset-shadow-rule: inset 0 -1px 0 --theme(--color-edge inline);
+}
+
+@theme {
+  --shadow-raised: 0 1px 1px rgb(0 0 0 / 15%), 0 2px 2px -1px rgb(0 0 0 / 15%), 0 0 3px #0003;
+  --shadow-panel: 0 0 2rem #0003;
+  --shadow-thumb: 0 0 0.1875rem 1px #0003;
+  --shadow-scrim: -100vw 0 var(--color-overlay);
+  --shadow-overlay: 0 0 0 100dvh var(--color-overlay);
+  --z-index-dropdown: 5;
+  --z-index-menu: 9;
+  --z-index-nav: 10;
+  --z-index-tooltip: 11;
+  --z-index-search-overlay: 59;
+  --z-index-search: 60;
+  --z-index-sticky: 98;
+  --z-index-nav-reduced: 99;
+  --z-index-nav-tooltip: 100;
+  --z-index-backdrop: 101;
+  --z-index-drawer: 102;
+  --z-index-app-nav: 103;
+  --z-index-modal: 150;
+  --z-index-suggestions: 9999;
+  --z-index-skip: 999999;
+
+  /* transition-colors duration-fast ease-accelerate; animate-spin is built in. */
+  --transition-duration-fast: 100ms;
+  --transition-duration-normal: 165ms;
+  --transition-duration-slow: 333ms;
+  --transition-duration-slide: 400ms;
+  --transition-duration-switch: 500ms;
+  --ease-slide: ease-in-out;
+  --ease-accelerate: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --ease-decelerate: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --default-transition-duration: var(--transition-duration-normal);
+  --default-transition-timing-function: var(--ease-decelerate);
+  --animate-nav-fade: vf-nav-fade-in var(--transition-duration-slow) ease forwards;
+  --animate-drawer-in: vf-p-side-navigation-expand var(--transition-duration-slow) ease;
+  --animate-drawer-out: vf-p-side-navigation-collapse var(--transition-duration-slow) ease;
+
+  @keyframes vf-nav-fade-in {
+    from { opacity: 0; }
+    to { opacity: 0.5; }
+  }
+  @keyframes vf-p-side-navigation-expand {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes vf-p-side-navigation-collapse {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+  }
+
+  /* Local images: bg-select-chevron, bg-suru-25-75, etc. */
+  --background-image-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23000' d='M8.187 11.748l6.187-6.187-1.06-1.061-5.127 5.127L3.061 4.5 2 5.561z'/%3E%3C/svg%3E");
+  --background-image-suru-25-75: url("./public/images/vanilla/505636a6-0000_suru-main-25x75-light-8a365f14da576e70.png");
+  --background-image-suru-50-50: url("./public/images/vanilla/e66e280b-0001_suru-main-50x50-light-833bab47702ccaa9.png");
+  --background-image-suru-fan-top-right: url("./public/images/vanilla/ed94a429-0000_suru-corner-fan--top-right-light-f97bc8b485f61e3e.jpg");
+  --background-image-suru-fan-bottom-right: url("./public/images/vanilla/2adade55-suru-corner-fan--bottom-0000_light-d22066d7435932a3.jpg");
+  --background-image-suru-pyramid-top-left: url("./public/images/vanilla/8846d6a5-suru-pyramid-top-corner_0000_light-3a36ef2a421ed6ac.jpg");
+  --background-image-suru-pyramid-top-right: url("./public/images/vanilla/5d9f8cd3-suru-pyramid-top-right-corner_0000_light-84471a162ef22edd.jpg");
+  --background-image-suru-divider: url("./public/images/vanilla/9e25feb2-suru-triangle-from-left-edge--_0000_light-97dd998d712ba22c.jpg");
+}
+
+@layer theme {
+  /* Responsive tokens change at the root, so components need only one class per role. */
+  :root, :host {
+    @variant sm {
+      --spacing-page-inset: 1.5rem;
+      --spacing-gutter: 2rem;
+      --grid-template-columns-row: repeat(6, minmax(0, 1fr));
+    }
+    @variant lg {
+      --grid-template-columns-row: repeat(12, minmax(0, 1fr));
+      --grid-template-columns-page: repeat(8, minmax(0, 1fr));
+      --spacing-section: 4rem;
+      --spacing-section-deep: 8rem;
+      --text-title: 2.625rem;
+      --text-title--line-height: 3rem;
+      --text-display: 5.25rem;
+      --text-display--line-height: 6rem;
+      --spacing-before-title: 0.56881rem;
+      --spacing-before-display: 0.1644rem;
+    }
+  }
+
+  [data-is-light], [data-is-paper], [data-is-dark] {
+    --color-link: --theme(--color-link inline);
+    --color-edge: --theme(--color-edge inline);
+  }
+
+  /* Reset the five paper overrides when entering a nested light or dark region. */
+  [data-is-light], [data-is-dark] {
+    --color-canvas: --theme(--color-canvas inline);
+    --color-surface: --theme(--color-surface inline);
+    --color-field: --theme(--color-field inline);
+    --color-rollover: --theme(--color-rollover inline);
+    --color-pressed: --theme(--color-pressed inline);
+  }
+  [data-is-paper] {
+    --color-canvas: #f3f3f3;
+    --color-surface: #ebebeb;
+    --color-field: #eaeaea;
+    --color-rollover: #e7e7e7;
+    --color-pressed: #e0e0e0;
+  }
+  [data-is-light], [data-is-paper] {
+    --background-image-select-chevron: --theme(--background-image-select-chevron inline);
+    --background-image-suru-25-75: --theme(--background-image-suru-25-75 inline);
+    --background-image-suru-50-50: --theme(--background-image-suru-50-50 inline);
+    --background-image-suru-fan-top-right: --theme(--background-image-suru-fan-top-right inline);
+    --background-image-suru-fan-bottom-right: --theme(--background-image-suru-fan-bottom-right inline);
+    --background-image-suru-pyramid-top-left: --theme(--background-image-suru-pyramid-top-left inline);
+    --background-image-suru-pyramid-top-right: --theme(--background-image-suru-pyramid-top-right inline);
+    --background-image-suru-divider: --theme(--background-image-suru-divider inline);
+  }
+  [data-is-dark] {
+    --background-image-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23fff' d='M8.187 11.748l6.187-6.187-1.06-1.061-5.127 5.127L3.061 4.5 2 5.561z'/%3E%3C/svg%3E");
+    --background-image-suru-25-75: url("./public/images/vanilla/7ccd4f39-0003_suru-main-25x75-dark-3384b4e36b1b044b.png");
+    --background-image-suru-50-50: url("./public/images/vanilla/70c2bbcd-0002_suru-main-50x50-dark-a05e365727b69e09.png");
+    --background-image-suru-fan-top-right: url("./public/images/vanilla/fd6ef995-0001_suru-corner-fan--top-right-dark-4660cffce66032b5.jpg");
+    --background-image-suru-fan-bottom-right: url("./public/images/vanilla/725af649-suru-corner-fan--bottom-0001_dark-5730483ef5b64f89.jpg");
+    --background-image-suru-pyramid-top-left: url("./public/images/vanilla/86ed5771-suru-pyramid-top-corner_0001_dark-3c16ebd49945eacf.jpg");
+    --background-image-suru-pyramid-top-right: url("./public/images/vanilla/9f740811-suru-pyramid-top-right-corner_0001_dark-b38c1e094c46c238.jpg");
+    --background-image-suru-divider: url("./public/images/vanilla/9c0bee5c-suru-triangle-from-left-edge--_0001_dark-6d131a296b6fff6d.jpg");
+  }
+}
+
+@utility bg-position-select {
+  background-position: right --spacing(2) center;
+}
+
+/* Typography features without a native Tailwind theme namespace. */
+@utility text-inherit-size {
+  font-size: inherit;
+}
+@utility align-control {
+  vertical-align: calc(-1 * var(--spacing-control));
+}
+@utility align-icon {
+  vertical-align: calc(0.3465em + 0.5px - var(--spacing-icon) / 2);
+}
+@utility small-caps {
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: var(--tracking-caps);
+}
+
+/* For non-color changes, dark: includes the boundary itself and stops at nested themes. */
+@custom-variant dark {
+  @scope ([data-is-dark]) to ([data-is-light], [data-is-paper]) {
+    &:where(:scope, *) { @slot; }
+  }
+}
+
+@layer base {
+  @font-face {
+    font-family: "Ubuntu variable";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("./public/fonts/ubuntu/f1ea362b-Ubuntu-wdth-wght-latin-v0.896a.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Ubuntu variable";
+    font-style: italic;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("./public/fonts/ubuntu/90b59210-Ubuntu-Italic-wdth-wght-latin-v0.896a.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Ubuntu Mono variable";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("./public/fonts/ubuntu/d5fc1819-UbuntuMono-wght-latin-v0.869.woff2") format("woff2");
+  }
+
+  :root, [data-is-light], [data-is-paper] { color-scheme: light; }
+  [data-is-dark] { color-scheme: dark; }
+  body, [data-is-light], [data-is-paper], [data-is-dark] { color: --theme(--color-ink inline); }
+  body { background-color: var(--color-canvas); }
+  @variant wide {
+    :root { font-size: 112.5%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: none !important; transition: none !important; }
+  }
+}

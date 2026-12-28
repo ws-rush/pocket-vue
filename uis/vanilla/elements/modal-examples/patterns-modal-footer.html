@@ -1,0 +1,85 @@
+<!-- Adapted from Canonical Ltd., Vanilla Framework 4.61.0, LGPL-3.0.
+Source: templates/docs/examples/patterns/modal/footer.html
+Revision: 0afdee45c2e14373e9c0df9c3f846148f08f84c9 -->
+<div @vue:mounted="init" data-vanilla-example="modal-examples/patterns-modal-footer" ref="root" v-scope="VanillaModalPatternsModalFooter()">
+<button :aria-expanded="open" @click="show($event.currentTarget)" aria-controls="vf-patterns-modal-footer-modal" id="vf-patterns-modal-footer-showModal" type="button" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block">Show modal…</button>
+<div :style="{ display: open ? 'flex' : 'none' }" @click="backdrop &amp;&amp; $event.target === $event.currentTarget &amp;&amp; close()" @pointerdown="backdrop = $event.target === $event.currentTarget" class="hidden bg-overlay z-modal justify-center items-center w-full h-dvh fixed top-0 right-0 bottom-0 left-0 m-0 p-4" id="vf-patterns-modal-footer-modal" ref="overlay">
+<section @keydown="onKey($event)" aria-describedby="vf-patterns-modal-footer-modal-description" aria-labelledby="vf-patterns-modal-footer-modal-title" aria-modal="true" class="shadow-raised pt-0 pr-4 pb-4 pl-4 bg-canvas text-ink w-auto max-w-page max-h-[calc(100%_-_2rem)] mb-0 max-lg:absolute max-lg:left-6 max-lg:right-6 overflow-auto lg:relative lg:[left:initial] lg:[right:initial] lg:[bottom:initial] lg:[top:initial]" ref="dialog" role="dialog" tabindex="-1">
+<header class="flex sticky bg-canvas z-nav justify-between mb-2 pt-4 pr-8 top-0 after:bg-edge after:content-[''] after:h-px after:absolute after:left-0 after:right-0 after:bottom-0">
+<h2 class="max-w-prose not-italic mb-4 text-heading font-book self-end" id="vf-patterns-modal-footer-modal-title">Confirm delete</h2>
+<button @click="close()" aria-controls="vf-patterns-modal-footer-modal" aria-label="Close active modal" class="bg-center size-icon cursor-pointer border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block box-content mt-4 mr-0 mb-0 ml-0 bg-icon-close indent-[-999em] bg-no-repeat bg-[length:1rem_auto] absolute top-0 right-0 p-2 border-0 border-none border-current [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active,:hover)]:border-control" ref="close" type="button">Close</button>
+</header>
+<p id="vf-patterns-modal-footer-modal-description" class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Are you sure you want to delete user "Simon"? This action is permanent and can not be undone.</p>
+<footer class="after:bg-edge after:content-[''] after:h-px after:absolute after:left-0 after:right-0 after:top-0 relative text-right pt-4">
+<button @click="close()" aria-controls="vf-patterns-modal-footer-modal" class="mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block mb-0!" type="button">Cancel</button>
+<button @click="confirmed = true; close()" class="mb-0 mr-4 inline-block cursor-pointer border-action border-danger-solid bg-danger-solid px-4 py-control text-center text-base text-white transition-colors duration-fast ease-accelerate enabled:hover:bg-danger-700 enabled:hover:border-danger-700 enabled:active:bg-danger-800 enabled:active:border-danger-800 aria-pressed:bg-danger-800 aria-pressed:border-danger-800 aria-selected:bg-danger-800 aria-selected:border-danger-800 aria-expanded:bg-danger-800 aria-expanded:border-danger-800 focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0" type="button">Delete</button>
+</footer>
+</section>
+</div>
+
+<p role="status" class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">{{ confirmed ? 'Local deletion confirmed. No real user was deleted.' : 'No deletion confirmed.' }}</p><script>
+function VanillaModalPatternsModalFooter() {
+      let root;
+      let opener;
+      let overflow;
+      let isolated = [];
+      return {
+        confirmed: false,
+        open: false,
+        backdrop: false,
+        init() {
+          root = this.$refs.root;
+          const keepFocus = event => {
+            if (this.open && !this.$refs.dialog.contains(event.target)) this.$refs.close.focus();
+          };
+          document.addEventListener('focusin', keepFocus);
+          return () => {
+            this.close(false);
+            document.removeEventListener('focusin', keepFocus);
+          };
+        },
+        show(trigger) {
+          if (this.open) return;
+          opener = trigger;
+          overflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          for (let element = this.$refs.overlay; element && element !== document.body; element = element.parentElement) {
+            for (const sibling of element.parentElement.children) {
+              if (sibling !== element && !['SCRIPT', 'STYLE', 'LINK'].includes(sibling.tagName)) {
+                isolated.push([sibling, sibling.inert]);
+                sibling.inert = true;
+              }
+            }
+          }
+          this.open = true;
+          this.$nextTick(() => { if (this.open && root.isConnected) this.$refs.close.focus(); });
+        },
+        close(restore = true) {
+          if (!this.open) return;
+          this.open = false;
+          for (const [element, inert] of isolated) element.inert = inert;
+          isolated = [];
+          document.body.style.overflow = overflow;
+          if (restore && opener?.isConnected) opener.focus();
+        },
+        onKey(event) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            this.close();
+          } else if (event.key === 'Tab') {
+            const items = [...this.$refs.dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')].filter(element => element.getClientRects().length);
+            const first = items[0];
+            const last = items.at(-1);
+            if (event.shiftKey && (event.target === first || event.target === this.$refs.dialog)) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && event.target === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      };
+    }
+</script></div>

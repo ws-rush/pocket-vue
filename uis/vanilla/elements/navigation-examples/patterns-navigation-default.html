@@ -1,0 +1,232 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. Source templates/docs/examples/patterns/navigation/default.html. Revision 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div @vue:mounted="init" data-vanilla-example="navigation-examples/patterns-navigation-default" ref="root" v-scope="VanillaPatternsNavigationDefault()"><header class="flex bg-canvas text-ink z-nav max-lg:flex-col shrink-0 relative [&:target::after]:hidden lg:flex-row" id="patterns-navigation-default-navigation" data-is-dark="">
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row max-lg:p-0 lg:pl-6 lg:pr-6">
+<div class="flex max-sm:col-span-4 max-sm:pl-4 grow-0 shrink-0 basis-auto justify-between pr-0 sm:max-lg:col-span-6 sm:max-lg:pl-6 lg:col-span-3 lg:pl-0">
+<div class="flex mr-0 lg:min-w-52" data-p-navigation__tagged-logo="">
+<a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus bg-transparent block text-ink pt-4 pb-4 pl-6 pr-0 text-left text-ellipsis text-nowrap rounded-none w-full font-normal leading-6 relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring motion-safe:transition-[background-color,color,opacity] motion-safe:duration-fast before:bg-edge-subtle before:content-none before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:before:left-12" href="https://ubuntu.com/">
+<div class="flex bg-brand justify-center items-end w-6 h-10 pb-1 absolute top-0 left-0">
+<img alt="" class="h-4 w-4" src="images/vanilla/82818827-CoF_white-fdc5c6fc8429b9d6.svg">
+</div>
+<span class="text-ink text-wordmark">Ubuntu</span>
+</a>
+</div>
+<ul class="mb-6 ml-4 list-disc pl-4 max-lg:[&:is(:target_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden]))]:block max-lg:flex list-none max-lg:relative flex-wrap m-0 p-0 before:bg-edge-subtle before:content-none before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:before:left-12 lg:[&:is(:target_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden]))]:flex lg:hidden lg:static lg:first:-ml-4 lg:first:w-[calc(100%_+_1rem)]" data-p-navigation__items="">
+<li class="lg:max-w-nav-item">
+<button aria-controls="patterns-navigation-default-navigation-search" aria-expanded="false" aria-label="Toggle search" class="after:bg-center after:size-icon mb-4 mr-4 cursor-pointer border border-control px-4 py-control text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 block bg-transparent text-ink text-left max-lg:py-3 pr-8 pl-0 font-normal no-underline text-ellipsis text-nowrap rounded-none w-full relative h-full m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring [&:is(:active:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover))]:bg-pressed [&:hover:not(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active)]:bg-rollover [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control motion-safe:[&:is([aria-expanded=true],:active)]:duration-0 motion-safe:duration-fast motion-safe:transition-[background-color,color,opacity] before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 [&:is([data-has-search-open]_*)::after]:bg-icon-close after:bg-icon-search after:content-[''] after:pointer-events-none after:indent-[calc(100%_+_10rem)] after:bg-no-repeat after:bg-contain after:block after:absolute after:top-5 after:right-2 sm:before:left-12 lg:py-4 lg:before:content-none" type="button" data-js-search-button="">
+<span class="max-lg:hidden lg:[display:initial] lg:pl-4">Search</span>
+</button>
+</li>
+<li class="lg:max-w-nav-item">
+<button aria-controls="patterns-navigation-default-nav-0" aria-expanded="false" class="mb-4 mr-4 cursor-pointer border border-control px-4 py-control text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 block bg-transparent text-ink text-left font-normal no-underline text-ellipsis text-nowrap rounded-none w-full relative m-0 max-sm:p-4 lg:p-4 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring [&:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[aria-expanded='true']:not(:hover):not(:active))]:bg-transparent [&:is(:active:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover))]:bg-pressed [&:hover:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active)]:bg-rollover [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control motion-safe:[&:is([aria-expanded=true],:active)]:duration-0 motion-safe:duration-fast motion-safe:transition-[background-color,color,opacity] before:bg-edge-subtle before:content-none before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pt-4 sm:max-lg:pr-6 sm:max-lg:pb-4 sm:max-lg:pl-6 sm:before:left-12" type="button" data-js-menu-button="">Menu</button>
+</li>
+</ul>
+</div>
+<nav aria-label="Example main" class="max-lg:[&:is(:is([data-has-menu-open]_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden])),:is([data-has-search-open]_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden])),:is(:target_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden])))]:flex max-lg:hidden max-sm:col-span-4 max-lg:flex-col in-data-[has-search-open]:z-search in-data-[has-search-open]:relative sm:max-lg:col-span-6 lg:flex lg:col-span-9 lg:flex-row lg:justify-between lg:w-full lg:mr-6" id="patterns-navigation-default-nav-0" data-p-navigation__nav="">
+<ul class="mb-6 list-none max-lg:[&:is(:is([data-has-menu-open]_*_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden])),:is(:target_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden]),:is([data-has-search-open]_*_*)))]:block max-lg:hidden max-lg:-mt-0.5 max-lg:mb-0 max-lg:ml-0 max-lg:mr-0 max-lg:relative p-0 before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 max-lg:[&:first-child::before]:content-none sm:before:left-12 lg:[&:is([data-has-search-open]_*_*):not(:is([data-has-menu-open]_*_*))]:hidden lg:flex lg:static lg:flex-wrap lg:m-0 lg:first:-ml-4 lg:before:content-none" data-p-navigation__items="">
+<li class="lg:max-w-nav-item">
+<a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus bg-rollover block text-ink max-lg:pt-3 max-lg:pb-3 max-sm:pl-10 max-sm:pr-4 text-left text-ellipsis text-nowrap rounded-none w-full font-normal leading-6 relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring motion-safe:transition-[background-color,color,opacity] motion-safe:duration-fast before:bg-ink before:content-[''] max-lg:before:h-auto before:absolute max-lg:before:-top-0.5 before:left-0 before:right-0 before:z-1 max-lg:before:w-indicator max-lg:before:-bottom-0.5 sm:max-lg:pl-12 sm:max-lg:pr-6 lg:p-4 lg:before:h-indicator lg:before:top-auto lg:before:w-auto lg:before:bottom-0" href="https://ubuntu.com/">Products</a>
+</li>
+<li class="lg:max-w-nav-item">
+<a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover bg-transparent block text-ink max-lg:pt-3 max-lg:pb-3 max-sm:pl-10 max-sm:pr-4 text-left text-ellipsis text-nowrap rounded-none w-full font-normal leading-6 relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring motion-safe:transition-[background-color,color,opacity] motion-safe:duration-fast before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:p-4 lg:before:content-none" href="https://ubuntu.com/support">Services</a>
+</li>
+<li class="lg:max-w-nav-item">
+<a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover bg-transparent block text-ink max-lg:pt-3 max-lg:pb-3 max-sm:pl-10 max-sm:pr-4 text-left text-ellipsis text-nowrap rounded-none w-full font-normal leading-6 relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring motion-safe:transition-[background-color,color,opacity] motion-safe:duration-fast before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:p-4 lg:before:content-none" href="https://ubuntu.com/partners">Partners</a>
+</li>
+</ul>
+<ul class="mb-6 list-none max-lg:[&:is(:is([data-has-menu-open]_*_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden])),:is(:target_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden]),:is([data-has-search-open]_*_*)))]:block max-lg:hidden max-lg:-mt-0.5 max-lg:mb-0 max-lg:ml-0 max-lg:mr-0 max-lg:relative p-0 before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 max-lg:[&:first-child::before]:content-none sm:before:left-12 lg:[&:is([data-has-search-open]_*_*):not(:is([data-has-menu-open]_*_*))]:hidden lg:flex lg:static lg:flex-wrap lg:m-0 lg:first:-ml-4 lg:first:w-[calc(100%_+_1rem)] lg:before:content-none" data-p-navigation__items="">
+
+<li class="lg:max-w-nav-item">
+<a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover bg-transparent block text-ink max-lg:pt-3 max-lg:pb-3 max-sm:pl-10 max-sm:pr-4 text-left text-ellipsis text-nowrap rounded-none w-full font-normal leading-6 relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring motion-safe:transition-[background-color,color,opacity] motion-safe:duration-fast before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:p-4 lg:before:content-none" href="https://login.ubuntu.com/">Sign in</a>
+</li>
+
+</ul>
+<div class="[&:is([data-has-search-open]_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden]),:is([data-has-menu-open]_*))]:flex hidden max-lg:pt-4 max-lg:in-data-[has-search-open]:bg-canvas in-data-[has-search-open]:w-full in-data-[has-search-open]:absolute lg:grow lg:items-center lg:p-0 lg:in-data-[has-search-open]:bg-transparent" hidden="" id="patterns-navigation-default-navigation-search" inert="" data-p-navigation__search="">
+<form action="https://ubuntu.com/search" class="flex bg-canvas grow max-lg:shrink-0 basis-auto max-lg:order-[-1] max-lg:min-w-[10em] max-lg:-mt-0.5 max-sm:ml-4 max-sm:mr-4 max-w-none max-lg:mb-5 justify-end relative sm:max-lg:ml-6 sm:max-lg:mr-6 lg:shrink lg:order-[1] lg:[min-width:initial] lg:mt-2.5 lg:ml-auto lg:mr-0 lg:mb-auto" method="get" role="search" data-p-search-box="">
+<input aria-label="Search our sites" class="block w-full min-w-0 rounded-none border-0 border-y border-t-transparent border-b-control px-4 py-control text-base text-ink placeholder:text-muted enabled:hover:bg-rollover focus:outline-ring focus:-outline-offset-ring focus:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted [&:is(:-webkit-autofill:focus,:-webkit-autofill:not(:-webkit-autofill:hover),:-internal-autofill-selected:not(:-webkit-autofill:hover),:focus:not(:-webkit-autofill:hover),:active:not(:-webkit-autofill:hover))]:bg-pressed! [&:is(:-webkit-autofill:focus,:-webkit-autofill,:-internal-autofill-selected,:focus,:active)]:border-t-control! [&:is(:-webkit-autofill:focus,:-webkit-autofill,:-internal-autofill-selected,:focus,:active)]:border-r-control! [&:is(:-webkit-autofill:focus,:-webkit-autofill,:-internal-autofill-selected,:focus,:active)]:border-l-control! [&:is(:-webkit-autofill:hover:not(:-webkit-autofill:focus),:hover:not(:-webkit-autofill:focus,:-webkit-autofill,:-internal-autofill-selected,:focus,:active))]:bg-rollover! bg-field border-r-transparent border-l-transparent mb-0 pr-19 grow shrink basis-full absolute right-0 [&::-webkit-search-cancel-button]:[appearance:none]" name="q" placeholder="Search our sites" required="" type="search" data-p-search-box__input="">
+<button aria-label="Clear search" class="cursor-pointer border-control px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 [&:is([data-p-search-box]_[data-p-search-box\_\_input]:not(:valid)~[data-p-search-box\_\_reset])]:hidden block mt-0.75 mr-0 mb-0.75 ml-0 h-8 relative border-0 bg-transparent! [&:is(:hover:disabled,:disabled)]:cursor-not-allowed hover:[background-image:inherit] hover:[background-position-x:inherit] hover:[background-position-y:inherit] hover:[background-size:inherit] hover:[background-repeat:inherit] hover:[background-attachment:inherit] hover:[background-origin:inherit] hover:[background-clip:inherit]" type="reset" data-p-search-box__reset=""><i class="data-[p-icon--close]:size-icon data-[p-icon--close]:bg-center [&[data-p-icon--close]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-default']_[hidden]),[hidden])]:inline-block data-[p-icon--close]:indent-[110vw] data-[p-icon--close]:text-nowrap data-[p-icon--close]:text-inherit-size data-[p-icon--close]:bg-no-repeat data-[p-icon--close]:bg-contain data-[p-icon--close]:mt-0 data-[p-icon--close]:mb-0 data-[p-icon--close]:relative data-[p-icon--close]:bg-icon-close data-[p-icon--close]:p-0 data-[p-icon--close]:overflow-hidden align-[0] only:-mr-2 only:-ml-2 [&[data-p-icon--close]:not(:only-child)]:mr-0 [&[data-p-icon--close]:not(:only-child)]:ml-0" data-p-icon--close=""></i></button>
+<button aria-label="Submit search" class="cursor-pointer border-control px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 block border-solid mt-0.75 mr-0 mb-0.75 ml-0 h-8 relative border-0 bg-transparent! [&:is(:hover:disabled,:disabled)]:cursor-not-allowed hover:[background-image:inherit] hover:[background-position-x:inherit] hover:[background-position-y:inherit] hover:[background-size:inherit] hover:[background-repeat:inherit] hover:[background-attachment:inherit] hover:[background-origin:inherit] hover:[background-clip:inherit]" type="submit"><i class="bg-center inline-block indent-[110vw] text-nowrap w-4 h-4 text-inherit-size align-[0] bg-no-repeat bg-contain relative m-0 p-0 overflow-hidden only:-mr-2 only:-ml-2 text-ink"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" class="size-full"><path d="M6.964 1a5.964 5.964 0 014.709 9.623l4.303 4.305-1.06 1.06-4.306-4.305A5.964 5.964 0 116.963 1zm0 1.5a4.464 4.464 0 100 8.927 4.464 4.464 0 000-8.927z" fill="currentColor" fill-rule="nonzero"></path></svg></i></button>
+</form>
+</div></nav>
+</div>
+<div class="in-data-[has-search-open]:opacity-50 in-data-[has-search-open]:[pointer-events:all] lg:block lg:bg-overlay lg:opacity-0 lg:pointer-events-none lg:z-search-overlay lg:w-full lg:h-full lg:fixed lg:top-0 lg:left-0 lg:right-0 lg:motion-safe:transition-opacity lg:motion-safe:duration-fast" data-p-navigation__search-overlay=""></div></header><div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row px-page-inset">
+<div class="col-span-4 sm:max-lg:[&:is(*>:only-of-type)]:col-span-6 sm:max-lg:[&:is(*>:first-of-type):not(:is(*>:only-of-type))]:col-span-2 lg:[&:is(*>:only-of-type)]:col-span-9 lg:[&:is(*>:only-of-type)]:col-start-[4] lg:[&:is(*>:first-of-type):not(:is(*>:only-of-type))]:col-span-3">
+<h1 class="mb-after-title font-strong pt-before-title text-title">Page content in the grid</h1>
+</div>
+</div><script>function VanillaPatternsNavigationDefault() {
+  return {
+    init() {
+      const root = this.$refs.root;
+      const header = root.querySelector('header');
+      const secondary = root.querySelector('[data-is-secondary]');
+      const nav = header.querySelector('[data-p-navigation__nav]');
+      const secondaryNav = secondary?.querySelector('nav');
+      const menu = header.querySelector('[data-js-menu-button], [data-p-navigation__toggle--open]');
+      const menuClose = header.querySelector('[data-p-navigation__toggle--close]');
+      const secondaryToggle = root.querySelector('[data-js-secondary-menu-toggle-button]');
+      const searchButtons = [...header.querySelectorAll('[data-js-search-button]')];
+      const search = header.querySelector('[data-p-navigation__search]');
+      const input = search?.querySelector('input');
+      const overlay = header.querySelector('[data-p-navigation__search-overlay]');
+      const sliding = header.matches('[data-p-navigation--sliding], [data-p-navigation--reduced]');
+      const reduced = header.matches('[data-p-navigation--reduced]');
+      const media = matchMedia('(min-width: 1036px)');
+      const controller = new AbortController();
+      const options = { signal: controller.signal };
+      const state = { mode: 'closed', path: [] };
+      let searchReturn = null;
+      let frame = 0;
+      const focusable = 'a[href], button, input, [tabindex="0"]';
+      const records = [...nav.querySelectorAll('[aria-controls]:not([data-js-back-button])')].map(button => ({
+        button,
+        panel: root.querySelector('#' + CSS.escape(button.getAttribute('aria-controls')))
+      })).filter(record => record.panel?.matches('[data-p-navigation__dropdown], [data-p-navigation__dropdown--right]'));
+      const byId = new Map(records.map(record => [record.panel.id, record]));
+      for (const record of records) {
+        record.parent = records.find(parent => parent.panel.contains(record.button) && !records.some(between => between !== parent && between.panel.contains(record.button) && parent.panel.contains(between.panel)));
+      }
+      const visible = element => element && !element.closest('[hidden], [inert]') && element.getClientRects().length;
+      const focus = element => {
+        cancelAnimationFrame(frame);
+        if (visible(element)) element.focus();
+        else frame = requestAnimationFrame(() => { if (visible(element)) element.focus(); });
+      };
+      const links = container => [...container.querySelectorAll(focusable)].filter(visible);
+      const ancestors = record => record.parent ? [...ancestors(record.parent), record.panel.id] : [record.panel.id];
+      const render = () => {
+        const wide = media.matches;
+        header.toggleAttribute('data-has-menu-open', state.mode === 'menu');
+        header.toggleAttribute('data-has-search-open', state.mode === 'search');
+        if (secondary) secondary.toggleAttribute('data-has-menu-open', state.mode === 'secondary');
+        menu.setAttribute('aria-expanded', String(state.mode === 'menu'));
+        menu.textContent = state.mode === 'menu' && !menuClose ? 'Close menu' : 'Menu';
+        if (menuClose) {
+          menu.hidden = wide || state.mode === 'menu';
+          menuClose.hidden = wide || state.mode !== 'menu';
+          menuClose.style.display = menuClose.hidden ? 'none' : 'block';
+          menuClose.setAttribute('aria-expanded', String(state.mode === 'menu'));
+        }
+        if (secondaryToggle) secondaryToggle.setAttribute('aria-expanded', String(state.mode === 'secondary'));
+        nav.hidden = !wide && !['menu', 'search'].includes(state.mode);
+        nav.inert = nav.hidden;
+        if (secondaryNav) {
+          secondaryNav.hidden = !wide && state.mode !== 'secondary';
+          secondaryNav.inert = secondaryNav.hidden;
+        }
+        if (search) {
+          search.hidden = state.mode !== 'search';
+          search.inert = search.hidden;
+        }
+        if (overlay) overlay.hidden = state.mode !== 'search';
+        for (const button of searchButtons) button.setAttribute('aria-expanded', String(state.mode === 'search'));
+        for (const record of records) {
+          const open = state.path.includes(record.panel.id);
+          record.button.setAttribute('aria-expanded', String(open));
+          record.panel.setAttribute('aria-hidden', String(!open));
+          record.panel.hidden = !open;
+          record.panel.inert = !open;
+          record.panel.toggleAttribute('data-is-collapsed', !open);
+          record.button.parentElement.toggleAttribute('data-is-active', open);
+          if (sliding) record.panel.toggleAttribute('data-is-active', open && state.path.at(-1) !== record.panel.id);
+        }
+        if (sliding) {
+          for (const list of nav.querySelectorAll(':scope > [data-p-navigation__items]')) {
+            list.toggleAttribute('data-is-active', state.path.length > 0 && records.some(record => list.contains(record.button) && state.path.includes(record.panel.id)));
+          }
+        }
+        const leaf = byId.get(state.path.at(-1))?.panel;
+        for (const element of nav.querySelectorAll(focusable)) {
+          element.inert = state.mode === 'search' && !search?.contains(element) && !(wide && reduced)
+            || !wide && sliding && !!leaf && !leaf.contains(element);
+        }
+      };
+      const close = (restore = false) => {
+        const target = state.mode === 'search' ? searchReturn : state.mode === 'secondary' ? secondaryToggle : menu;
+        state.mode = 'closed';
+        state.path = [];
+        render();
+        if (restore) focus(target);
+      };
+      const toggleDropdown = (record, keyboard = null) => {
+        const open = !state.path.includes(record.panel.id) || keyboard;
+        state.mode = 'menu';
+        state.path = open ? ancestors(record) : ancestors(record).slice(0, -1);
+        render();
+        if (open && (keyboard || !media.matches && sliding)) {
+          const items = links(record.panel);
+          focus(keyboard === 'ArrowUp' ? items.at(-1) : items[0]);
+        } else if (!open) focus(record.button);
+      };
+      const back = record => {
+        state.path = ancestors(record).slice(0, -1);
+        render();
+        focus(record.button);
+      };
+      root.addEventListener('click', event => {
+        const button = event.target.closest('button, a');
+        if (button && (button === menu || button === menuClose)) {
+          event.preventDefault();
+          if (state.mode === 'menu') close(true);
+          else { state.mode = 'menu'; state.path = []; render(); if (menuClose) focus(menuClose); }
+          return;
+        }
+        if (button && button === secondaryToggle) {
+          event.preventDefault();
+          if (state.mode === 'secondary') close(true);
+          else { state.mode = 'secondary'; state.path = []; render(); }
+          return;
+        }
+        if (button && searchButtons.includes(button)) {
+          event.preventDefault();
+          if (state.mode === 'search') close(true);
+          else {
+            searchReturn = button;
+            state.mode = 'search';
+            state.path = [];
+            render();
+            focus(input);
+          }
+          return;
+        }
+        if (event.target === overlay) { close(true); return; }
+        if (button?.matches('[data-js-back-button]')) {
+          event.preventDefault();
+          const record = byId.get(button.getAttribute('aria-controls'));
+          if (record) back(record);
+          return;
+        }
+        const record = records.find(record => record.button === button);
+        if (record) { event.preventDefault(); toggleDropdown(record); return; }
+        if (button?.matches('a[href]') && !button.closest('[data-p-navigation__tagged-logo]')) close();
+      }, options);
+      root.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          if (state.path.length) { event.preventDefault(); back(byId.get(state.path.at(-1))); }
+          else if (state.mode !== 'closed') { event.preventDefault(); close(true); }
+          return;
+        }
+        const record = records.find(record => record.button === event.target);
+        if (record && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+          event.preventDefault();
+          toggleDropdown(record, event.key);
+        }
+      }, options);
+      const outside = event => {
+        if (!root.contains(event.target)) close();
+      };
+      document.addEventListener('pointerdown', outside, options);
+      document.addEventListener('focusin', outside, options);
+      media.addEventListener('change', () => {
+        const active = document.activeElement;
+        close();
+        if (root.contains(active) && !visible(active)) focus(media.matches ? links(nav)[0] : menu);
+      }, options);
+      if (input) {
+        input.value = new URLSearchParams(location.search).get('q') || '';
+        search.querySelector('form').addEventListener('reset', () => focus(input), options);
+      }
+      render();
+      return () => { controller.abort(); cancelAnimationFrame(frame); };
+    }
+  };
+}
+</script></div>

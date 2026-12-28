@@ -1,0 +1,89 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div ref="root" v-scope="BasecoatHoverCard()" @vue:mounted="init" @pointerenter="enter($event)" @pointerleave="leave" @focusin="onFocusin($event)" @focusout="onFocusout($event)" @keydown="onKeydown($event)">
+  <div class="relative w-fit">
+    <a ref="trigger" href="https://github.com/hunvreus/basecoat" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary underline-offset-4 transition-all outline-none select-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px" aria-controls="demo-hover-card-panel" :aria-expanded="open">Hover Here</a>
+    <div ref="panel" id="demo-hover-card-panel" data-popover :aria-hidden="!open" :inert="!open" :data-side="side" :style="{ ...panelStyle, visibility: open ? 'visible' : 'hidden', opacity: open ? '1' : '0', scale: open ? '1' : '0.95', transitionDelay: '0s' }" class="absolute z-50 flex w-64 min-w-full flex-col gap-0.5 overflow-auto rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 before:absolute before:-inset-1 before:-z-1 aria-hidden:invisible aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none">
+      <div class="font-semibold">Basecoat</div>
+      <div>shadcn/ui components for any web stack, built with Tailwind CSS.</div>
+      <div class="mt-1 text-xs text-muted-foreground">Open source · MIT License</div>
+    </div>
+  </div>
+</div>
+<script>
+function BasecoatHoverCard() {
+  return {
+    hovering: false,
+    focused: false,
+    dismissed: false,
+    leaveTimer: null,
+    alive: true,
+    side: 'bottom',
+    panelStyle: { position: 'fixed', inset: 'auto', margin: '0', translate: 'none', maxWidth: 'calc(100vw - 16px)', maxHeight: 'calc(100vh - 16px)', overflowY: 'auto' },
+    get open() { return !this.dismissed && (this.hovering || this.focused); },
+    cancelLeave() { clearTimeout(this.leaveTimer); this.leaveTimer = null; },
+    enter(event) {
+      if (event.pointerType === 'touch') return;
+      this.cancelLeave();
+      this.hovering = true;
+      this.dismissed = false;
+      this.placeAfterOpen();
+    },
+    leave() {
+      this.cancelLeave();
+      this.leaveTimer = setTimeout(() => {
+        this.leaveTimer = null;
+        this.hovering = false;
+        if (!this.focused) this.dismissed = false;
+      }, 150);
+    },
+    onFocusin(event) {
+      this.cancelLeave();
+      this.focused = true;
+      if (!this.$refs.root.contains(event.relatedTarget)) this.dismissed = false;
+      this.placeAfterOpen();
+    },
+    onFocusout(event) {
+      if (this.$refs.root.contains(event.relatedTarget)) return;
+      this.focused = false;
+      if (!this.hovering) this.dismissed = false;
+    },
+    onKeydown(event) {
+      if (event.key !== 'Escape' || !this.open) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.dismissed = true;
+      if (this.focused) this.$refs.trigger.focus({ preventScroll: true });
+    },
+    placeAfterOpen() {
+      queueMicrotask(() => { if (this.alive && this.open) this.position(); });
+    },
+    position() {
+      if (!this.open) return;
+      const rect = this.$refs.trigger.getBoundingClientRect();
+      const panel = this.$refs.panel;
+      const win = panel.ownerDocument.defaultView;
+      const below = win.innerHeight - rect.bottom - 12;
+      const above = rect.top - 12;
+      this.side = panel.offsetHeight > below && above > below ? 'top' : 'bottom';
+      const available = Math.max(0, this.side === 'top' ? above : below);
+      this.panelStyle = { ...this.panelStyle,
+        left: Math.max(8, Math.min(rect.left + (rect.width - panel.offsetWidth) / 2, win.innerWidth - panel.offsetWidth - 8)) + 'px',
+        top: (this.side === 'top' ? Math.max(8, rect.top - Math.min(panel.offsetHeight, available) - 4) : rect.bottom + 4) + 'px',
+        maxHeight: available + 'px'
+      };
+    },
+    init() {
+      const doc = this.$refs.root.ownerDocument;
+      const win = doc.defaultView;
+      const controller = new win.AbortController();
+      const reposition = () => this.position();
+      const escape = event => { if (!event.defaultPrevented) this.onKeydown(event); };
+      doc.addEventListener('keydown', escape, { signal: controller.signal });
+      win.addEventListener('resize', reposition, { signal: controller.signal });
+      win.addEventListener('scroll', reposition, { capture: true, passive: true, signal: controller.signal });
+      return () => { this.alive = false; this.cancelLeave(); controller.abort(); };
+    }
+  };
+}
+</script>
+</div>

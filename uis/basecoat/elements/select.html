@@ -1,0 +1,128 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="BasecoatSelect()" @vue:mounted="init" ref="root" @keydown="onKeydown($event)" @focusout="onFocusout($event)">
+  <div id="select-demo" class="relative inline-flex" data-placeholder="Select a fruit" :data-value="value">
+    <button ref="trigger" type="button" class="flex h-8 w-[180px] items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 ps-2.5 pe-2 text-sm font-normal whitespace-nowrap outline-hidden transition-colors select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" id="select-demo-trigger" role="combobox" aria-label="Fruit" aria-haspopup="listbox" aria-autocomplete="none" :aria-expanded="String(open)" aria-controls="select-demo-listbox" :aria-activedescendant="open && active ? uid + '-' + active : null" :data-empty="value ? null : ''" @click="open ? close() : show()">
+      <span class="flex-1 gap-1.5 truncate text-start">{{ selectedLabel || 'Select a fruit' }}</span>
+      <svg class="size-4 shrink-0 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+    <div class="absolute start-0 top-full isolate z-50 mt-1 flex w-max min-w-[max(100%,9rem)] flex-col gap-2.5 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 aria-hidden:invisible aria-hidden:-translate-y-2 aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none" id="select-demo-popover" data-popover :aria-hidden="String(!open)" :hidden="!open" v-show="open">
+      <div class="scroll-py-1 outline-hidden not-has-[[role=option]]:before:block not-has-[[role=option]]:before:py-6 not-has-[[role=option]]:before:text-center not-has-[[role=option]]:before:text-sm not-has-[[role=option]]:before:content-[attr(data-empty)]" role="listbox" id="select-demo-listbox" aria-orientation="vertical" aria-labelledby="select-demo-trigger" data-empty="No results found.">
+        <div class="scroll-my-1 p-1" role="group" aria-labelledby="select-demo-fruits" :hidden="!visible.length">
+          <span class="px-1.5 py-1 text-xs text-muted-foreground" data-group-label aria-hidden="true" id="select-demo-fruits">Fruits</span>
+          <div class="relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md py-1 ps-1.5 pe-8 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden aria-selected:bg-[image:var(--check-icon)] aria-selected:bg-size-[0.875rem] aria-selected:bg-position-[center_right_0.5rem] aria-selected:bg-no-repeat data-active:bg-accent data-active:text-accent-foreground rtl:aria-selected:bg-position-[center_left_0.5rem]" v-for="option in visible" :key="option.value" :ref="'option-' + option.value" :id="uid + '-' + option.value" role="option" :data-value="option.value" :aria-selected="String(value === option.value)" :aria-disabled="String(option.disabled)" :data-active="active === option.value ? '' : null" tabindex="-1" @pointerdown.prevent @pointermove="if (!option.disabled) active = option.value" @click="choose(option)">{{ option.label }}</div>
+        </div>
+      </div>
+      <span role="status" class="sr-only">{{ visible.length ? '' : 'No results found.' }}</span>
+    </div>
+    <input ref="field" type="hidden" name="select-demo-value" :value="value" />
+  </div>
+</div>
+<script>
+function BasecoatSelect() {
+  let typeaheadTimer
+  return {
+    open: false,
+    value: '',
+    query: '',
+    active: '',
+    disposed: false,
+    uid: 'bc-select-' + Math.random().toString(36).slice(2),
+    options: [
+      { value: 'apple', label: 'Apple', disabled: false },
+      { value: 'banana', label: 'Banana', disabled: false },
+      { value: 'blueberry', label: 'Blueberry', disabled: false },
+      { value: 'grapes', label: 'Grapes', disabled: false },
+      { value: 'pineapple', label: 'Pineapple', disabled: false }
+    ],
+    get visible() {
+      return this.options;
+    },
+    get enabled() { return this.visible.filter(option => !option.disabled); },
+    get selectedLabel() { return this.options.find(option => option.value === this.value)?.label || ''; },
+    show(last = false) {
+      this.query = '';
+      this.open = true;
+      this.active = this.enabled.find(option => option.value === this.value)?.value || (last ? this.enabled.at(-1) : this.enabled[0])?.value || '';
+      this.scrollActive();
+    },
+    close() {
+      this.open = false;
+      this.active = '';
+      this.query = '';
+      clearTimeout(typeaheadTimer);
+    },
+    typeahead(letter) {
+      this.query += letter.toLocaleLowerCase();
+      this.active = this.enabled.find(option => option.label.toLocaleLowerCase().startsWith(this.query))?.value || '';
+      this.scrollActive();
+      clearTimeout(typeaheadTimer);
+      typeaheadTimer = setTimeout(() => { this.query = ''; }, 700);
+    },
+    choose(option) {
+      if (!option || option.disabled) return;
+      this.value = option.value;
+      this.$refs.field.value = this.value;
+      const Event = this.$refs.field.ownerDocument.defaultView.Event;
+      this.$refs.field.dispatchEvent(new Event('input', { bubbles: true }));
+      this.$refs.field.dispatchEvent(new Event('change', { bubbles: true }));
+      this.close();
+      this.$refs.trigger.focus();
+    },
+    scrollActive() {
+      this.$nextTick(() => {
+        if (!this.disposed && this.open) this.$refs['option-' + this.active]?.[0]?.scrollIntoView({ block: 'nearest' });
+      });
+    },
+    onKeydown(event) {
+      if (event.isComposing) return;
+      if (event.key === 'Escape' && this.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.close();
+        this.$refs.trigger.focus();
+        return;
+      }
+      if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        if (!this.open) this.show(event.key === 'ArrowUp' || event.key === 'End');
+        else {
+          const options = this.enabled;
+          const index = options.findIndex(option => option.value === this.active);
+          const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : event.key === 'ArrowDown' ? (index + 1) % options.length : (index - 1 + options.length) % options.length;
+          this.active = options[next]?.value || '';
+          this.scrollActive();
+        }
+      } else if (event.key === 'Enter' || (event.key === ' ' && event.target === this.$refs.trigger)) {
+        event.preventDefault();
+        if (this.open) this.choose(this.enabled.find(option => option.value === this.active));
+        else this.show();
+      } else if (event.target === this.$refs.trigger && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        if (!this.open) this.show();
+        this.typeahead(event.key);
+      }
+    },
+    onFocusout(event) {
+      if (!this.$refs.root.contains(event.relatedTarget)) this.close();
+    },
+    init() {
+      this.disposed = false;
+      const controller = new AbortController();
+      const root = this.$refs.root;
+      root.ownerDocument.addEventListener('pointerdown', event => {
+        if (this.open && !root.contains(event.target)) this.close();
+      }, { signal: controller.signal });
+      this.$refs.field.form?.addEventListener('reset', event => {
+        this.$nextTick(() => {
+          if (!this.disposed && !event.defaultPrevented) {
+            this.value = '';
+            this.close();
+          }
+        });
+      }, { signal: controller.signal });
+      return () => { this.disposed = true; clearTimeout(typeaheadTimer); controller.abort(); };
+    }
+  };
+}
+</script>
+</div>

@@ -1,0 +1,97 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div ref="root" v-scope="BasecoatPopover()" @vue:mounted="init" @keydown="onKeydown($event)" @focusout="onFocusout($event)">
+  <div id="demo-popover" class="relative inline-flex">
+    <button ref="trigger" id="demo-popover-trigger" type="button" :aria-expanded="open" aria-controls="demo-popover-popover" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50" @click="toggle">Open popover</button>
+    <div ref="panel" id="demo-popover-popover" data-popover :aria-hidden="!open" :hidden="!open" :inert="!open" data-align="center" :data-side="side" :style="panelStyle" class="absolute z-50 flex w-72 min-w-full flex-col gap-2.5 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 aria-hidden:invisible aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none">
+      <header class="flex flex-col gap-0.5 text-sm">
+        <h4 class="font-medium">Dimensions</h4>
+        <p class="text-muted-foreground">Set the dimensions for the layer.</p>
+      </header>
+      <form class="grid gap-2" @submit.prevent>
+        <div class="grid grid-cols-3 items-center gap-4">
+          <label class="flex items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-popover-width">Width</label>
+          <input ref="firstInput" type="text" id="demo-popover-width" v-model="width" class="col-span-2 h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" autofocus />
+        </div>
+        <div class="grid grid-cols-3 items-center gap-4">
+          <label class="flex items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-popover-max-width">Max. width</label>
+          <input type="text" id="demo-popover-max-width" v-model="maxWidth" class="col-span-2 h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" />
+        </div>
+        <div class="grid grid-cols-3 items-center gap-4">
+          <label class="flex items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-popover-height">Height</label>
+          <input type="text" id="demo-popover-height" v-model="height" class="col-span-2 h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" />
+        </div>
+        <div class="grid grid-cols-3 items-center gap-4">
+          <label class="flex items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-popover-max-height">Max. height</label>
+          <input type="text" id="demo-popover-max-height" v-model="maxHeight" class="col-span-2 h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" />
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+function BasecoatPopover() {
+  return {
+    open: false,
+    alive: true,
+    width: '100%',
+    maxWidth: '300px',
+    height: '25px',
+    maxHeight: 'none',
+    side: 'bottom',
+    panelStyle: { position: 'fixed', inset: 'auto', margin: '0', translate: 'none', maxWidth: 'calc(100vw - 16px)', maxHeight: 'calc(100vh - 16px)', overflowY: 'auto' },
+    toggle() {
+      if (this.open) return this.close(false);
+      this.open = true;
+      queueMicrotask(() => {
+        if (!this.alive || !this.open) return;
+        this.position();
+        this.$refs.firstInput.focus({ preventScroll: true });
+      });
+    },
+    close(restore) {
+      this.open = false;
+      if (restore) this.$refs.trigger.focus({ preventScroll: true });
+    },
+    position() {
+      if (!this.open) return;
+      const rect = this.$refs.trigger.getBoundingClientRect();
+      const panel = this.$refs.panel;
+      const win = panel.ownerDocument.defaultView;
+      const below = win.innerHeight - rect.bottom - 12;
+      const above = rect.top - 12;
+      this.side = panel.offsetHeight > below && above > below ? 'top' : 'bottom';
+      const available = Math.max(0, this.side === 'top' ? above : below);
+      const height = Math.min(panel.offsetHeight, available);
+      this.panelStyle = { ...this.panelStyle,
+        left: Math.max(8, Math.min(rect.left + (rect.width - panel.offsetWidth) / 2, win.innerWidth - panel.offsetWidth - 8)) + 'px',
+        top: (this.side === 'top' ? Math.max(8, rect.top - height - 4) : rect.bottom + 4) + 'px',
+        maxHeight: available + 'px'
+      };
+    },
+    onKeydown(event) {
+      if (this.open && event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.close(true);
+      }
+    },
+    onFocusout(event) {
+      if (this.open && !this.$refs.root.contains(event.relatedTarget)) this.close(false);
+    },
+    init() {
+      const root = this.$refs.root;
+      const doc = root.ownerDocument;
+      const win = doc.defaultView;
+      const controller = new win.AbortController();
+      const outside = event => { if (this.open && !root.contains(event.target)) this.close(false); };
+      const reposition = () => this.position();
+      doc.addEventListener('pointerdown', outside, { signal: controller.signal });
+      doc.addEventListener('focusin', outside, { signal: controller.signal });
+      win.addEventListener('resize', reposition, { signal: controller.signal });
+      win.addEventListener('scroll', reposition, { capture: true, passive: true, signal: controller.signal });
+      return () => { this.alive = false; controller.abort(); };
+    }
+  };
+}
+</script>
+</div>

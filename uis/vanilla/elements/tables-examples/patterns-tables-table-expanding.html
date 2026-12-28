@@ -1,0 +1,79 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/tables/table-expanding.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="tables-examples/patterns-tables-table-expanding" ref="root" v-scope="{ expanded: {} }">
+<table aria-label="Example of expanding table" class="mb-6 w-full table-fixed border-collapse text-left leading-6 flex flex-col flex-nowrap justify-between">
+<thead class="m-0">
+<tr class="border-b border-edge flex flex-row flex-wrap w-full m-0">
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase block grow basis-0 items-start m-0">Name</th>
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase block grow basis-0 items-start m-0">Mac address</th>
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase block grow basis-0 items-start m-0">IP</th>
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase block grow basis-0 items-start m-0">Rack</th>
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase block grow basis-0 items-start m-0">Last seen</th>
+<th class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase block grow basis-0 items-start m-0 text-right! justify-end!" scope="col">Actions</th>
+<th aria-hidden="true" scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase aria-hidden:hidden block grow basis-0 items-start m-0">
+</th>
+</tr>
+</thead>
+<tbody class="m-0">
+<tr class="border-t border-edge-subtle first:border-t-0 flex flex-row flex-wrap w-full m-0">
+<td aria-label="Name" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">Unknown</td>
+<td aria-label="Users" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">2c:44:fd:80:3f:25</td>
+<td aria-label="Units" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">10.249.0.1</td>
+<td aria-label="Units" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">karura</td>
+<td aria-label="Units" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">Thu, 25 Oct. 2018 13:55:21</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0 text-right! justify-end!">
+<button :aria-expanded="!!expanded['tables-examples-patterns-tables-table-expanding-expanded-row']" @click="expanded['tables-examples-patterns-tables-table-expanding-expanded-row'] = !expanded['tables-examples-patterns-tables-table-expanding-expanded-row']" aria-controls="tables-examples-patterns-tables-table-expanding-expanded-row" aria-expanded="false" class="mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block mb-0.5" type="button" v-text="expanded['tables-examples-patterns-tables-table-expanding-expanded-row'] ? 'Hide' : 'Show'">Show</button>
+</td>
+<td :aria-hidden="!expanded['tables-examples-patterns-tables-table-expanding-expanded-row']" :hidden="!expanded['tables-examples-patterns-tables-table-expanding-expanded-row']" aria-hidden="true" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis aria-hidden:hidden block grow basis-full items-start max-w-full m-0" hidden="" id="tables-examples-patterns-tables-table-expanding-expanded-row">
+<div class="grid w-full ml-auto mr-auto max-w-full gap-y-0 gap-x-gutter grid-rows-[auto] grid-cols-row p-0">
+<div class="block max-sm:col-span-4 col-start-auto sm:max-lg:col-span-6 lg:col-span-8">
+<h4 class="mb-4 text-heading font-light">Expanding table cell</h4>
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur cum dicta beatae
+                            nostrum eligendi similique earum, dolorem fuga quis, sequi voluptates architecto ipsa
+                            dolorum eaque rem expedita inventore voluptas odit aspernatur alias molestias facere.</p>
+</div>
+</div>
+</td>
+</tr>
+<tr class="border-t border-edge-subtle first:border-t-0 flex flex-row flex-wrap w-full m-0">
+<td aria-label="Name" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">Unknown</td>
+<td aria-label="Users" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">52:54:00:3a:fe:e9</td>
+<td aria-label="Units" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">172.16.99.191</td>
+<td aria-label="Units" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">karura</td>
+<td aria-label="Units" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">Wed, 3 Oct. 2018 23:08:06</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0 text-right! justify-end!">
+<button :aria-expanded="!!expanded['tables-examples-patterns-tables-table-expanding-expanded-row-2']" @click="expanded['tables-examples-patterns-tables-table-expanding-expanded-row-2'] = !expanded['tables-examples-patterns-tables-table-expanding-expanded-row-2']" aria-controls="tables-examples-patterns-tables-table-expanding-expanded-row-2" aria-expanded="false" class="mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block mb-0.5" type="button" v-text="expanded['tables-examples-patterns-tables-table-expanding-expanded-row-2'] ? 'Hide' : 'Show'">Show</button>
+</td>
+<td :aria-hidden="!expanded['tables-examples-patterns-tables-table-expanding-expanded-row-2']" :hidden="!expanded['tables-examples-patterns-tables-table-expanding-expanded-row-2']" aria-hidden="true" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis aria-hidden:hidden block grow basis-full items-start max-w-full m-0" hidden="" id="tables-examples-patterns-tables-table-expanding-expanded-row-2">
+<div class="grid w-full ml-auto mr-auto max-w-full gap-y-0 gap-x-gutter grid-rows-[auto] grid-cols-row p-0">
+<div class="block max-sm:col-span-4 col-start-auto sm:max-lg:col-span-6 lg:col-span-8">
+<h4 class="mb-4 text-heading font-light">Expanding table cell</h4>
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur cum dicta beatae
+                            nostrum eligendi similique earum, dolorem fuga quis, sequi voluptates architecto ipsa
+                            dolorum eaque rem expedita inventore voluptas odit aspernatur alias molestias facere.</p>
+</div>
+</div>
+</td>
+</tr>
+<tr class="border-t border-edge-subtle first:border-t-0 flex flex-row flex-wrap w-full m-0">
+<td aria-label="Name" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">Unknown</td>
+<td aria-label="Users" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">52:54:00:74:c2:10</td>
+<td aria-label="Units" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">172.16.99.192</td>
+<td aria-label="Units" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">karura</td>
+<td aria-label="Units" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0">Wed, 17 Oct. 2018 12:18:18</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis block grow basis-0 items-start m-0 text-right! justify-end!">
+<button :aria-expanded="!!expanded['tables-examples-patterns-tables-table-expanding-expanded-row-3']" @click="expanded['tables-examples-patterns-tables-table-expanding-expanded-row-3'] = !expanded['tables-examples-patterns-tables-table-expanding-expanded-row-3']" aria-controls="tables-examples-patterns-tables-table-expanding-expanded-row-3" aria-expanded="false" class="mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block mb-0.5" type="button" v-text="expanded['tables-examples-patterns-tables-table-expanding-expanded-row-3'] ? 'Hide' : 'Show'">Show</button>
+</td>
+<td :aria-hidden="!expanded['tables-examples-patterns-tables-table-expanding-expanded-row-3']" :hidden="!expanded['tables-examples-patterns-tables-table-expanding-expanded-row-3']" aria-hidden="true" class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis aria-hidden:hidden block grow basis-full items-start max-w-full m-0" hidden="" id="tables-examples-patterns-tables-table-expanding-expanded-row-3">
+<div class="grid w-full ml-auto mr-auto max-w-full gap-y-0 gap-x-gutter grid-rows-[auto] grid-cols-row p-0">
+<div class="block max-sm:col-span-4 col-start-auto sm:max-lg:col-span-6 lg:col-span-8">
+<h4 class="mb-4 text-heading font-light">Expanding table cell</h4>
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur cum dicta beatae
+                            nostrum eligendi similique earum, dolorem fuga quis, sequi voluptates architecto ipsa
+                            dolorum eaque rem expedita inventore voluptas odit aspernatur alias molestias facere.</p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>

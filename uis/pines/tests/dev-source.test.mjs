@@ -9,7 +9,7 @@ test('development serves canonical component HTML without Vite script injection'
   const server = await createServer({
     root: root.pathname,
     configFile: new URL('vite.config.js', root).pathname,
-    server: { host: '127.0.0.1', port: 0 }
+    server: { host: '127.0.0.1', port: 0, watch: null }
   })
   try {
     await server.listen()

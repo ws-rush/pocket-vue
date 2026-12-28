@@ -1,0 +1,42 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/tab-section/full-width-logos-single.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="tab-section-examples/patterns-tab-section-full-width-logos-single" ref="root" v-scope="VanillaPageTabSectionExamplesPatternsTabSectionFullWidthLogosSingle()" @vue:mounted="init">
+<section class="pb-section">
+<div class="pb-6">
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-page px-page-inset">
+<hr class="border-0 border-t border-edge h-px bg-edge w-full mt-0 mb-2 relative max-lg:col-span-4 border-none border-current lg:col-span-8">
+<div class="max-lg:col-span-4 lg:col-span-8"><h2 class="mb-after-title font-fine pt-before-title text-title">
+							The quick brown fox jumps over the lazy dog
+						</h2></div></div>
+</div>
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-page px-page-inset">
+<div class="block max-lg:col-span-4 max-lg:col-start-auto lg:col-span-8 lg:col-start-1">
+<div class="rounded-none relative p-0 overflow-hidden">
+<div @keydown="move($event)" aria-label="Section tabs" class="flex inset-shadow-rule text-nowrap w-full mt-0 mr-auto mb-6 ml-auto relative overflow-x-auto p-0" role="tablist"><div class="w-auto m-0 p-0 last:mr-12">
+<button :aria-selected="active === 0" :tabindex="active === 0 ? 0 : -1" @click="active = 0" @focus="active = 0" aria-controls="tab-section-examples-patterns-tab-section-full-width-logos-single-the_quick_brown_fox_jumps_over_the_lazy_dog-1-tab" aria-selected="true" class="cursor-pointer border border-control px-4 py-1.5 text-center transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed text-base flex bg-transparent text-ink justify-center mt-0 mr-4 mb-0 ml-0 pt-3 pr-4 pb-3 pl-4 font-normal no-underline items-center gap-y-2 gap-x-2 h-full relative border-[medium] border-none border-current focus-visible:outline-solid focus-visible:-outline-offset-ring [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:outline-[color:buttontext] [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:[outline-style:dotted] [&:-moz-focusring:not(:focus:not(:focus-visible),:focus-visible,:focus)]:[outline-width:1px] [&:is([aria-selected=true]:focus:not(:focus-visible),:active:focus:not(:focus-visible),:focus:not(:focus-visible):not(:hover:focus:not(:focus-visible)),[aria-selected=true]:not(:hover:focus:not(:focus-visible)),:active:not(:hover:focus:not(:focus-visible)))::before]:bg-ink [&:is(:hover:focus:not(:focus-visible):not([aria-selected=true]:focus:not(:focus-visible),:active:focus:not(:focus-visible)),:hover:not([aria-selected=true]:focus:not(:focus-visible),:active:focus:not(:focus-visible),:focus:not(:focus-visible),[aria-selected=true],:active))::before]:bg-edge before:bg-transparent before:content-[''] before:h-indicator before:absolute before:left-0 before:right-0 before:z-1 before:w-auto before:top-auto before:bottom-0 [&:is([aria-selected=true]:focus:not([aria-selected=true]:focus:not(:focus-visible),:active:focus:not(:focus-visible),:hover:focus:not(:focus-visible)),:active:focus:not([aria-selected=true]:focus:not(:focus-visible),:active:focus:not(:focus-visible),:hover:focus:not(:focus-visible)),:hover:focus:not([aria-selected=true]:focus:not(:focus-visible),:active:focus:not(:focus-visible),:hover:focus:not(:focus-visible)),:focus:not([aria-selected=true]:focus:not(:focus-visible),:active:focus:not(:focus-visible),:hover:focus:not(:focus-visible),:focus:not(:focus-visible),[aria-selected=true],:active,:hover))::before]:content-none [&:hover:not([aria-selected=true]:focus:not(:focus-visible),:active:focus:not(:focus-visible),:hover:focus:not(:focus-visible),:focus:not(:focus-visible),[aria-selected=true],:active)::before]:h-0.5 [&:hover:not([aria-selected=true]:focus:not(:focus-visible),:active:focus:not(:focus-visible),:hover:focus:not(:focus-visible),:focus:not(:focus-visible),[aria-selected=true],:active)::before]:bottom-px [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-selected=true],:active,:hover)]:border-transparent motion-safe:[&:is([aria-selected=true],:active)]:duration-0 motion-safe:duration-fast motion-safe:transition-colors disabled:opacity-35 [&:is(p+p>[data-p-tabs\_\_link])]:mt-0.5 last:mr-0 focus:z-1 [&:is([aria-selected=true]:focus,:active:focus,:hover:focus,:focus)::after]:content-none" id="tab-section-examples-patterns-tab-section-full-width-logos-single-the_quick_brown_fox_jumps_over_the_lazy_dog-1" role="tab" type="button" data-p-tabs__link="">
+                    Logos
+                </button>
+</div></div><div :hidden="active !== 0" aria-labelledby="tab-section-examples-patterns-tab-section-full-width-logos-single-the_quick_brown_fox_jumps_over_the_lazy_dog-1" id="tab-section-examples-patterns-tab-section-full-width-logos-single-the_quick_brown_fox_jumps_over_the_lazy_dog-1-tab" role="tabpanel" tabindex="0">
+<div class="w-full mx-0 max-w-page px-0"><div><div class="inline-block max-sm:-mt-2 mr-8 max-sm:-mb-2 ml-0 sm:-mt-4 sm:-mb-4">
+<img alt="Hewlett Packard" class="block max-w-none max-sm:h-18 w-auto sm:h-26" src="images/vanilla/cd5f636a-hp-logo-f84aed51106b76a9.png"></div><div class="inline-block max-sm:-mt-2 mr-8 max-sm:-mb-2 ml-0 sm:-mt-4 sm:-mb-4">
+<img alt="Lenovo" class="block max-w-none max-sm:h-18 w-auto sm:h-26" src="images/vanilla/f90702cd-lenovo-logo-cb188791224dccc9.png"></div></div></div>
+</div></div>
+</div>
+</div>
+</section>
+
+
+</div>
+
+<script>
+function VanillaPageTabSectionExamplesPatternsTabSectionFullWidthLogosSingle() { return {
+  active: 0, init() {},
+  move(event) {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [...event.currentTarget.querySelectorAll('[role=tab]')];
+    const index = tabs.indexOf(event.target);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[next].focus();
+  }
+}; }
+</script>

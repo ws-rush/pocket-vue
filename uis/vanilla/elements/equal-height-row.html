@@ -1,0 +1,80 @@
+<!-- Adapted from Vanilla 4.61.0. Copyright Canonical Ltd. Licensed LGPL-3.0. Source templates/docs/examples/patterns/equal-height-row/3-column-row-wrap-responsive.html. Revision 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="equal-height-row">
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row px-page-inset">
+<div class="max-sm:col-span-4 sm:max-lg:col-span-6 lg:[&:is(*>:only-of-type)]:col-span-9 lg:[&:is(*>:only-of-type)]:col-start-[4] lg:[&:is(*>:first-of-type):not(:is(*>:only-of-type))]:col-span-3 lg:col-span-12">
+<a href="https://ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+<p class="max-w-prose mb-after-inline text-base font-strong small-caps">
+        Latest from our blog
+      </p>
+</a>
+</div>
+<div class="max-sm:col-span-4 sm:max-lg:col-span-6 lg:[&:is(*>:first-of-type):not(:is(*>:only-of-type))]:col-span-3 lg:col-span-9 lg:[&:is(*>:only-of-type)]:col-start-[4]">
+<div class="grid w-full mx-0 max-w-page px-0 gap-x-gutter max-lg:grid-cols-4 relative lg:[@media_screen]:grid-cols-6 lg:print:grid-cols-8">
+<div class="grid col-end-auto max-lg:border-t-edge-subtle row-start-[span_4] max-sm:col-start-[span_4] row-end-auto grid-rows-subgrid max-lg:border-solid max-lg:border-t-1 max-lg:mb-2 relative sm:[@media_screen]:col-start-[span_2] sm:max-lg:[@media_screen]:grid-cols-none sm:print:col-start-[span_4] lg:[@media_screen]:mb-0 lg:[@media_screen]:border-[medium] lg:[@media_screen]:border-none lg:[@media_screen]:border-current lg:print:border-t-edge-subtle lg:print:border-solid lg:print:border-t-1 lg:print:mb-2">
+<a class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:max-lg:[@media_screen]:col-start-auto sm:max-lg:[@media_screen]:col-end-auto sm:max-lg:[@media_screen]:first:row-start-auto sm:max-lg:[@media_screen]:first:row-end-auto" href="https://ubuntu.com/">
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">
+            Unleash the power of GPU: Ubuntu WorkSpaces now support Graphics
+            G4dn bundles
+          </p>
+</a>
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0 sm:max-lg:[@media_screen]:col-start-auto sm:max-lg:[@media_screen]:col-end-auto sm:max-lg:[@media_screen]:first:row-start-auto sm:max-lg:[@media_screen]:first:row-end-auto">
+          A few months ago, the OpenSSL Project announced the end of life of
+          OpenSSL 1.1.1. It is used by thousands of software components
+          included in Ubuntu 18.04 LTS and Ubuntu 20.04 LTS, with many
+          organisations relying on version 1.1.1....
+        </p>
+<div class="sm:max-lg:[@media_screen]:col-start-auto sm:max-lg:[@media_screen]:col-end-auto sm:max-lg:[@media_screen]:first:row-start-auto sm:max-lg:[@media_screen]:first:row-end-auto">
+<hr class="mb-2 w-full border-0 border-t border-edge bg-edge-subtle">
+<a href="https://ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">
+              Learn more
+            </p>
+</a>
+</div>
+</div>
+<div class="grid col-end-auto max-lg:border-t-edge-subtle row-start-[span_4] max-sm:col-start-[span_4] row-end-auto grid-rows-subgrid max-lg:border-solid max-lg:border-t-1 max-lg:mb-2 relative sm:[@media_screen]:col-start-[span_2] sm:max-lg:[@media_screen]:grid-cols-none sm:print:col-start-[span_4] lg:[@media_screen]:mb-0 lg:[@media_screen]:border-[medium] lg:[@media_screen]:border-none lg:[@media_screen]:border-current lg:print:border-t-edge-subtle lg:print:border-solid lg:print:border-t-1 lg:print:mb-2">
+<a class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:max-lg:[@media_screen]:col-start-auto sm:max-lg:[@media_screen]:col-end-auto sm:max-lg:[@media_screen]:first:row-start-auto sm:max-lg:[@media_screen]:first:row-end-auto" href="https://ubuntu.com/">
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">
+            Canonical joins SOAFEE SIG Ubuntu Desktop 23.10:Mantic Minotaur
+            deep dive
+          </p>
+</a>
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0 sm:max-lg:[@media_screen]:col-start-auto sm:max-lg:[@media_screen]:col-end-auto sm:max-lg:[@media_screen]:first:row-start-auto sm:max-lg:[@media_screen]:first:row-end-auto">
+          If you've been following my previous blog posts, you already
+          know that the automotive industry is changing faster than ever.
+          Updating software and firmware in vehicles is one area that's
+          particularly challenging and in flux....
+        </p>
+<div class="sm:max-lg:[@media_screen]:col-start-auto sm:max-lg:[@media_screen]:col-end-auto sm:max-lg:[@media_screen]:first:row-start-auto sm:max-lg:[@media_screen]:first:row-end-auto">
+<hr class="mb-2 w-full border-0 border-t border-edge bg-edge-subtle">
+<a href="https://ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Learn more</p>
+</a>
+</div>
+</div>
+<div class="grid col-end-auto max-lg:border-t-edge-subtle row-start-[span_4] max-sm:col-start-[span_4] row-end-auto grid-rows-subgrid max-lg:border-solid max-lg:border-t-1 max-lg:mb-2 relative sm:[@media_screen]:col-start-[span_2] sm:max-lg:[@media_screen]:grid-cols-none sm:print:col-start-[span_4] lg:[@media_screen]:mb-0 lg:[@media_screen]:border-[medium] lg:[@media_screen]:border-none lg:[@media_screen]:border-current lg:print:border-t-edge-subtle lg:print:border-solid lg:print:border-t-1 lg:print:mb-2">
+<a class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:max-lg:[@media_screen]:col-start-auto sm:max-lg:[@media_screen]:col-end-auto sm:max-lg:[@media_screen]:first:row-start-auto sm:max-lg:[@media_screen]:first:row-end-auto" href="https://ubuntu.com/">
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">
+            Canonical joins SOAFEE SIG Ubuntu Desktop 23.10:Mantic Minotaur
+            deep dive
+          </p>
+</a>
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0 sm:max-lg:[@media_screen]:col-start-auto sm:max-lg:[@media_screen]:col-end-auto sm:max-lg:[@media_screen]:first:row-start-auto sm:max-lg:[@media_screen]:first:row-end-auto">
+          Today, around 96% of software projects utilize open source in some
+          way. The web team here at Canonical is passionate about Open source.
+          We lead with an open-by-default approach and so almost everything we
+          do and work on can be found publicly on the Canonical Github org.
+        </p>
+<div class="sm:max-lg:[@media_screen]:col-start-auto sm:max-lg:[@media_screen]:col-end-auto sm:max-lg:[@media_screen]:first:row-start-auto sm:max-lg:[@media_screen]:first:row-end-auto">
+<hr class="mb-2 w-full border-0 border-t border-edge bg-edge-subtle">
+<a href="https://ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">
+              Learn more
+            </p>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

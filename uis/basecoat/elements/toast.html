@@ -1,0 +1,36 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="BasecoatToast()" @vue:mounted="init" class="flex w-full justify-center">
+  <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50" @click="show">Show Toast</button>
+  <ol class="pointer-events-none fixed inset-x-4 bottom-4 z-50 m-0 mx-auto flex h-0 w-auto max-w-sm list-none flex-col-reverse gap-2 p-0 outline-none sm:start-auto sm:end-4 sm:mx-0 sm:w-full" role="list" aria-label="Notifications" aria-live="polite">
+    <li v-for="notice in notices" :key="notice.id" class="pointer-events-auto flex w-full items-center justify-between gap-3 rounded-2xl border bg-popover p-4 text-popover-foreground shadow-lg transition duration-500 motion-reduce:transition-none starting:translate-y-full" role="status" data-open>
+      <div><h2 v-text="notice.title"></h2><p v-text="notice.description"></p></div>
+      <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-muted/50" aria-label="Dismiss notification" @click="dismiss(notice.id)">×</button>
+    </li>
+  </ol>
+</div>
+<script>
+function BasecoatToast() {
+  const timers = new Map()
+  let nextId = 0
+  return {
+    notices: [],
+    init() {
+      return () => {
+        timers.forEach(clearTimeout)
+        timers.clear()
+      }
+    },
+    show() {
+      const id = ++nextId
+      this.notices.push({ id, title: 'Event created', description: 'Sunday, December 3 at 9:00 AM' })
+      timers.set(id, setTimeout(() => this.dismiss(id), 5000))
+    },
+    dismiss(id) {
+      clearTimeout(timers.get(id))
+      timers.delete(id)
+      this.notices = this.notices.filter(notice => notice.id !== id)
+    }
+  }
+}
+</script>
+</div>

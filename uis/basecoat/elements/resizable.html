@@ -1,0 +1,65 @@
+<div class="flex w-full max-w-sm items-center justify-center gap-4">
+<div v-scope="BasecoatResizable()" @vue:mounted="init" class="w-full max-w-sm">
+<div ref="outerPanels" class="grid h-50 w-full max-w-sm grid-cols-[calc((100%-1px)*var(--resizable-size)/100)_1px_minmax(0,1fr)] grid-rows-1 overflow-clip rounded-lg border" :style="{ '--resizable-size': outer.size }">
+  <div class="min-h-0 min-w-0 overflow-clip" id="demo-one"><div class="flex h-full items-center justify-center p-6"><span class="font-semibold">One</span></div></div>
+  <div class="relative z-1 flex cursor-col-resize touch-none items-center justify-center bg-border select-none before:absolute before:h-full before:w-6 after:relative after:h-6 after:w-1 after:shrink-0 after:rounded-lg after:bg-border focus-visible:outline-2 focus-visible:outline-ring pointer-fine:before:w-1" ref="outerHandle" role="separator" aria-label="One" aria-controls="demo-one" aria-orientation="vertical" tabindex="0" aria-valuemin="10" aria-valuemax="90" :aria-valuenow="Math.round(outer.size)" :aria-valuetext="Math.round(outer.size) + '%'" @keydown="onKeydown('outer', $event)" @pointerdown="startDrag('outer', $event)" @pointermove="dragTo('outer', $event)" @pointerup="release('outer', $event)" @pointercancel="release('outer', $event)" @lostpointercapture="release('outer', $event)"></div>
+  <div ref="innerPanels" class="grid h-full min-h-0 w-full min-w-0 grid-cols-1 grid-rows-[calc((100%-1px)*var(--resizable-size)/100)_1px_minmax(0,1fr)] overflow-clip" :style="{ '--resizable-size': inner.size }">
+    <div class="min-h-0 min-w-0 overflow-clip" id="demo-two"><div class="flex h-full items-center justify-center p-6"><span class="font-semibold">Two</span></div></div>
+    <div class="relative z-1 flex cursor-row-resize touch-none items-center justify-center bg-border select-none before:absolute before:h-6 before:w-full after:relative after:h-6 after:w-1 after:shrink-0 after:rotate-90 after:rounded-lg after:bg-border focus-visible:outline-2 focus-visible:outline-ring pointer-fine:before:h-1" ref="innerHandle" role="separator" aria-label="Two" aria-controls="demo-two" aria-orientation="horizontal" tabindex="0" aria-valuemin="10" aria-valuemax="90" :aria-valuenow="Math.round(inner.size)" :aria-valuetext="Math.round(inner.size) + '%'" @keydown="onKeydown('inner', $event)" @pointerdown="startDrag('inner', $event)" @pointermove="dragTo('inner', $event)" @pointerup="release('inner', $event)" @pointercancel="release('inner', $event)" @lostpointercapture="release('inner', $event)"></div>
+    <div class="min-h-0 min-w-0 overflow-clip"><div class="flex h-full items-center justify-center p-6"><span class="font-semibold">Three</span></div></div>
+  </div>
+</div>
+</div>
+<script>
+function BasecoatResizable() {
+  return {
+    outer: { size: 50, drag: null },
+    inner: { size: 25, drag: null },
+    blocked(key) {
+      const panel = this.$refs[key + 'Panels'];
+      const handle = this.$refs[key + 'Handle'];
+      return [panel, handle].some(node => node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true' || (node.hasAttribute('data-disabled') && node.getAttribute('data-disabled') !== 'false'));
+    },
+    direction(key) {
+      const panel = this.$refs[key + 'Panels'];
+      return key === 'outer' && panel.ownerDocument.defaultView.getComputedStyle(panel).direction === 'rtl' ? -1 : 1;
+    },
+    onKeydown(key, event) {
+      if (event.target !== event.currentTarget || this.blocked(key) || event.altKey || event.ctrlKey || event.metaKey) return;
+      const direction = this.direction(key);
+      const delta = key === 'outer' ? { ArrowLeft: -direction, ArrowRight: direction }[event.key] : { ArrowUp: -1, ArrowDown: 1 }[event.key];
+      if (delta === undefined && !['Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      this[key].size = event.key === 'Home' ? 10 : event.key === 'End' ? 90 : Math.max(10, Math.min(90, this[key].size + delta * (event.shiftKey ? 10 : 1)));
+    },
+    startDrag(key, event) {
+      if (event.target !== event.currentTarget || event.button !== 0 || event.isPrimary === false || this.blocked(key)) return;
+      const rect = this.$refs[key + 'Panels'].getBoundingClientRect();
+      const extent = key === 'outer' ? rect.width : rect.height;
+      if (!extent) return;
+      event.preventDefault();
+      this[key].drag = { id: event.pointerId, start: key === 'outer' ? event.clientX : event.clientY, size: this[key].size, extent: extent };
+      event.currentTarget.focus();
+      event.currentTarget.setPointerCapture(event.pointerId);
+    },
+    dragTo(key, event) {
+      const drag = this[key].drag;
+      if (!drag || event.pointerId !== drag.id) return;
+      const delta = (key === 'outer' ? event.clientX : event.clientY) - drag.start;
+      this[key].size = Math.max(10, Math.min(90, drag.size + this.direction(key) * delta / drag.extent * 100));
+    },
+    release(key, event) {
+      const drag = this[key].drag;
+      if (!drag || (event && event.pointerId !== drag.id)) return;
+      const id = drag.id;
+      this[key].drag = null;
+      const handle = this.$refs[key + 'Handle'];
+      if (handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
+    },
+    init() {
+      return () => { this.release('outer'); this.release('inner'); };
+    }
+  };
+}
+</script>
+</div>

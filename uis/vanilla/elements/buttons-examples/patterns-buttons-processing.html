@@ -1,0 +1,22 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/buttons/processing.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div @vue:mounted="init" data-vanilla-example="buttons-examples/patterns-buttons-processing" ref="root" v-scope="VanillaButtonsExamplesPatternsButtonsProcessing()">
+<button aria-label="Processing example" class="mb-after-control mr-4 inline-block cursor-pointer border-action border-success-600 bg-success-600 px-4 py-control text-center text-base text-white transition-colors duration-fast ease-accelerate enabled:hover:bg-success-700 enabled:active:bg-success-800 aria-pressed:bg-success-800 aria-selected:bg-success-800 aria-expanded:bg-success-800 focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-positive-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 data-[is-processing]:opacity-100! active:outline-0 enabled:hover:border-success-700 enabled:active:border-success-800 aria-expanded:border-success-800 aria-pressed:border-success-800 aria-selected:border-success-800" disabled="" type="button" data-is-processing="">
+<i aria-label="spinner" class="inline-block size-4 align-icon relative m-0 p-0 overflow-hidden motion-safe:animate-spin text-white" role="img" data-is-light=""><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" class="size-full"><path d="M8 13.5a5.488 5.488 0 004.183-1.929l1.317.76A6.988 6.988 0 018 15a6.988 6.988 0 01-5.5-2.669l1.316-.76A5.488 5.488 0 008 13.5zM6.999 1.071v1.52A5.502 5.502 0 002.815 9.84L1.5 10.6A7.002 7.002 0 016.764 1.11l.235-.038zM15 8c0 .918-.177 1.795-.498 2.6l-1.317-.761A5.502 5.502 0 009 2.59V1.07c3.392.485 6 3.403 6 6.929z" fill="currentColor" fill-rule="nonzero"></path></svg></i>
+</button>
+<button :aria-busy="pending" :disabled="pending" @click="run" class="mb-after-control mr-4 inline-block cursor-pointer border-action border-success-600 bg-success-600 px-4 py-control text-center text-base text-white transition-colors duration-fast ease-accelerate enabled:hover:bg-success-700 enabled:active:bg-success-800 aria-pressed:bg-success-800 aria-selected:bg-success-800 aria-expanded:bg-success-800 focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-positive-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 data-[is-processing]:opacity-100! active:outline-0 enabled:hover:border-success-700 enabled:active:border-success-800 aria-expanded:border-success-800 aria-pressed:border-success-800 aria-selected:border-success-800" type="button" :data-is-processing="(pending) ? '' : null">
+<i aria-label="spinner" class="inline-block size-4 align-icon relative m-0 p-0 overflow-hidden motion-safe:animate-spin text-white" role="img" v-show="pending" data-is-light=""><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" class="size-full"><path d="M8 13.5a5.488 5.488 0 004.183-1.929l1.317.76A6.988 6.988 0 018 15a6.988 6.988 0 01-5.5-2.669l1.316-.76A5.488 5.488 0 008 13.5zM6.999 1.071v1.52A5.502 5.502 0 002.815 9.84L1.5 10.6A7.002 7.002 0 016.764 1.11l.235-.038zM15 8c0 .918-.177 1.795-.498 2.6l-1.317-.761A5.502 5.502 0 009 2.59V1.07c3.392.485 6 3.403 6 6.929z" fill="currentColor" fill-rule="nonzero"></path></svg></i>
+<span id="buttons-examples-patterns-buttons-processing-button-label" v-show="!pending" v-text="pending ? 'Processing' : completed ? 'Run again' : 'Click me!'">Click me!</span>
+</button>
+<p role="status" v-text="completed ? 'Local example completed.' : ''" class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0"></p><script>function VanillaButtonsExamplesPatternsButtonsProcessing() {
+  let timer;
+  return {
+    pending: false, completed: false,
+    init() { return () => clearTimeout(timer); },
+    run() {
+      if (this.pending) return;
+      this.pending = true;
+      this.completed = false;
+      timer = setTimeout(() => { this.pending = false; this.completed = true; }, 600);
+    }
+  };
+}</script></div>

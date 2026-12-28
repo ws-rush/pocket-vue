@@ -1,0 +1,96 @@
+<div class="flex w-full items-center justify-center gap-4">
+<ol role="list" aria-label="Conversation" class="mx-auto grid w-full max-w-sm gap-4 py-6 text-sm">
+  <li class="flex w-full min-w-0 flex-row-reverse gap-2 text-sm" data-align="end">
+    <div class="flex min-w-0 flex-1 flex-col items-end gap-2.5 wrap-break-word">
+      <span class="sr-only">You</span>
+      <div class="relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1">
+        <p class="w-fit max-w-full min-w-0 overflow-hidden rounded-xl border border-transparent bg-muted px-3 py-2 text-sm leading-relaxed wrap-break-word">Why does pnpm install fail in CI?</p>
+      </div>
+    </div>
+  </li>
+  <li class="flex w-full min-w-0 gap-2 text-sm">
+    <div class="flex min-w-0 flex-1 flex-col gap-2.5 wrap-break-word">
+      <span class="sr-only">Assistant</span>
+      <ol role="list" aria-label="Activity" class="flex w-full min-w-0 flex-col gap-2">
+        <li>
+          <details class="group">
+            <summary class="flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-start text-sm text-muted-foreground transition-colors after:size-1.5 after:shrink-0 after:rotate-45 after:border-e after:border-t after:transition-transform group-open:after:rotate-135 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 after:motion-reduce:transition-none rtl:after:-rotate-45 rtl:group-open:after:-rotate-135 [&::-webkit-details-marker]:hidden">
+              <svg class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+              <span class="min-w-0 truncate">Thought for 5s</span>
+            </summary>
+            <div class="ms-[calc(--spacing(2)-1px)] mt-2 mb-1 min-w-0 border-s ps-4 pe-1 leading-relaxed wrap-break-word text-muted-foreground">
+              <p>Compare the manifest and lockfile from the last commit to explain the CI install failure.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="group">
+            <summary class="flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-start text-sm text-muted-foreground transition-colors after:size-1.5 after:shrink-0 after:rotate-45 after:border-e after:border-t after:transition-transform group-open:after:rotate-135 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 after:motion-reduce:transition-none rtl:after:-rotate-45 rtl:group-open:after:-rotate-135 [&::-webkit-details-marker]:hidden">
+              <svg class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></svg>
+              <span class="min-w-0 truncate">Ran pnpm --version</span>
+            </summary>
+            <div class="ms-[calc(--spacing(2)-1px)] mt-2 mb-1 min-w-0 border-s ps-4 pe-1 leading-relaxed wrap-break-word text-muted-foreground">
+              <div class="relative m-0 flex w-full min-w-0 flex-col overflow-hidden rounded-lg border border-input text-xs text-foreground has-[>pre:focus-visible]:border-ring has-[>pre:focus-visible]:ring-3 has-[>pre:focus-visible]:ring-ring/50 dark:bg-input/30">
+                <pre class="m-0 min-h-0 min-w-0 [scrollbar-color:var(--border)_transparent] overflow-auto p-2.5 text-start font-mono leading-relaxed [tab-size:2] scheme-light outline-none focus-within:mask-none motion-safe:mask-x-from-95% forced-colors:mask-none"><code class="block min-h-lh w-auto min-w-max p-0 [font-family:inherit] text-[length:inherit]">10.18.0</code></pre>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="group">
+            <summary class="flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-start text-sm text-muted-foreground transition-colors after:size-1.5 after:shrink-0 after:rotate-45 after:border-e after:border-t after:transition-transform group-open:after:rotate-135 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 after:motion-reduce:transition-none rtl:after:-rotate-45 rtl:group-open:after:-rotate-135 [&::-webkit-details-marker]:hidden">
+              <svg class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></svg>
+              <span class="min-w-0 truncate">Ran git diff --stat HEAD~1</span>
+            </summary>
+            <div class="ms-[calc(--spacing(2)-1px)] mt-2 mb-1 min-w-0 border-s ps-4 pe-1 leading-relaxed wrap-break-word text-muted-foreground">
+              <div class="relative m-0 flex w-full min-w-0 flex-col overflow-hidden rounded-lg border border-input text-xs text-foreground has-[>pre:focus-visible]:border-ring has-[>pre:focus-visible]:ring-3 has-[>pre:focus-visible]:ring-ring/50 dark:bg-input/30">
+                <pre role="region" tabindex="0" class="m-0 min-h-0 min-w-0 [scrollbar-color:var(--border)_transparent] overflow-auto p-2.5 text-start font-mono leading-relaxed [tab-size:2] scheme-light outline-none focus-within:mask-none motion-safe:mask-x-from-95% forced-colors:mask-none" aria-label="Commit diff statistics"><code class="block min-h-lh w-auto min-w-max p-0 [font-family:inherit] text-[length:inherit]">package.json | 2 +-</code></pre>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="group" open>
+            <summary class="flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-start text-sm text-destructive transition-colors after:size-1.5 after:shrink-0 after:rotate-45 after:border-e after:border-t after:transition-transform group-open:after:rotate-135 hover:text-destructive focus-visible:ring-3 focus-visible:ring-ring/50 after:motion-reduce:transition-none rtl:after:-rotate-45 rtl:group-open:after:-rotate-135 [&::-webkit-details-marker]:hidden">
+              <svg class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></svg>
+              <span class="min-w-0 truncate">Failed to run pnpm install --frozen-lockfile</span>
+            </summary>
+            <div class="ms-[calc(--spacing(2)-1px)] mt-2 mb-1 min-w-0 border-s ps-4 pe-1 leading-relaxed wrap-break-word text-muted-foreground">
+              <div class="relative m-0 flex w-full min-w-0 flex-col overflow-hidden rounded-lg border border-input text-xs text-foreground has-[>pre:focus-visible]:border-ring has-[>pre:focus-visible]:ring-3 has-[>pre:focus-visible]:ring-ring/50 dark:bg-input/30">
+                <pre role="region" tabindex="0" class="m-0 min-h-0 min-w-0 [scrollbar-color:var(--border)_transparent] overflow-auto p-2.5 text-start font-mono leading-relaxed [tab-size:2] scheme-light outline-none focus-within:mask-none motion-safe:mask-x-from-95% forced-colors:mask-none" aria-label="Frozen lockfile install error"><code class="block min-h-lh w-auto min-w-max p-0 [font-family:inherit] text-[length:inherit]">ERR_PNPM_OUTDATED_LOCKFILE: pnpm-lock.yaml is out of sync with package.json.</code></pre>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="group">
+            <summary class="flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-start text-sm text-muted-foreground transition-colors after:size-1.5 after:shrink-0 after:rotate-45 after:border-e after:border-t after:transition-transform group-open:after:rotate-135 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 after:motion-reduce:transition-none rtl:after:-rotate-45 rtl:group-open:after:-rotate-135 [&::-webkit-details-marker]:hidden">
+              <svg class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+              <span class="min-w-0 truncate">Used 2 sources</span>
+            </summary>
+            <div class="ms-[calc(--spacing(2)-1px)] mt-2 mb-1 min-w-0 border-s ps-4 pe-1 leading-relaxed wrap-break-word text-muted-foreground">
+              <ol role="list" aria-label="Activity" class="flex w-full min-w-0 flex-col gap-2">
+                <li>
+                  <a class="flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-start text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50" href="https://pnpm.io/cli/install#--frozen-lockfile">
+                    <svg class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+                    <span class="min-w-0 truncate">pnpm install</span>
+                    <svg class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-start text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50" href="https://pnpm.io/continuous-integration">
+                    <svg class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+                    <span class="min-w-0 truncate">Continuous Integration</span>
+                    <svg class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                  </a>
+                </li>
+              </ol>
+            </div>
+          </details>
+        </li>
+      </ol>
+      <p>The last commit changed a dependency without updating the lockfile. Run pnpm install locally and commit the updated lockfile.</p>
+    </div>
+  </li>
+</ol>
+</div>

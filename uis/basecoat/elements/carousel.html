@@ -1,0 +1,115 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="BasecoatCarousel()" @vue:mounted="init" class="w-full">
+<div ref="carousel" class="relative mx-auto w-full max-w-[12rem] min-w-0 sm:max-w-xs" role="region" aria-roledescription="carousel" aria-label="Numbered cards" @keydown="onKeydown($event)">
+  <ul ref="slides" role="list" class="flex snap-x snap-mandatory [scrollbar-color:var(--border)_transparent] gap-4 overflow-x-auto overscroll-x-contain scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:scroll-auto" tabindex="0" aria-label="Slides" @scroll.passive="measure" @pointerdown="startDrag($event)" @pointermove="dragTo($event)" @pointerup="release($event)" @pointercancel="release($event)" @lostpointercapture="release($event)">
+    <li class="min-w-0 shrink-0 basis-full snap-start p-1"><div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10"><section class="flex aspect-square items-center justify-center p-6"><span class="text-4xl font-semibold">1</span></section></div></li>
+    <li class="min-w-0 shrink-0 basis-full snap-start p-1"><div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10"><section class="flex aspect-square items-center justify-center p-6"><span class="text-4xl font-semibold">2</span></section></div></li>
+    <li class="min-w-0 shrink-0 basis-full snap-start p-1"><div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10"><section class="flex aspect-square items-center justify-center p-6"><span class="text-4xl font-semibold">3</span></section></div></li>
+    <li class="min-w-0 shrink-0 basis-full snap-start p-1"><div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10"><section class="flex aspect-square items-center justify-center p-6"><span class="text-4xl font-semibold">4</span></section></div></li>
+    <li class="min-w-0 shrink-0 basis-full snap-start p-1"><div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10"><section class="flex aspect-square items-center justify-center p-6"><span class="text-4xl font-semibold">5</span></section></div></li>
+  </ul>
+  <button ref="previous" type="button" class="absolute inset-y-0 -start-12 my-auto inline-flex size-7 shrink-0 touch-manipulation items-center justify-center rounded-full border border-border bg-background bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0" aria-label="Previous slide" :disabled="atStart" @click="move(index - 1)">
+    <svg class="rtl:rotate-180" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+  </button>
+  <button ref="next" type="button" class="absolute inset-y-0 -end-12 my-auto inline-flex size-7 shrink-0 touch-manipulation items-center justify-center rounded-full border border-border bg-background bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0" aria-label="Next slide" :disabled="atEnd" @click="move(index + 1)">
+    <svg class="rtl:rotate-180" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+  </button>
+</div>
+</div>
+<script>
+function BasecoatCarousel() {
+  return {
+    index: 0,
+    atStart: true,
+    atEnd: false,
+    drag: null,
+    vertical() {
+      return (this.$refs.slides.getAttribute('aria-orientation') || this.$refs.carousel.getAttribute('aria-orientation')) === 'vertical';
+    },
+    rtl() {
+      const list = this.$refs.slides;
+      return list.ownerDocument.defaultView.getComputedStyle(list).direction === 'rtl';
+    },
+    measure() {
+      const list = this.$refs.slides;
+      const slides = Array.from(list.children);
+      const viewport = list.getBoundingClientRect();
+      const vertical = this.vertical();
+      const rtl = this.rtl();
+      let distance = Infinity;
+      let nearest = 0;
+      slides.forEach((slide, index) => {
+        const rect = slide.getBoundingClientRect();
+        const offset = vertical ? rect.top - viewport.top : rtl ? rect.right - viewport.right : rect.left - viewport.left;
+        if (Math.abs(offset) < distance) { distance = Math.abs(offset); nearest = index; }
+      });
+      this.index = nearest;
+      const first = slides[0] && slides[0].getBoundingClientRect();
+      const last = slides.length && slides[slides.length - 1].getBoundingClientRect();
+      this.atStart = !first || (vertical ? first.top >= viewport.top - 1 : rtl ? first.right <= viewport.right + 1 : first.left >= viewport.left - 1);
+      this.atEnd = !last || (vertical ? last.bottom <= viewport.bottom + 1 : rtl ? last.left >= viewport.left - 1 : last.right <= viewport.right + 1);
+    },
+    move(index) {
+      const list = this.$refs.slides;
+      if (!list.children.length) return;
+      index = Math.max(0, Math.min(list.children.length - 1, index));
+      const viewport = list.getBoundingClientRect();
+      const slide = list.children[index].getBoundingClientRect();
+      const offset = this.vertical() ? slide.top - viewport.top : this.rtl() ? slide.right - viewport.right : slide.left - viewport.left;
+      list.scrollTo(this.vertical() ? { top: list.scrollTop + offset, behavior: 'instant' } : { left: list.scrollLeft + offset, behavior: 'instant' });
+      this.measure();
+    },
+    onKeydown(event) {
+      if (![this.$refs.carousel, this.$refs.slides, this.$refs.previous, this.$refs.next].includes(event.target) || event.target.disabled || event.altKey || event.ctrlKey || event.metaKey) return;
+      const direction = this.rtl() ? -1 : 1;
+      const delta = this.vertical() ? { ArrowUp: -1, ArrowDown: 1 }[event.key] : { ArrowLeft: -direction, ArrowRight: direction }[event.key];
+      if (delta === undefined && !['Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      this.move(event.key === 'Home' ? 0 : event.key === 'End' ? this.$refs.slides.children.length - 1 : this.index + delta);
+    },
+    startDrag(event) {
+      if (event.button !== 0 || event.isPrimary === false || event.pointerType === 'touch' || event.target.closest('a, button, input, select, textarea')) return;
+      const list = this.$refs.slides;
+      event.preventDefault();
+      list.focus();
+      this.drag = { id: event.pointerId, start: this.vertical() ? event.clientY : event.clientX, scroll: this.vertical() ? list.scrollTop : list.scrollLeft };
+      list.setPointerCapture(event.pointerId);
+    },
+    dragTo(event) {
+      if (!this.drag || event.pointerId !== this.drag.id) return;
+      const list = this.$refs.slides;
+      const offset = (this.vertical() ? event.clientY : event.clientX) - this.drag.start;
+      if (this.vertical()) list.scrollTop = this.drag.scroll - offset;
+      else list.scrollLeft = this.drag.scroll - offset;
+      this.measure();
+    },
+    release(event) {
+      if (!this.drag || (event && event.pointerId !== this.drag.id)) return;
+      const id = this.drag.id;
+      this.drag = null;
+      if (this.$refs.slides.hasPointerCapture(id)) this.$refs.slides.releasePointerCapture(id);
+    },
+    init() {
+      const list = this.$refs.slides;
+      const view = list.ownerDocument.defaultView;
+      const resize = view.ResizeObserver ? new view.ResizeObserver(() => this.measure()) : null;
+      const mutation = view.MutationObserver ? new view.MutationObserver(() => {
+        if (resize) Array.from(list.children).forEach(slide => resize.observe(slide));
+        this.measure();
+      }) : null;
+      if (resize) {
+        resize.observe(list);
+        Array.from(list.children).forEach(slide => resize.observe(slide));
+      }
+      if (mutation) mutation.observe(list, { childList: true });
+      this.measure();
+      return () => {
+        if (resize) resize.disconnect();
+        if (mutation) mutation.disconnect();
+        this.release();
+      };
+    }
+  };
+}
+</script>
+</div>

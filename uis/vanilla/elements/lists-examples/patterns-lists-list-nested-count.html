@@ -1,0 +1,15 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/lists/list-nested-count.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="lists-examples/patterns-lists-list-nested-count">
+
+<ol class="mb-6 ml-4 list-decimal pl-4 [counter-reset:p-list-nested-counter-top_0]">
+<li class="[counter-increment:p-list-nested-counter-top_1] [&::marker]:[content:counter(p-list-nested-counter-top)_'._']">Install LXD using the instructions for your OS</li>
+<li class="[counter-increment:p-list-nested-counter-top_1] [&::marker]:[content:counter(p-list-nested-counter-top)_'._']">Install Conjure up using the instructions for your OS
+    <ol class="mb-6 ml-4 list-decimal pl-4 [counter-reset:p-list-nested-counter-nested_0]">
+<li class="[counter-increment:p-list-nested-counter-nested_1] [&::marker]:[content:counter(p-list-nested-counter-top)_'.'_counter(p-list-nested-counter-nested)_'._']">Ubuntu</li>
+<li class="[counter-increment:p-list-nested-counter-nested_1] [&::marker]:[content:counter(p-list-nested-counter-top)_'.'_counter(p-list-nested-counter-nested)_'._']">macOS</li>
+</ol>
+</li>
+<li class="[counter-increment:p-list-nested-counter-top_1] [&::marker]:[content:counter(p-list-nested-counter-top)_'._']">Proceed with the relevant steps from the install instructions and choose localhost in the CHOOSE A CLOUD step.</li>
+</ol>
+
+</div>

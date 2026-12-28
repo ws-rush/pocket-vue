@@ -1,0 +1,75 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/navigation/default.html and dropdown.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<header data-vanilla-example="navigation" id="vanilla-navigation" class="flex bg-canvas text-ink z-nav max-lg:flex-col shrink-0 relative [&:target::after]:hidden lg:flex-row" v-scope="VanillaNavigation()" @vue:mounted="init" ref="root" @keydown="escape($event)" :data-has-menu-open="(menuOpen) ? '' : null">
+  <div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row max-lg:p-0 lg:pl-6 lg:pr-6">
+    <div class="flex max-sm:col-span-4 max-sm:pl-4 grow-0 shrink-0 basis-auto justify-between pr-0 sm:max-lg:col-span-6 sm:max-lg:pl-6 lg:col-span-3 lg:pl-0">
+      <div class="flex mr-0 lg:min-w-52"><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus bg-transparent block text-ink pt-4 pb-4 pl-6 pr-0 text-left text-ellipsis text-nowrap rounded-none w-full font-normal leading-6 relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring motion-safe:transition-[background-color,color,opacity] motion-safe:duration-fast before:bg-edge-subtle before:content-none before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:before:left-12" href="https://ubuntu.com/"><div class="flex bg-brand justify-center items-end w-6 h-10 pb-1 absolute top-0 left-0"><img class="h-4 w-4" src="images/vanilla/82818827-CoF_white-fdc5c6fc8429b9d6.svg" alt=""></div><span class="text-ink text-wordmark">Ubuntu</span></a></div>
+      <ul class="mb-6 ml-4 list-disc pl-4 max-lg:[&:is(:target_*)]:block max-lg:flex list-none max-lg:relative flex-wrap m-0 p-0 before:bg-edge-subtle before:content-none before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:before:left-12 lg:[&:is(:target_*)]:flex lg:hidden lg:static lg:first:-ml-4 lg:first:w-[calc(100%_+_1rem)]"><li class="lg:max-w-nav-item"><button type="button" class="mb-4 mr-4 cursor-pointer border border-control px-4 py-control text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 block bg-transparent text-ink text-left font-normal no-underline text-ellipsis text-nowrap rounded-none w-full relative m-0 max-sm:p-4 lg:p-4 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring [&:is([data-vanilla-example='navigation']_[aria-expanded='true']:not(:hover):not(:active))]:bg-transparent [&:is(:active:not(:is([data-vanilla-example='navigation']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:is([data-vanilla-example='navigation']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover))]:bg-pressed [&:hover:not(:is([data-vanilla-example='navigation']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active)]:bg-rollover [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control motion-safe:[&:is([aria-expanded=true],:active)]:duration-0 motion-safe:duration-fast motion-safe:transition-[background-color,color,opacity] before:bg-edge-subtle before:content-none before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pt-4 sm:max-lg:pr-6 sm:max-lg:pb-4 sm:max-lg:pl-6 sm:before:left-12" aria-controls="vanilla-navigation-links" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen; dropdownOpen = false" ref="menu">{{ menuOpen ? 'Close menu' : 'Menu' }}</button></li></ul>
+    </div>
+    <nav class="max-lg:[&:is(:is([data-has-menu-open]_*),:is(:target_*))]:flex max-lg:hidden max-sm:col-span-4 max-lg:flex-col sm:max-lg:col-span-6 lg:flex lg:col-span-9 lg:flex-row lg:justify-between lg:w-full lg:mr-6" id="vanilla-navigation-links" aria-label="Example main navigation" :inert="!wide &amp;&amp; !menuOpen">
+      <ul class="mb-6 list-none max-lg:[&:is(:is([data-has-menu-open]_*_*),:is(:target_*))]:block max-lg:hidden max-lg:-mt-0.5 max-lg:mb-0 max-lg:ml-0 max-lg:mr-0 max-lg:relative p-0 before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 max-lg:[&:first-child::before]:content-none sm:before:left-12 lg:flex lg:static lg:flex-wrap lg:m-0 lg:first:-ml-4 lg:first:w-[calc(100%_+_1rem)] lg:before:content-none">
+        <li class="after:bg-center after:size-icon relative after:bg-select-chevron after:content-[''] after:pointer-events-none after:indent-[calc(100%_+_10rem)] after:bg-no-repeat after:bg-contain after:block after:absolute max-lg:after:top-4 max-sm:after:right-4 max-lg:after:[transform:rotate(-90deg)] max-lg:[&[data-is-active]::after]:[transform:rotate(0deg)] data-[is-active]:bg-pressed sm:max-lg:after:right-6 lg:max-w-nav-item lg:after:top-5 lg:after:right-2 lg:after:[transform:rotate(0deg)] lg:[&[data-is-active]::after]:rotate-180" :data-is-active="(dropdownOpen) ? '' : null">
+          <button type="button" class="mb-4 mr-4 cursor-pointer border border-control px-4 py-control text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 block bg-transparent text-ink text-left max-lg:py-3 pr-8 max-sm:pl-10 font-normal no-underline text-ellipsis text-nowrap rounded-none w-full relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring [&:is([data-vanilla-example='navigation']_[aria-expanded='true']:not(:hover):not(:active))]:bg-transparent [&:is(:active:not(:is([data-vanilla-example='navigation']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:is([data-vanilla-example='navigation']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover))]:bg-pressed [&:hover:not(:is([data-vanilla-example='navigation']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active)]:bg-rollover [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control motion-safe:[&:is([aria-expanded=true],:active)]:duration-0 motion-safe:duration-fast motion-safe:transition-[background-color,color,opacity] before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:before:left-12 lg:py-4 lg:pl-4 lg:before:content-none" aria-controls="vanilla-products" :aria-expanded="dropdownOpen" @click="dropdownOpen = !dropdownOpen" @keydown="openWithKey($event)" ref="products">Products</button>
+          <ul class="mb-6 list-none [&:is([data-is-active]>*)]:block hidden max-lg:shadow-none bg-canvas z-dropdown min-w-full m-0 p-0 lg:shadow-raised lg:absolute lg:top-14" id="vanilla-products" :aria-hidden="!dropdownOpen" :hidden="!dropdownOpen" hidden="" ref="dropdown">
+            <li><a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/desktop">Desktop</a></li>
+            <li><a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/server">Server</a></li>
+            <li><a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/cloud">Cloud</a></li>
+          </ul>
+        </li>
+        <li class="lg:max-w-nav-item"><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover bg-transparent block text-ink max-lg:pt-3 max-lg:pb-3 max-sm:pl-10 max-sm:pr-4 text-left text-ellipsis text-nowrap rounded-none w-full font-normal leading-6 relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring motion-safe:transition-[background-color,color,opacity] motion-safe:duration-fast before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:p-4 lg:before:content-none" href="https://ubuntu.com/support">Support</a></li>
+        <li class="lg:max-w-nav-item"><a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover bg-transparent block text-ink max-lg:pt-3 max-lg:pb-3 max-sm:pl-10 max-sm:pr-4 text-left text-ellipsis text-nowrap rounded-none w-full font-normal leading-6 relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring motion-safe:transition-[background-color,color,opacity] motion-safe:duration-fast before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:p-4 lg:before:content-none" href="https://ubuntu.com/community">Community</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    function VanillaNavigation() {
+      return {
+        menuOpen: false,
+        dropdownOpen: false,
+        wide: matchMedia('(min-width: 1036px)').matches,
+        init() {
+          const root = this.$refs.root;
+          const media = matchMedia('(min-width: 1036px)');
+          const controller = new AbortController();
+          const options = { signal: controller.signal };
+          const outside = event => {
+            if (!root.contains(event.target)) {
+              this.dropdownOpen = false;
+              this.menuOpen = false;
+            }
+          };
+          document.addEventListener('pointerdown', outside, options);
+          document.addEventListener('focusin', outside, options);
+          media.addEventListener('change', () => {
+            this.wide = media.matches;
+            this.menuOpen = false;
+            this.dropdownOpen = false;
+            if (!this.wide && root.contains(document.activeElement)) this.$refs.menu.focus();
+          }, options);
+          return () => controller.abort();
+        },
+        openWithKey(event) {
+          if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+          event.preventDefault();
+          this.dropdownOpen = true;
+          this.$nextTick(() => {
+            const links = this.$refs.dropdown.querySelectorAll('a');
+            links[event.key === 'ArrowUp' ? links.length - 1 : 0].focus();
+          });
+        },
+        escape(event) {
+          if (event.key !== 'Escape') return;
+          if (this.dropdownOpen) {
+            event.preventDefault();
+            this.dropdownOpen = false;
+            this.$refs.products.focus();
+          } else if (this.menuOpen) {
+            event.preventDefault();
+            this.menuOpen = false;
+            this.$refs.menu.focus();
+          }
+        }
+      };
+    }
+  </script>
+</header>

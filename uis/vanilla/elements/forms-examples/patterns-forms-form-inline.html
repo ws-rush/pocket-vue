@@ -1,0 +1,22 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/forms/form-inline.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="forms-examples/patterns-forms-form-inline">
+<form class="max-lg:[&[hidden]]:hidden lg:inline-flex lg:flex-row lg:flex-wrap lg:items-baseline">
+<div class="max-lg:[&[hidden]]:hidden lg:flex lg:mr-6 lg:shrink lg:w-auto lg:[&:is([data-p-form--stacked]_[data-p-form\_\_group]+[data-p-form\_\_group])]:mt-2" data-p-form__group="">
+<label class="mb-2 inline-block cursor-pointer pt-1.5 leading-6 max-lg:[box-sizing:inherit] lg:box-border lg:self-baseline lg:shrink-0 lg:pr-4" for="forms-examples-patterns-forms-form-inline-username-inline">Username</label>
+<div class="max-lg:[&[hidden]]:hidden max-lg:[box-sizing:inherit] lg:inline-block lg:box-border lg:self-baseline">
+<input aria-describedby="forms-examples-patterns-forms-form-inline-exampleHelpTextMessage" autocomplete="username" class="mb-4 block w-full min-w-0 rounded-none border-0 border-y border-t-transparent border-b-control bg-field px-4 py-control text-base text-ink placeholder:text-muted enabled:hover:bg-rollover focus:outline-ring focus:-outline-offset-ring focus:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted max-lg:[&[hidden]]:hidden max-lg:[box-sizing:inherit] lg:inline-block lg:box-border lg:self-baseline" id="forms-examples-patterns-forms-form-inline-username-inline" name="username-inline" required="" type="text">
+<p class="mt-2 mb-4 text-sm text-muted" id="forms-examples-patterns-forms-form-inline-exampleHelpTextMessage">
+        30 characters or fewer.
+      </p>
+</div>
+</div>
+<div class="max-lg:[&[hidden]]:hidden lg:flex lg:mr-6 lg:shrink lg:w-auto lg:[&:is([data-p-form--stacked]_[data-p-form\_\_group]+[data-p-form\_\_group])]:mt-2" data-p-form__group="">
+<label class="mb-2 inline-block cursor-pointer pt-1.5 leading-6 max-lg:[box-sizing:inherit] lg:box-border lg:self-baseline lg:shrink-0 lg:pr-4" for="forms-examples-patterns-forms-form-inline-address-inline2">Email address</label>
+<div class="max-lg:[&[hidden]]:hidden max-lg:[box-sizing:inherit] lg:inline-block lg:box-border lg:self-baseline">
+<input aria-describedby="forms-examples-patterns-forms-form-inline-exampleErrorMessage" aria-invalid="true" autocomplete="email" class="mb-4 block w-full min-w-0 rounded-none border-0 border-y border-t-transparent px-4 h-9 py-control text-base text-ink placeholder:text-muted focus:outline-ring focus:-outline-offset-ring disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted focus:bg-danger-200 focus:outline-danger-500 enabled:hover:not-focus:bg-danger-100 bg-danger-50 border-b-danger" id="forms-examples-patterns-forms-form-inline-address-inline2" name="email" required="" type="email">
+<p class="max-w-prose empty:leading-none empty:pr-0 empty:pb-0 empty:pl-0 empty:m-0 -mt-2 pt-0 mb-3.5 text-sm pl-6 max-lg:[box-sizing:inherit] [background-position-x:0px,_50%] [background-position-y:center,_center] bg-no-repeat bg-icon-error text-danger lg:box-border lg:self-baseline" id="forms-examples-patterns-forms-form-inline-exampleErrorMessage">Please enter a valid email address.</p>
+</div>
+</div>
+<button class="mb-4 mr-4 inline-block cursor-pointer border-action border-success-solid bg-success-solid px-4 py-control text-center text-base text-white transition-colors duration-fast ease-accelerate enabled:hover:bg-success-700 enabled:hover:border-success-700 enabled:active:bg-success-800 enabled:active:border-success-800 aria-pressed:bg-success-800 aria-pressed:border-success-800 aria-selected:bg-success-800 aria-selected:border-success-800 aria-expanded:bg-success-800 aria-expanded:border-success-800 focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-positive-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0" type="button">Sign up</button>
+</form>
+</div>

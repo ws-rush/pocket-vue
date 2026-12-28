@@ -1,0 +1,128 @@
+<div class="flex w-full max-w-xs items-center justify-center gap-4">
+<div ref="root" v-scope="BasecoatContextMenu()" @vue:mounted="init" @keydown="onKeydown($event)" @focusout="onFocusout($event)" class="w-full max-w-xs">
+  <div class="relative w-full max-w-xs">
+    <div ref="trigger" id="context-trigger" tabindex="0" aria-haspopup="menu" :aria-expanded="open" aria-controls="context-demo" class="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed text-sm" @contextmenu.prevent="show($event.clientX, $event.clientY)">Right click here</div>
+    <div ref="panel" role="menu" id="context-demo" aria-labelledby="context-trigger" :popover="native ? 'manual' : null" :hidden="!open" :aria-hidden="!open" :inert="!open" :style="panelStyle" class="absolute inset-auto z-50 m-0 max-h-[calc(100dvh-8px)] w-48 max-w-[calc(100vw-8px)] min-w-[min(9rem,100vw-8px)] gap-0 overflow-auto overflow-x-hidden overflow-y-auto overscroll-contain rounded-lg border-0 bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale] duration-100 motion-reduce:transition-none starting:scale-95 starting:opacity-0 [&:popover-open]:fixed" @focusin="active = items().indexOf($event.target)">
+      <div role="group" aria-label="Navigation">
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="activate('Back')"><span>Back</span><kbd class="ms-auto shrink-0 ps-8 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘[</kbd></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" aria-disabled="true" tabindex="-1" @click.prevent><span>Forward</span><kbd class="ms-auto shrink-0 ps-8 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘]</kbd></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="activate('Reload')"><span>Reload</span><kbd class="ms-auto shrink-0 ps-8 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘R</kbd></div>
+      </div>
+      <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+      <div role="group" aria-label="Display">
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 ps-1.5 pe-8 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" role="menuitemcheckbox" tabindex="-1" :aria-checked="bookmarks" @click="activate('bookmarks')"><span class="pointer-events-none invisible absolute end-2 flex items-center justify-center group-aria-checked:visible" data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>Show Bookmarks</span></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 ps-1.5 pe-8 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" role="menuitemcheckbox" tabindex="-1" :aria-checked="fullUrls" @click="activate('fullUrls')"><span class="pointer-events-none invisible absolute end-2 flex items-center justify-center group-aria-checked:visible" data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>Show Full URLs</span></div>
+      </div>
+      <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+      <div role="group" aria-labelledby="context-people">
+        <div class="flex px-1.5 py-1 text-xs font-medium text-muted-foreground" data-group-label aria-hidden="true" id="context-people">People</div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 ps-1.5 pe-8 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" role="menuitemradio" tabindex="-1" :aria-checked="person === 'Pedro Duarte'" @click="activate('person', 'Pedro Duarte')"><span class="pointer-events-none invisible absolute end-2 flex items-center justify-center group-aria-checked:visible" data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>Pedro Duarte</span></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 truncate rounded-md px-1.5 py-1 ps-1.5 pe-8 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" role="menuitemradio" tabindex="-1" :aria-checked="person === 'Colm Tuite'" @click="activate('person', 'Colm Tuite')"><span class="pointer-events-none invisible absolute end-2 flex items-center justify-center group-aria-checked:visible" data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>Colm Tuite</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function BasecoatContextMenu() {
+  return {
+    open: false,
+    active: -1,
+    selected: '',
+    bookmarks: true,
+    fullUrls: false,
+    person: 'Pedro Duarte',
+    native: false,
+    alive: true,
+    point: { x: 0, y: 0 },
+    panelStyle: { position: 'fixed', inset: 'auto', margin: '0', translate: 'none', maxWidth: 'calc(100vw - 16px)', maxHeight: 'calc(100vh - 16px)', overflowY: 'auto' },
+    items() {
+      return Array.from(this.$refs.panel.querySelectorAll('[role^="menuitem"]:not([aria-disabled="true"])'));
+    },
+    show(x, y) {
+      this.point = { x, y };
+      this.open = true;
+      queueMicrotask(() => {
+        if (!this.alive || !this.open) return;
+        if (this.native && !this.$refs.panel.matches(':popover-open')) this.$refs.panel.showPopover();
+        this.position();
+        this.active = 0;
+        this.items()[0]?.focus({ preventScroll: true });
+      });
+    },
+    position() {
+      if (!this.open) return;
+      const panel = this.$refs.panel;
+      const win = panel.ownerDocument.defaultView;
+      const width = panel.offsetWidth;
+      const height = panel.offsetHeight;
+      const x = this.point.x + width > win.innerWidth - 8 ? this.point.x - width : this.point.x;
+      const y = this.point.y + height > win.innerHeight - 8 ? this.point.y - height : this.point.y;
+      this.panelStyle = { ...this.panelStyle,
+        left: Math.max(8, Math.min(x, win.innerWidth - width - 8)) + 'px',
+        top: Math.max(8, Math.min(y, win.innerHeight - height - 8)) + 'px'
+      };
+    },
+    close(restore) {
+      this.open = false;
+      this.active = -1;
+      if (this.native && this.$refs.panel.matches(':popover-open')) this.$refs.panel.hidePopover();
+      if (restore) this.$refs.trigger.focus({ preventScroll: true });
+    },
+    activate(action, value) {
+      if (action === 'bookmarks') this.bookmarks = !this.bookmarks;
+      if (action === 'fullUrls') this.fullUrls = !this.fullUrls;
+      if (action === 'person') this.person = value;
+      this.selected = value || action;
+      this.close(true);
+    },
+    onKeydown(event) {
+      if (event.target === this.$refs.trigger && (event.key === 'ContextMenu' || event.key === 'F10' && event.shiftKey)) {
+        event.preventDefault(); event.stopPropagation();
+        const rect = this.$refs.trigger.getBoundingClientRect();
+        this.show(rect.left, rect.bottom);
+        return;
+      }
+      if (!this.open) return;
+      if (event.key === 'Escape') {
+        event.preventDefault(); event.stopPropagation(); this.close(true); return;
+      }
+      if (!this.$refs.panel.contains(event.target)) return;
+      if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const items = this.items();
+        const current = items.indexOf(event.target.closest('[role^="menuitem"]'));
+        this.active = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+          : (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items[this.active]?.focus({ preventScroll: true });
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        const item = event.target.closest('[role^="menuitem"]');
+        if (item && item.getAttribute('aria-disabled') !== 'true') item.click();
+      }
+    },
+    onFocusout(event) {
+      if (this.open && !this.$refs.root.contains(event.relatedTarget)) this.close(false);
+    },
+    init() {
+      const root = this.$refs.root;
+      const panel = this.$refs.panel;
+      const doc = root.ownerDocument;
+      const win = doc.defaultView;
+      this.native = typeof panel.showPopover === 'function';
+      const controller = new win.AbortController();
+      const outside = event => { if (this.open && !root.contains(event.target)) this.close(false); };
+      const reposition = () => this.position();
+      doc.addEventListener('pointerdown', outside, { signal: controller.signal });
+      doc.addEventListener('focusin', outside, { signal: controller.signal });
+      win.addEventListener('resize', reposition, { signal: controller.signal });
+      win.addEventListener('scroll', reposition, { capture: true, passive: true, signal: controller.signal });
+      return () => {
+        this.alive = false;
+        controller.abort();
+        if (this.native && panel.matches(':popover-open')) panel.hidePopover();
+      };
+    }
+  };
+}
+</script>
+</div>

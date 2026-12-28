@@ -1,0 +1,39 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/chip/read-only-inline-table.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="chip-examples/patterns-chip-read-only-inline-table">
+<table aria-label="Server status dashboard" class="mb-6 w-full table-fixed border-collapse text-left leading-6">
+<thead>
+<tr class="border-b border-edge">
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase w-[20%]">Server</th>
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase w-[20%]">Status</th>
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase w-[10%]">Uptime</th>
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase w-1/2">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-t border-edge-subtle first:border-t-0">
+<th class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis">web-01</th>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis">
+<span class="rounded-pill inline-flex pt-0 text-sm select-none align-baseline text-nowrap items-baseline max-w-full pr-2 pb-0 pl-2 relative bg-success/10 m-0 border border-solid border-transparent motion-safe:transition-colors motion-safe:duration-fast focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring">Online</span>
+</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis">99 days</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis">Running normally.</td>
+</tr>
+<tr class="border-t border-edge-subtle first:border-t-0">
+<th class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis">db-02</th>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis">
+<span class="rounded-pill inline-flex pt-0 text-sm select-none align-baseline text-nowrap items-baseline max-w-full pr-2 pb-0 pl-2 relative bg-caution/10 m-0 border border-solid border-transparent motion-safe:transition-colors motion-safe:duration-fast focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring">Maintenance</span>
+</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis">2 hours</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis">Scheduled maintenance in progress.</td>
+</tr>
+<tr class="border-t border-edge-subtle first:border-t-0">
+<th class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis">cache-03</th>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis">
+<span class="rounded-pill inline-flex pt-0 text-sm select-none align-baseline text-nowrap items-baseline max-w-full pr-2 pb-0 pl-2 relative bg-danger/10 m-0 border border-solid border-transparent motion-safe:transition-colors motion-safe:duration-fast focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring">Offline</span>
+</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis">—</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis">Unexpected downtime, investigating.</td>
+</tr>
+</tbody>
+</table>
+</div>

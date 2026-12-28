@@ -64,7 +64,7 @@ Reports and browser diagnostics go to `uis/pines/test-results/`. Missing images 
 
 ## Record API opportunities
 
-Use existing Pocket Vue scopes, directives, and lifecycle hooks before adding component helpers. Declare resource handles per instance and dispose them at unmount. Record library defects and optional API improvements in [POCKET_VUE_ISSUES.md](POCKET_VUE_ISSUES.md), with affected components, evidence, and the required contract.
+Use existing Pocket Vue scopes, directives, and lifecycle hooks before adding component helpers. Declare resource handles per instance and dispose them at unmount. Report library defects and suggest API improvements in [GitHub Discussions](https://github.com/ws-rush/pocket-vue/discussions), with affected components, evidence, and the required contract.
 
 ## License
 

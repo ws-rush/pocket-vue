@@ -1,0 +1,44 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/side-navigation/application.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="application-examples/patterns-side-navigation-application">
+
+<nav aria-label="Main">
+<ul class="mb-6 list-none p-0 relative text-inactive after:bg-edge-subtle after:content-[''] after:h-px after:absolute max-sm:after:left-12 after:right-0 after:-bottom-3 last-of-type:after:content-none motion-safe:transition-[transform,opacity] motion-safe:duration-normal sm:after:left-16">
+<li class="relative">
+<a aria-current="page" class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus [&:is([aria-current=true],[aria-current=page],:active)]:bg-pressed [&:is([aria-current=true],[aria-current=page],:active)]:cursor-default [&:hover:not([aria-current=true],[aria-current=page],:active)]:bg-rollover [&:hover:not([aria-current=true],[aria-current=page],:active)]:cursor-pointer bg-transparent flex text-inactive pt-1 pr-4 pb-1 max-sm:pl-12 relative [&:is([aria-current=true]:not(:visited),[aria-current=page]:not(:visited),:active:not(:visited),:hover:not(:visited))]:text-ink focus-visible:outline-solid focus-visible:-outline-offset-ring [&:is([aria-current=true],[aria-current=page])::before]:bg-ink [&:is([aria-current=true],[aria-current=page])::before]:content-[''] [&:is([aria-current=true],[aria-current=page])::before]:w-indicator [&:is([aria-current=true],[aria-current=page])::before]:h-auto [&:is([aria-current=true],[aria-current=page])::before]:absolute [&:is([aria-current=true],[aria-current=page])::before]:top-0 [&:is([aria-current=true],[aria-current=page])::before]:bottom-0 [&:is([aria-current=true],[aria-current=page])::before]:left-0 [&:focus:not(:focus-visible)::before]:block [&:focus:not(:focus:not(:focus-visible))::before]:hidden sm:pl-16" href="https://ubuntu.com/">
+<i aria-hidden="true" class="bg-center inline-block indent-[110vw] text-nowrap size-icon text-inherit-size align-icon bg-no-repeat bg-contain absolute top-2 max-sm:left-4 m-0 p-0 overflow-hidden sm:left-6 text-ink"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" class="size-full"><path d="M8 1a7 7 0 110 14A7 7 0 018 1zm0 1.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM8.75 7v5.02h-1.5V7h1.5zM8.5 3.944a.5.5 0 01.5.5v1a.5.5 0 01-.5.5h-1a.5.5 0 01-.5-.5v-1a.5.5 0 01.5-.5h1z" fill="currentColor" fill-rule="nonzero"></path></svg></i>
+<span>Models</span>
+</a>
+</li>
+<li class="relative">
+<a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus active:bg-pressed active:cursor-default [&:hover:not(:active)]:bg-rollover [&:hover:not(:active)]:cursor-pointer bg-transparent flex text-inactive pt-1 pr-4 pb-1 max-sm:pl-12 relative [&:is(:active:not(:visited),:hover:not(:visited))]:text-ink focus-visible:outline-solid focus-visible:-outline-offset-ring [&:focus:not(:focus-visible)::before]:block [&:focus:not(:focus:not(:focus-visible))::before]:hidden sm:pl-16" href="https://ubuntu.com/">
+<i aria-hidden="true" class="bg-center inline-block indent-[110vw] text-nowrap size-icon text-inherit-size align-icon bg-no-repeat bg-contain absolute top-2 max-sm:left-4 m-0 p-0 overflow-hidden sm:left-6 text-ink"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" class="size-full"><path d="M8 1a7 7 0 110 14A7 7 0 018 1zm0 1.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zm.5 7.5a.5.5 0 01.5.5v1a.5.5 0 01-.5.5h-1a.5.5 0 01-.5-.5v-1a.5.5 0 01.5-.5h1zm-.33-6.154c.448 0 .818.06 1.11.18.29.119.52.27.688.452.169.182.286.382.353.6.066.217.1.424.1.62s-.03.377-.09.542c-.06.165-.135.317-.226.457s-.196.274-.315.4l-.177.184-.434.442a2.493 2.493 0 00-.247.3 1.808 1.808 0 00-.184.331.92.92 0 00-.065.234l-.009.119v.126l.003.079.008.068H7.296l-.017-.112-.009-.124-.005-.227c0-.196.024-.373.073-.53.05-.159.114-.306.195-.443.08-.137.174-.264.279-.384l.16-.176.166-.17c.161-.162.309-.322.442-.48a.816.816 0 00.2-.541.565.565 0 00-.195-.432c-.13-.119-.32-.178-.573-.178-.253 0-.491.031-.716.094-.168.048-.35.117-.546.207l-.2.098-.442-1.188.17-.1c.234-.128.5-.23.797-.305a4.422 4.422 0 011.095-.143z" fill="currentColor" fill-rule="nonzero"></path></svg></i>
+<span>
+          Controllers
+        </span>
+<span class="ml-auto pl-2">
+<i aria-hidden="true" class="bg-center inline-block indent-[110vw] text-nowrap size-icon text-inherit-size align-icon bg-no-repeat bg-contain relative m-0 p-0 overflow-hidden text-danger"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" class="size-full"><g fill="none" fill-rule="evenodd"><circle stroke="currentColor" stroke-width="1.5" fill="currentColor" cx="8" cy="8" r="6.25"></circle><path fill="#fff" fill-rule="nonzero" d="M10.282 4.638l1.06 1.06L9.05 7.99l2.293 2.292-1.06 1.06L7.99 9.05 5.7 11.343l-1.06-1.06 2.29-2.293L4.64 5.7l1.06-1.06 2.291 2.29z"></path></g></svg></i>
+</span>
+</a>
+</li>
+</ul>
+<ul class="mb-6 list-none p-0 relative text-inactive after:bg-edge-subtle after:content-[''] after:h-px after:absolute max-sm:after:left-12 after:right-0 after:-bottom-3 last-of-type:after:content-none motion-safe:transition-[transform,opacity] motion-safe:duration-normal sm:after:left-16">
+<li class="relative">
+<a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus active:bg-pressed active:cursor-default [&:hover:not(:active)]:bg-rollover [&:hover:not(:active)]:cursor-pointer bg-transparent flex text-inactive pt-1 pr-4 pb-1 max-sm:pl-12 relative [&:is(:active:not(:visited),:hover:not(:visited))]:text-ink focus-visible:outline-solid focus-visible:-outline-offset-ring [&:focus:not(:focus-visible)::before]:block [&:focus:not(:focus:not(:focus-visible))::before]:hidden sm:pl-16" href="https://ubuntu.com/">Report a bug</a>
+</li>
+<li class="relative">
+<a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus active:bg-pressed active:cursor-default [&:hover:not(:active)]:bg-rollover [&:hover:not(:active)]:cursor-pointer bg-transparent flex text-inactive pt-1 pr-4 pb-1 max-sm:pl-12 relative [&:is(:active:not(:visited),:hover:not(:visited))]:text-ink focus-visible:outline-solid focus-visible:-outline-offset-ring [&:focus:not(:focus-visible)::before]:block [&:focus:not(:focus:not(:focus-visible))::before]:hidden sm:pl-16" href="https://ubuntu.com/">Feedback</a>
+</li>
+</ul>
+<ul class="mb-6 list-none p-0 relative text-inactive after:bg-edge-subtle after:content-[''] after:h-px after:absolute max-sm:after:left-12 after:right-0 after:-bottom-3 last-of-type:after:content-none motion-safe:transition-[transform,opacity] motion-safe:duration-normal sm:after:left-16">
+<li class="relative">
+<span class="flex pt-1 pr-4 pb-1 max-sm:pl-12 relative sm:pl-16">
+        Version 0.4.0
+        <div class="ml-auto pl-2">
+<span class="rounded-pill inline-flex pt-0 text-sm select-none align-baseline text-nowrap items-baseline max-w-full pr-2 pb-0 pl-2 relative bg-caution/10 m-0 border border-solid border-transparent motion-safe:transition-colors motion-safe:duration-fast focus-visible:outline-focus focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-ring">Beta</span>
+</div>
+</span>
+</li>
+</ul>
+</nav>
+
+</div>

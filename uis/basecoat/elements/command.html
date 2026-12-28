@@ -1,0 +1,111 @@
+<div class="flex w-full max-w-sm items-center justify-center gap-4">
+<div v-scope="BasecoatCommand()" @vue:mounted="init" class="w-full max-w-sm" @keydown="onKeydown($event)">
+  <div id="demo-command-standalone" class="flex w-full flex-col overflow-hidden rounded-xl border bg-popover p-1 text-popover-foreground" :data-value="value">
+    <header class="m-1 mb-0 flex h-8 items-center gap-0 rounded-lg border border-input/30 bg-input/30 px-2">
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 opacity-50"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input class="w-full bg-transparent ps-1.5 text-base outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" ref="control" type="text" id="demo-command-standalone-input" placeholder="Type a command or search..." autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" role="combobox" aria-label="Search commands" aria-expanded="true" aria-controls="demo-command-standalone-menu" :aria-activedescendant="active ? uid + '-' + active : null" v-model="query" @input="filter($event.target.value)" />
+    </header>
+    <div class="max-h-72 scroll-py-1 [scrollbar-width:none] overflow-x-hidden overflow-y-auto outline-hidden not-has-[[role=option]]:before:block not-has-[[role=option]]:before:py-6 not-has-[[role=option]]:before:text-center not-has-[[role=option]]:before:text-sm not-has-[[role=option]]:before:content-[attr(data-empty)]" role="listbox" aria-label="Commands" id="demo-command-standalone-menu" aria-orientation="vertical" data-empty="No results found.">
+      <div class="overflow-hidden p-1 text-foreground" role="group" aria-labelledby="suggestions" :hidden="!suggestions.length">
+        <span class="flex px-2 py-1.5 text-xs font-medium text-muted-foreground" data-group-label aria-hidden="true" id="suggestions">Suggestions</span>
+        <div class="group relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden data-active:bg-muted data-active:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 data-active:[&_svg]:text-foreground [&_svg:not([class*='size-'])]:size-4" v-for="option in suggestions" :key="option.value" :ref="'option-' + option.value" :id="uid + '-' + option.value" role="option" :data-value="option.value" :data-filter="option.label" :data-keywords="option.keywords" :aria-disabled="String(option.disabled)" :aria-selected="String(value === option.value)" :data-active="active === option.value ? '' : null" tabindex="-1" @pointerdown.prevent @pointermove="if (!option.disabled) active = option.value" @click="choose(option)">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path v-for="path in option.paths" :key="path" :d="path" /></svg>
+          <span>{{ option.label }}</span>
+        </div>
+      </div>
+      <hr class="-mx-1 h-px border-0 bg-border" aria-hidden="true" role="separator" :hidden="!!query.trim() || !suggestions.length || !settings.length" />
+      <div class="overflow-hidden p-1 text-foreground" role="group" aria-labelledby="settings" :hidden="!settings.length">
+        <span class="flex px-2 py-1.5 text-xs font-medium text-muted-foreground" data-group-label aria-hidden="true" id="settings">Settings</span>
+        <div class="group relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden data-active:bg-muted data-active:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 data-active:[&_svg]:text-foreground [&_svg:not([class*='size-'])]:size-4" v-for="option in settings" :key="option.value" :ref="'option-' + option.value" :id="uid + '-' + option.value" role="option" :data-value="option.value" :data-filter="option.label" :data-keywords="option.keywords" :aria-disabled="String(option.disabled)" :aria-selected="String(value === option.value)" :data-active="active === option.value ? '' : null" tabindex="-1" @pointerdown.prevent @pointermove="if (!option.disabled) active = option.value" @click="choose(option)">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path v-for="path in option.paths" :key="path" :d="path" /></svg>
+          <span>{{ option.label }}</span>
+          <span class="ms-auto text-xs tracking-widest text-muted-foreground group-data-active:text-foreground" data-shortcut>{{ option.shortcut }}</span>
+        </div>
+      </div>
+    </div>
+    <span role="status" class="sr-only">{{ visible.length ? (value ? selectedLabel + ' selected.' : '') : 'No results found.' }}</span>
+    <input ref="field" type="hidden" name="command" :value="value" />
+  </div>
+</div>
+<script>
+function BasecoatCommand() {
+  return {
+    value: '',
+    query: '',
+    active: '',
+    disposed: false,
+    uid: 'bc-command-' + Math.random().toString(36).slice(2),
+    options: [
+      { value: 'calendar', label: 'Calendar', group: 'suggestions', keywords: 'date event schedule', disabled: false, icon: 'calendar', paths: ['M8 2v4 M16 2v4 M3 10h18', 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z'] },
+      { value: 'search-emoji', label: 'Search Emoji', group: 'suggestions', keywords: 'emoji smile reaction', disabled: false, icon: 'smile', paths: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z', 'M8 14s1.5 2 4 2 4-2 4-2 M9 9h.01 M15 9h.01'] },
+      { value: 'calculator', label: 'Calculator', group: 'suggestions', keywords: 'math', disabled: true, icon: 'calculator', paths: ['M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z', 'M8 6h8 M16 14v4 M16 10h.01 M12 10h.01 M8 10h.01 M12 14h.01 M8 14h.01 M12 18h.01 M8 18h.01'] },
+      { value: 'profile', label: 'Profile', group: 'settings', keywords: 'user account', disabled: false, icon: 'user', shortcut: '⌘P', paths: ['M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2', 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z'] },
+      { value: 'billing', label: 'Billing', group: 'settings', keywords: 'invoice payment', disabled: false, icon: 'credit-card', shortcut: '⌘B', paths: ['M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z M2 10h20'] },
+      { value: 'settings', label: 'Settings', group: 'settings', keywords: 'config preferences', disabled: false, icon: 'settings', shortcut: '⌘S', paths: ['M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915', 'M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z'] }
+    ],
+    get visible() {
+      const query = this.query.trim().toLocaleLowerCase();
+      return this.options.filter(option => (option.label + ' ' + option.keywords).toLocaleLowerCase().includes(query));
+    },
+    get suggestions() { return this.visible.filter(option => option.group === 'suggestions'); },
+    get settings() { return this.visible.filter(option => option.group === 'settings'); },
+    get enabled() { return this.visible.filter(option => !option.disabled); },
+    get selectedLabel() { return this.options.find(option => option.value === this.value)?.label || ''; },
+    filter(query) {
+      this.query = query;
+      this.active = this.enabled[0]?.value || '';
+      this.scrollActive();
+    },
+    choose(option) {
+      if (!option || option.disabled) return;
+      this.value = option.value;
+      this.active = option.value;
+      const field = this.$refs.field;
+      field.value = this.value;
+      const Event = field.ownerDocument.defaultView.Event;
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      field.dispatchEvent(new Event('change', { bubbles: true }));
+      this.$refs.control.focus();
+    },
+    scrollActive() {
+      this.$nextTick(() => {
+        if (!this.disposed) this.$refs['option-' + this.active]?.[0]?.scrollIntoView({ block: 'nearest' });
+      });
+    },
+    onKeydown(event) {
+      if (event.isComposing) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.query = '';
+        this.active = '';
+      } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const options = this.enabled;
+        const index = options.findIndex(option => option.value === this.active);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : event.key === 'ArrowDown' ? (index + 1) % options.length : index < 0 ? options.length - 1 : (index - 1 + options.length) % options.length;
+        this.active = options[next]?.value || '';
+        this.scrollActive();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        this.choose(this.enabled.find(option => option.value === this.active));
+      }
+    },
+    init() {
+      this.disposed = false;
+      const controller = new AbortController();
+      this.$refs.field.form?.addEventListener('reset', event => {
+        this.$nextTick(() => {
+          if (!this.disposed && !event.defaultPrevented) {
+            this.value = '';
+            this.query = '';
+            this.active = '';
+          }
+        });
+      }, { signal: controller.signal });
+      return () => { this.disposed = true; controller.abort(); };
+    }
+  };
+}
+</script>
+</div>

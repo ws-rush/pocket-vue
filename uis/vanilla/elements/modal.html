@@ -1,0 +1,81 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/modal/footer.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="modal" v-scope="VanillaModal()" @vue:mounted="init" ref="root">
+  <button type="button" aria-controls="vanilla-modal" :aria-expanded="open" @click="show($event.currentTarget)" class="mb-4 mr-4 inline-block cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0">Show modal…</button>
+  <div class="hidden bg-overlay z-modal justify-center items-center w-full h-dvh fixed top-0 right-0 bottom-0 left-0 m-0 p-4" id="vanilla-modal" ref="overlay" :style="{ display: open ? 'flex' : 'none' }" @pointerdown="backdrop = $event.target === $event.currentTarget" @click="backdrop &amp;&amp; $event.target === $event.currentTarget &amp;&amp; close()">
+    <section class="shadow-raised pt-0 pr-4 pb-4 pl-4 bg-canvas text-ink w-auto max-w-page max-h-[calc(100%_-_2rem)] mb-0 max-lg:absolute max-lg:left-6 max-lg:right-6 overflow-auto lg:relative lg:[left:initial] lg:[right:initial] lg:[bottom:initial] lg:[top:initial]" role="dialog" aria-modal="true" aria-labelledby="vanilla-modal-title" aria-describedby="vanilla-modal-description" ref="dialog" tabindex="-1" @keydown="onKey($event)">
+      <header class="flex sticky bg-canvas z-nav justify-between mb-2 pt-4 pr-8 top-0 after:bg-edge after:content-[''] after:h-px after:absolute after:left-0 after:right-0 after:bottom-0">
+        <h2 class="max-w-prose not-italic mb-4 text-heading font-book self-end" id="vanilla-modal-title">Deployment help</h2>
+        <button type="button" class="bg-center size-icon inline-block cursor-pointer border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 box-content mt-4 mr-0 mb-0 ml-0 bg-icon-close indent-[-999em] bg-no-repeat bg-[length:1rem_auto] absolute top-0 right-0 p-2 border-0 border-none border-current [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active,:hover)]:border-control" aria-label="Close active modal" @click="close" ref="close">Close</button>
+      </header>
+      <p id="vanilla-modal-description" class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Review the documentation before deploying your cluster.</p>
+      <p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0"><a href="https://documentation.ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Read Ubuntu documentation</a></p>
+      <label for="vanilla-modal-notes" class="mb-2 inline-block cursor-pointer pt-1.5 leading-6">Notes</label><textarea id="vanilla-modal-notes" name="notes" rows="3" class="mb-4 block w-full min-w-0 rounded-none border-0 border-y border-t-transparent border-b-control bg-field px-4 py-control text-base text-ink placeholder:text-muted enabled:hover:bg-rollover focus:outline-ring focus:-outline-offset-ring focus:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted"></textarea>
+      <footer class="after:bg-edge after:content-[''] after:h-px after:absolute after:left-0 after:right-0 after:top-0 relative text-right pt-4"><button type="button" class="mb-4 mr-4 inline-block cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0" @click="close">Close help</button></footer>
+    </section>
+  </div>
+  <script>
+    function VanillaModal() {
+      let root;
+      let opener;
+      let overflow;
+      let isolated = [];
+      return {
+        open: false,
+        backdrop: false,
+        init() {
+          root = this.$refs.root;
+          const keepFocus = event => {
+            if (this.open && !this.$refs.dialog.contains(event.target)) this.$refs.close.focus();
+          };
+          document.addEventListener('focusin', keepFocus);
+          return () => {
+            this.close(false);
+            document.removeEventListener('focusin', keepFocus);
+          };
+        },
+        show(trigger) {
+          if (this.open) return;
+          opener = trigger;
+          overflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          for (let element = this.$refs.overlay; element && element !== document.body; element = element.parentElement) {
+            for (const sibling of element.parentElement.children) {
+              if (sibling !== element && !['SCRIPT', 'STYLE', 'LINK'].includes(sibling.tagName)) {
+                isolated.push([sibling, sibling.inert]);
+                sibling.inert = true;
+              }
+            }
+          }
+          this.open = true;
+          this.$nextTick(() => { if (this.open && root.isConnected) this.$refs.close.focus(); });
+        },
+        close(restore = true) {
+          if (!this.open) return;
+          this.open = false;
+          for (const [element, inert] of isolated) element.inert = inert;
+          isolated = [];
+          document.body.style.overflow = overflow;
+          if (restore && opener?.isConnected) opener.focus();
+        },
+        onKey(event) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            this.close();
+          } else if (event.key === 'Tab') {
+            const items = [...this.$refs.dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')].filter(element => element.getClientRects().length);
+            const first = items[0];
+            const last = items.at(-1);
+            if (event.shiftKey && (event.target === first || event.target === this.$refs.dialog)) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && event.target === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      };
+    }
+  </script>
+</div>

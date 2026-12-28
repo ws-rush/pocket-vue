@@ -1,0 +1,30 @@
+<div class="flex w-full max-w-sm items-center justify-center gap-4">
+<div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-card pt-4 text-sm text-card-foreground ring-1 ring-foreground/10">
+  <header class="@container grid auto-rows-min grid-cols-[1fr_auto] grid-rows-[auto_auto] items-start gap-1 rounded-t-xl px-4">
+    <h2 class="text-base leading-snug font-medium">Login to your account</h2>
+    <p class="text-sm text-muted-foreground">Enter your email below to login to your account</p>
+    <div class="col-start-2 row-span-2 row-start-1 self-start justify-self-end">
+      <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary underline-offset-4 transition-all outline-none select-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50">Sign Up</button>
+    </div>
+  </header>
+  <div class="px-4">
+    <form class="grid gap-6">
+      <div class="grid gap-2">
+        <label class="flex items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-card-email">Email</label>
+        <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="email" id="demo-card-email" placeholder="m@example.com" required />
+      </div>
+      <div class="grid gap-2">
+        <div class="flex items-center">
+          <label class="flex items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="demo-card-password">Password</label>
+          <a href="#" class="ms-auto inline-block text-sm underline-offset-4 hover:underline">Forgot your password?</a>
+        </div>
+        <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" type="password" id="demo-card-password" required />
+      </div>
+    </form>
+  </div>
+  <footer class="flex flex-col items-center gap-2 rounded-b-xl border-t bg-muted/50 p-4">
+    <button type="button" class="inline-flex h-8 w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50">Login</button>
+    <button type="button" class="inline-flex h-8 w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50">Login with Google</button>
+  </footer>
+</div>
+</div>

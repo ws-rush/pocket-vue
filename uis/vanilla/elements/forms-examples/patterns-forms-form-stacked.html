@@ -1,0 +1,64 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/forms/form-stacked.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="forms-examples/patterns-forms-form-stacked">
+<form class="w-full" data-p-form--stacked="">
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row px-page-inset lg:items-baseline lg:[&:is([data-p-form--stacked]_[data-p-form\_\_group]+[data-p-form\_\_group])]:mt-2" data-p-form__group="">
+<div class="block max-sm:col-span-4 lg:col-span-4 col-start-auto sm:max-lg:col-span-6">
+<label for="forms-examples-patterns-forms-form-stacked-full-name-stacked" class="mb-2 inline-block cursor-pointer pt-1.5 leading-6">Full name</label>
+</div>
+<div class="block max-sm:col-span-4 col-start-auto sm:max-lg:col-span-6 lg:col-span-8">
+<div>
+<input autocomplete="name" id="forms-examples-patterns-forms-form-stacked-full-name-stacked" name="fullName" type="text" class="mb-4 block w-full min-w-0 rounded-none border-0 border-y border-t-transparent border-b-control bg-field px-4 py-control text-base text-ink placeholder:text-muted enabled:hover:bg-rollover focus:outline-ring focus:-outline-offset-ring focus:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted">
+</div>
+</div>
+</div>
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row px-page-inset lg:items-baseline lg:[&:is([data-p-form--stacked]_[data-p-form\_\_group]+[data-p-form\_\_group])]:mt-2" data-p-form__group="">
+<div class="block max-sm:col-span-4 lg:col-span-4 col-start-auto sm:max-lg:col-span-6">
+<label for="forms-examples-patterns-forms-form-stacked-username-stacked" class="mb-2 inline-block cursor-pointer pt-1.5 leading-6">Username</label>
+</div>
+<div class="block max-sm:col-span-4 col-start-auto sm:max-lg:col-span-6 lg:col-span-8">
+<div>
+<input aria-describedby="forms-examples-patterns-forms-form-stacked-exampleHelpTextMessage" autocomplete="username" id="forms-examples-patterns-forms-form-stacked-username-stacked" name="username-stacked" type="text" class="mb-4 block w-full min-w-0 rounded-none border-0 border-y border-t-transparent border-b-control bg-field px-4 py-control text-base text-ink placeholder:text-muted enabled:hover:bg-rollover focus:outline-ring focus:-outline-offset-ring focus:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted">
+<p class="mt-2 mb-4 text-sm text-muted" id="forms-examples-patterns-forms-form-stacked-exampleHelpTextMessage">
+          30 characters or fewer.
+        </p>
+</div>
+</div>
+</div>
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row px-page-inset lg:items-baseline lg:[&:is([data-p-form--stacked]_[data-p-form\_\_group]+[data-p-form\_\_group])]:mt-2" data-p-form__group="">
+<div class="block max-sm:col-span-4 lg:col-span-4 col-start-auto sm:max-lg:col-span-6">
+<label class="mb-2 inline-block cursor-pointer pt-1.5 leading-6 before:[content:'*_'] before:relative" for="forms-examples-patterns-forms-form-stacked-username-stacked-error">Email address</label>
+</div>
+<div class="block max-sm:col-span-4 col-start-auto sm:max-lg:col-span-6 lg:col-span-8">
+<div>
+<input aria-describedby="forms-examples-patterns-forms-form-stacked-username-error-message-stacked" aria-invalid="true" autocomplete="username" class="mb-4 block w-full min-w-0 rounded-none border-0 border-y border-t-transparent px-4 h-9 py-control text-base text-ink placeholder:text-muted focus:outline-ring focus:-outline-offset-ring disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted focus:bg-danger-200 focus:outline-danger-500 enabled:hover:not-focus:bg-danger-100 bg-danger-50 border-b-danger" id="forms-examples-patterns-forms-form-stacked-username-stacked-error" name="username-stackederror" required="" type="text">
+<p class="max-w-prose empty:leading-none empty:pr-0 empty:pb-0 empty:pl-0 empty:m-0 -mt-2 pt-0 mb-3.5 text-sm pl-6 [background-position-x:0px,_50%] [background-position-y:center,_center] bg-no-repeat bg-icon-error text-danger" id="forms-examples-patterns-forms-form-stacked-username-error-message-stacked">This field is required.</p>
+</div>
+</div>
+</div>
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row px-page-inset lg:items-baseline lg:[&:is([data-p-form--stacked]_[data-p-form\_\_group]+[data-p-form\_\_group])]:mt-2" data-p-form__group="">
+<div class="block max-sm:col-span-4 lg:col-span-4 col-start-auto sm:max-lg:col-span-6">
+<label for="forms-examples-patterns-forms-form-stacked-address-optional-stacked0" class="mb-2 inline-block cursor-pointer pt-1.5 leading-6">Address line 1</label>
+</div>
+<div class="block max-sm:col-span-4 col-start-auto sm:max-lg:col-span-6 lg:col-span-8">
+<div>
+<input autocomplete="address-line1" id="forms-examples-patterns-forms-form-stacked-address-optional-stacked0" name="address-optional-stacked" type="text" class="mb-4 block w-full min-w-0 rounded-none border-0 border-y border-t-transparent border-b-control bg-field px-4 py-control text-base text-ink placeholder:text-muted enabled:hover:bg-rollover focus:outline-ring focus:-outline-offset-ring focus:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted">
+</div>
+</div>
+</div>
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row px-page-inset lg:items-baseline lg:[&:is([data-p-form--stacked]_[data-p-form\_\_group]+[data-p-form\_\_group])]:mt-2" data-p-form__group="">
+<div class="block max-sm:col-span-4 lg:col-span-4 col-start-auto sm:max-lg:col-span-6">
+<label for="forms-examples-patterns-forms-form-stacked-address-optional-stacked1" class="mb-2 inline-block cursor-pointer pt-1.5 leading-6">Address line 2</label>
+</div>
+<div class="block max-sm:col-span-4 col-start-auto sm:max-lg:col-span-6 lg:col-span-8">
+<div>
+<input autocomplete="address-line3" id="forms-examples-patterns-forms-form-stacked-address-optional-stacked1" name="address-optional-stacked" type="text" class="mb-4 block w-full min-w-0 rounded-none border-0 border-y border-t-transparent border-b-control bg-field px-4 py-control text-base text-ink placeholder:text-muted enabled:hover:bg-rollover focus:outline-ring focus:-outline-offset-ring focus:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted">
+</div>
+</div>
+</div>
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row px-page-inset">
+<div class="block max-sm:col-span-4 col-start-auto sm:max-lg:col-span-6 lg:col-span-12">
+<button class="mb-4 mr-4 inline-block cursor-pointer border-action border-success-solid bg-success-solid px-4 py-control text-center text-base text-white transition-colors duration-fast ease-accelerate enabled:hover:bg-success-700 enabled:hover:border-success-700 enabled:active:bg-success-800 enabled:active:border-success-800 aria-pressed:bg-success-800 aria-pressed:border-success-800 aria-selected:bg-success-800 aria-selected:border-success-800 aria-expanded:bg-success-800 aria-expanded:border-success-800 focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-positive-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0" name="add-details" type="button">Add details</button>
+</div>
+</div>
+</form>
+</div>

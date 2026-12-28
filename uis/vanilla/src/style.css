@@ -1,0 +1,7 @@
+@import '../components.css';
+
+@source '../index.html';
+@source '../elements';
+@source './main.js';
+
+[v-cloak] { display: none; }

@@ -1,0 +1,36 @@
+<!-- Adapted from Canonical Ltd., Vanilla Framework 4.61.0, LGPL-3.0.
+Source: templates/docs/examples/patterns/segmented-control/dense.html
+Revision: 0afdee45c2e14373e9c0df9c3f846148f08f84c9 -->
+<div data-vanilla-example="segmented-control-examples/patterns-segmented-control-dense" ref="root" v-scope="VanillaSegmentedControlPatternsSegmentedControlDense()">
+<div>
+<div @keydown="move($event)" aria-label="Juju technology" class="flex" role="tablist">
+<button :aria-selected="active === 0" :tabindex="active === 0 ? 0 : -1" @click="active = 0" @focus="active = 0" aria-controls="vf-patterns-segmented-control-dense-olm-tab-dense" aria-selected="true" class="mb-4 cursor-pointer border-action border-control bg-canvas px-4 py-1.5 text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block border-r-control border-l-control pt-0.5 pb-0.5 border-solid border-r border-l mr-0 text-ellipsis text-nowrap rounded-none relative overflow-hidden [&:not(:last-child)]:border-r-current [&:not(:last-child)]:[border-right-style:none] [&:not(:last-child)]:border-r-0 [&:not(:first-child)]:border-l-current [&:not(:first-child)]:[border-left-style:none] [&:not(:first-child)]:border-l-0 [&:not(:last-child)::after]:bg-edge-subtle [&:not(:last-child)::after]:content-[''] [&:not(:last-child)::after]:w-0.5 [&:not(:last-child)::after]:absolute [&:not(:last-child)::after]:top-0 [&:not(:last-child)::after]:bottom-0 [&:not(:last-child)::after]:right-0" id="vf-patterns-segmented-control-dense-olm" role="tab" type="button">
+      OLM
+    </button>
+<button :aria-selected="active === 1" :tabindex="active === 1 ? 0 : -1" @click="active = 1" @focus="active = 1" aria-controls="vf-patterns-segmented-control-dense-operator-tab-dense" aria-selected="false" class="mb-4 cursor-pointer border-action border-control bg-canvas px-4 py-1.5 text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block border-r-control border-l-control pt-0.5 pb-0.5 border-solid border-r border-l mr-0 text-ellipsis text-nowrap rounded-none relative overflow-hidden [&:not(:last-child)]:border-r-current [&:not(:last-child)]:[border-right-style:none] [&:not(:last-child)]:border-r-0 [&:not(:first-child)]:border-l-current [&:not(:first-child)]:[border-left-style:none] [&:not(:first-child)]:border-l-0 [&:not(:last-child)::after]:bg-edge-subtle [&:not(:last-child)::after]:content-[''] [&:not(:last-child)::after]:w-0.5 [&:not(:last-child)::after]:absolute [&:not(:last-child)::after]:top-0 [&:not(:last-child)::after]:bottom-0 [&:not(:last-child)::after]:right-0" id="vf-patterns-segmented-control-dense-operator" role="tab" tabindex="-1" type="button">SDK</button>
+<button :aria-selected="active === 2" :tabindex="active === 2 ? 0 : -1" @click="active = 2" @focus="active = 2" aria-controls="vf-patterns-segmented-control-dense-charmhub-tab-dense" aria-selected="false" class="mb-4 cursor-pointer border-action border-control bg-canvas px-4 py-1.5 text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block border-r-control border-l-control pt-0.5 pb-0.5 border-solid border-r border-l mr-0 text-ellipsis text-nowrap rounded-none relative overflow-hidden [&:not(:last-child)]:border-r-current [&:not(:last-child)]:[border-right-style:none] [&:not(:last-child)]:border-r-0 [&:not(:first-child)]:border-l-current [&:not(:first-child)]:[border-left-style:none] [&:not(:first-child)]:border-l-0 [&:not(:last-child)::after]:bg-edge-subtle [&:not(:last-child)::after]:content-[''] [&:not(:last-child)::after]:w-0.5 [&:not(:last-child)::after]:absolute [&:not(:last-child)::after]:top-0 [&:not(:last-child)::after]:bottom-0 [&:not(:last-child)::after]:right-0" id="vf-patterns-segmented-control-dense-charmhub" role="tab" tabindex="-1" type="button">Charmhub</button>
+</div>
+</div>
+<div :hidden="active !== 0" aria-labelledby="vf-patterns-segmented-control-dense-olm" id="vf-patterns-segmented-control-dense-olm-tab-dense" role="tabpanel" tabindex="0">
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">A system to help you move from configuration management to application management across your hybrid cloud estate - through sharable, reusable, tiny applications called Charmed Operators.</p>
+</div>
+<div :hidden="active !== 1" aria-labelledby="vf-patterns-segmented-control-dense-operator" hidden="hidden" id="vf-patterns-segmented-control-dense-operator-tab-dense" role="tabpanel" tabindex="0">
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">A set of tools to help you write Charmed Operators and to package them as Charms.</p>
+</div>
+<div :hidden="active !== 2" aria-labelledby="vf-patterns-segmented-control-dense-charmhub" hidden="hidden" id="vf-patterns-segmented-control-dense-charmhub-tab-dense" role="tabpanel" tabindex="0">
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">A repository for charms - from Observability to Data to Identity and more.</p>
+</div>
+
+<script>
+function VanillaSegmentedControlPatternsSegmentedControlDense() { return {
+  active: 0,
+  move(event) {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [...event.currentTarget.querySelectorAll('[role=tab]')];
+    const current = tabs.indexOf(event.target);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[next].focus();
+  }
+}; }
+</script></div>

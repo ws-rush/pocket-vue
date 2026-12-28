@@ -1,0 +1,37 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="BasecoatCodeBlock()" @vue:mounted="init" class="flex w-full max-w-lg flex-col gap-4 overflow-hidden rounded-xl bg-card pt-4 text-sm text-card-foreground ring-1 ring-foreground/10">
+  <header class="@container grid auto-rows-min items-start gap-1 rounded-t-xl px-4"><h2 class="text-base leading-snug font-medium">Install pocket-vue</h2></header>
+  <section class="px-4"><pre class="overflow-auto rounded-md bg-muted p-4"><code ref="code">pnpm add pocket-vue</code></pre></section>
+  <footer class="flex items-center rounded-b-xl border-t bg-muted/50 p-4">
+    <button class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50" type="button" data-copy-code :disabled="phase === 'copying'" :aria-busy="phase === 'copying'" @click="copy">{{ phase === 'copied' ? 'Copied!' : 'Copy command' }}</button>
+    <span data-copy-status role="status">{{ status }}</span>
+  </footer>
+</div>
+<script>
+function BasecoatCodeBlock() {
+  return {
+    phase: 'idle',
+    active: true,
+    get status() {
+      return { idle: '', copying: 'Copying...', copied: 'Copied to clipboard.', error: 'Could not copy. Select and copy the code manually.' }[this.phase];
+    },
+    async copy() {
+      if (this.phase === 'copying' || !this.active) return;
+      this.phase = 'copying';
+      try {
+        const clipboard = this.$refs.code.ownerDocument.defaultView.navigator.clipboard;
+        if (!clipboard || !clipboard.writeText) throw new Error('Clipboard unavailable');
+        await clipboard.writeText(this.$refs.code.textContent);
+        if (this.active) this.phase = 'copied';
+      } catch (error) {
+        if (this.active) this.phase = 'error';
+      }
+    },
+    init() {
+      this.active = true;
+      return () => { this.active = false; };
+    }
+  };
+}
+</script>
+</div>

@@ -1,0 +1,29 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="{ backdrop: false, goal: 350, init() { const dialog = this.$refs.dialog; return () => { if (dialog.open) dialog.close(); }; } }" @vue:mounted="init">
+<button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50" data-dialog-open="demo-drawer" @click="$refs.dialog.showModal()">Open Drawer</button>
+<dialog ref="dialog" @pointerdown="backdrop = $event.target === $event.currentTarget" @click="backdrop && $event.target === $event.currentTarget && $refs.dialog.close()" id="demo-drawer" class="group fixed inset-0 m-0 size-auto max-h-none max-w-none overflow-visible bg-transparent p-0 text-inherit opacity-0 transition-all transition-discrete duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] backdrop:bg-black/10 backdrop:opacity-0 backdrop:backdrop-blur-xs backdrop:transition-all backdrop:transition-discrete backdrop:duration-500 backdrop:ease-[cubic-bezier(0.32,0.72,0,1)] open:opacity-100 open:backdrop:opacity-100 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:opacity-0 starting:open:backdrop:opacity-0" aria-labelledby="demo-drawer-title" aria-describedby="demo-drawer-description">
+  <div class="fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto max-h-[80vh] translate-y-full flex-col rounded-t-xl border-t bg-popover text-sm text-popover-foreground outline-hidden transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform group-open:translate-y-0 motion-reduce:transition-none starting:group-open:translate-y-full">
+    <header class="mx-auto flex w-full max-w-sm flex-col gap-0.5 p-4 text-center">
+      <h2 class="text-lg leading-none font-semibold tracking-tight" id="demo-drawer-title">Move Goal</h2>
+      <p class="text-sm text-muted-foreground" id="demo-drawer-description">Set your daily activity goal.</p>
+    </header>
+    <section class="min-h-0 flex-1 overflow-y-auto px-4">
+      <div class="mx-auto w-full max-w-sm">
+        <div class="flex items-center justify-center gap-6">
+          <button type="button" class="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-background bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0" aria-label="Decrease" @click="goal = Math.max(0, goal - 10)" :disabled="goal === 0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+          <div class="text-center">
+            <div class="text-7xl font-bold" v-text="goal"></div>
+            <div class="text-xs text-muted-foreground uppercase">Calories/day</div>
+          </div>
+          <button type="button" class="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-background bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0" aria-label="Increase" @click="goal += 10"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
+        </div>
+      </div>
+    </section>
+    <footer class="mx-auto mt-auto flex w-full max-w-sm flex-col gap-2 p-4">
+      <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50" data-dialog-close @click="$refs.dialog.close()">Submit</button>
+      <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50" data-dialog-close @click="$refs.dialog.close()">Cancel</button>
+    </footer>
+  </div>
+</dialog>
+</div>
+</div>

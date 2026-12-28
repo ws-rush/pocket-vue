@@ -1,0 +1,78 @@
+<div class="flex w-full max-w-md items-center justify-center gap-4">
+<form>
+  <div role="group" aria-label="Checkout fields" class="flex flex-col gap-4">
+    <fieldset class="flex flex-col gap-4">
+      <legend class="mb-1.5 font-medium">Payment Method</legend>
+      <p class="-mt-1.5 text-start text-sm leading-normal font-normal text-muted-foreground">All transactions are secure and encrypted</p>
+      <div class="@container flex w-full flex-col gap-5" role="group" aria-label="Payment method fields">
+        <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+          <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="checkout-card-name">Name on Card</label>
+          <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" id="checkout-card-name" type="text" placeholder="Evil Rabbit" required />
+        </div>
+        <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+          <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="checkout-card-number">Card Number</label>
+          <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" id="checkout-card-number" type="text" placeholder="1234 5678 9012 3456" aria-describedby="checkout-card-number-description" required />
+          <p class="text-start text-sm leading-normal font-normal text-muted-foreground last:mt-0 nth-last-2:-mt-1" id="checkout-card-number-description">Enter your 16-digit card number</p>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+            <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="checkout-exp-month">Month</label>
+            <select id="checkout-exp-month" class="h-8 w-full min-w-0 appearance-none rounded-lg border border-input bg-transparent bg-[image:var(--chevron-down-icon-50)] bg-size-[1rem] bg-position-[center_right_0.625rem] bg-no-repeat py-1 ps-2.5 pe-8 text-base transition-colors outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40">
+              <option class="bg-[Canvas] text-[CanvasText]" value="">MM</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="01">01</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="02">02</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="03">03</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="04">04</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="05">05</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="06">06</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="07">07</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="08">08</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="09">09</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="10">10</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="11">11</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="12">12</option>
+            </select>
+          </div>
+          <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+            <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="checkout-exp-year">Year</label>
+            <select id="checkout-exp-year" class="h-8 w-full min-w-0 appearance-none rounded-lg border border-input bg-transparent bg-[image:var(--chevron-down-icon-50)] bg-size-[1rem] bg-position-[center_right_0.625rem] bg-no-repeat py-1 ps-2.5 pe-8 text-base transition-colors outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40">
+              <option class="bg-[Canvas] text-[CanvasText]" value="">YYYY</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="2024">2024</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="2025">2025</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="2026">2026</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="2027">2027</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="2028">2028</option>
+              <option class="bg-[Canvas] text-[CanvasText]" value="2029">2029</option>
+            </select>
+          </div>
+          <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+            <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="checkout-cvv">CVV</label>
+            <input class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" id="checkout-cvv" type="text" placeholder="123" required />
+          </div>
+        </div>
+      </div>
+    </fieldset>
+    <div class="relative -my-2 h-5 text-sm">
+      <hr class="absolute inset-x-0 top-1/2" role="separator" />
+    </div>
+    <fieldset class="flex flex-col gap-4">
+      <legend class="mb-1.5 font-medium">Billing Address</legend>
+      <p class="-mt-1.5 text-start text-sm leading-normal font-normal text-muted-foreground">The billing address associated with your payment method</p>
+      <div role="group" class="flex w-full flex-row items-center gap-2 data-invalid:text-destructive [&>label]:flex-auto" data-orientation="horizontal">
+        <input class="relative flex size-4 shrink-0 appearance-none items-center justify-center rounded-[4px] border border-input transition-colors outline-none checked:border-primary checked:bg-primary checked:text-primary-foreground checked:after:block checked:after:size-3.5 checked:after:bg-current checked:after:mask-[image:var(--check-icon)] checked:after:mask-size-[0.875rem] checked:after:mask-center checked:after:mask-no-repeat indeterminate:after:block indeterminate:after:h-0.5 indeterminate:after:w-2.5 indeterminate:after:bg-current indeterminate:after:mask-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 in-data-[disabled=true]:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:checked:border-primary dark:bg-input/30 dark:checked:bg-primary dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" id="checkout-same-as-shipping" type="checkbox" checked />
+        <label for="checkout-same-as-shipping" class="flex w-fit items-center gap-2 text-sm leading-none font-normal select-none in-data-[disabled=true]:opacity-50">Same as shipping address</label>
+      </div>
+    </fieldset>
+    <fieldset class="flex flex-col gap-4">
+      <div role="group" class="flex w-full flex-col gap-2 data-invalid:text-destructive">
+        <label class="flex w-fit items-center gap-2 text-sm leading-none font-medium select-none in-data-[disabled=true]:opacity-50" for="checkout-comments">Comments</label>
+        <textarea class="flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" id="checkout-comments" placeholder="Add any additional comments" rows="3"></textarea>
+      </div>
+    </fieldset>
+    <div role="group" class="flex w-full flex-row items-center gap-2 data-invalid:text-destructive" data-orientation="horizontal">
+      <button type="submit" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50">Submit</button>
+      <button type="button" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50">Cancel</button>
+    </div>
+  </div>
+</form>
+</div>

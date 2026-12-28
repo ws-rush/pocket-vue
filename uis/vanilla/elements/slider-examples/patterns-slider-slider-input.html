@@ -1,0 +1,33 @@
+<!-- Adapted from Canonical Ltd., Vanilla Framework 4.61.0, LGPL-3.0.
+Source: templates/docs/examples/patterns/slider/slider-input.html
+Revision: 0afdee45c2e14373e9c0df9c3f846148f08f84c9 -->
+<form @reset="reset" data-vanilla-example="slider-examples/patterns-slider-slider-input" method="get" ref="root" v-scope="VanillaSliderPatternsSliderSliderInput()">
+<div class="inline-flex items-center w-full">
+<input :style="/Chrome|Safari/i.test(navigator.userAgent) ? { backgroundImage: 'linear-gradient(to right, var(--color-link) ' + volume + '%, var(--color-edge) 0%)' } : {}" @input="syncRange($event)" aria-label="Example slider, range 0 to 100" id="vf-patterns-slider-slider-input-slider3" max="100" min="0" ref="range" step="1" type="range" value="50" class="my-2 h-1 w-full cursor-pointer appearance-none rounded bg-edge accent-link focus-visible:outline-ring focus-visible:outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-thumb]:-mt-1.5 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-control [&::-webkit-slider-thumb]:bg-canvas [&::-moz-range-track]:h-1 [&::-moz-range-track]:bg-edge [&::-moz-range-progress]:h-1 [&::-moz-range-progress]:bg-link [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-control [&::-moz-range-thumb]:bg-canvas">
+<input @input="syncNumber($event)" aria-label="Volume percentage" class="block rounded-none border-0 border-y border-t-transparent border-b-control bg-field px-4 py-control text-base text-ink placeholder:text-muted enabled:hover:bg-rollover focus:outline-ring focus:-outline-offset-ring focus:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted w-[5%] min-w-20 mb-0 text-center mt-0 mr-0 ml-4" id="vf-patterns-slider-slider-input-slider3-input" max="100" min="0" name="volume" ref="number" required="" step="1" tabindex="0" type="number" value="50">
+</div>
+<div class="inline-flex items-center w-full">
+<input :style="/Chrome|Safari/i.test(navigator.userAgent) ? { backgroundImage: 'linear-gradient(to right, var(--color-link) 50%, var(--color-edge) 0%)' } : {}" aria-label="Example of a disabled slider, range 0 to 100" disabled="" id="vf-patterns-slider-slider-input-slider4" max="100" min="0" step="1" type="range" value="50" class="my-2 h-1 w-full cursor-pointer appearance-none rounded bg-edge accent-link focus-visible:outline-ring focus-visible:outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-thumb]:-mt-1.5 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-control [&::-webkit-slider-thumb]:bg-canvas [&::-moz-range-track]:h-1 [&::-moz-range-track]:bg-edge [&::-moz-range-progress]:h-1 [&::-moz-range-progress]:bg-link [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-control [&::-moz-range-thumb]:bg-canvas">
+<input aria-label="Disabled volume percentage" class="block rounded-none border-0 border-y border-t-transparent border-b-control bg-field px-4 py-control text-base text-ink placeholder:text-muted enabled:hover:bg-rollover focus:outline-ring focus:-outline-offset-ring focus:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted w-[5%] min-w-20 mb-0 text-center mt-0 mr-0 ml-4" disabled="" id="vf-patterns-slider-slider-input-slider4-input" max="100" min="0" required="" step="1" tabindex="0" type="number" value="50">
+</div>
+
+<p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Choose a volume from 0 to 100 percent.</p><button type="submit" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block">Apply volume</button><button type="reset" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block">Reset volume</button><script>
+function VanillaSliderPatternsSliderSliderInput() {
+  return {
+    volume: 50,
+    syncRange(event) {
+      this.volume = Number(event.target.value);
+      this.$refs.number.value = event.target.value;
+    },
+    syncNumber(event) {
+      if (event.target.value === '' || !event.target.validity.valid) return;
+      this.$refs.range.value = event.target.value;
+      this.volume = Number(this.$refs.range.value);
+    },
+    reset() {
+      this.volume = 50;
+      this.$nextTick(() => { this.$refs.range.value = '50'; this.$refs.number.value = '50'; });
+    }
+  };
+}
+</script></form>

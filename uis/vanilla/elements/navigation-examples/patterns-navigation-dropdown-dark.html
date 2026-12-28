@@ -1,0 +1,244 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. Source templates/docs/examples/patterns/navigation/dropdown-dark.html. Revision 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div @vue:mounted="init" data-vanilla-example="navigation-examples/patterns-navigation-dropdown-dark" ref="root" v-scope="VanillaPatternsNavigationDropdownDark()"><header class="flex bg-canvas text-ink z-nav max-lg:flex-col shrink-0 relative [&:target::after]:hidden lg:flex-row" id="patterns-navigation-dropdown-dark-navigation" data-is-dark="">
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-row max-lg:p-0 lg:pl-6 lg:pr-6">
+<div class="flex max-sm:col-span-4 max-sm:pl-4 grow-0 shrink-0 basis-auto justify-between pr-0 sm:max-lg:col-span-6 sm:max-lg:pl-6 lg:col-span-3 lg:pl-0">
+<div class="flex mr-0 lg:min-w-52" data-p-navigation__tagged-logo="">
+<a class="no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus bg-transparent block text-ink pt-4 pb-4 pl-6 pr-0 text-left text-ellipsis text-nowrap rounded-none w-full font-normal leading-6 relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring motion-safe:transition-[background-color,color,opacity] motion-safe:duration-fast before:bg-edge-subtle before:content-none before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:before:left-12" href="https://ubuntu.com/">
+<div class="flex bg-brand justify-center items-end w-6 h-10 pb-1 absolute top-0 left-0">
+<img alt="" class="h-4 w-4" src="images/vanilla/82818827-CoF_white-fdc5c6fc8429b9d6.svg">
+</div>
+<span class="text-ink text-wordmark">Ubuntu</span>
+</a>
+</div>
+<button aria-controls="patterns-navigation-dropdown-dark-nav-0" aria-expanded="false" class="inline-block cursor-pointer border-action border-control px-4 py-control text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 focus-visible:outline-solid focus-visible:-outline-offset-ring max-lg:[&:is(:target_*)]:hidden max-lg:block bg-canvas text-ink mt-0 mr-0 mb-auto ml-0 max-lg:pt-3 max-sm:pr-4 max-lg:pb-3 max-sm:pl-4 no-underline border-solid [&:is(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:hover:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active))]:bg-rollover [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover))]:bg-transparent [&:is(:disabled:hover:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)),:disabled[aria-expanded=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)),:disabled[aria-selected=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)),:disabled[aria-pressed=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)),:disabled:active:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)))]:bg-transparent [&:is(:active:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover))]:bg-pressed [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)]:border-0 [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)]:border-none [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)]:border-current sm:max-lg:pr-6 sm:max-lg:pl-6 lg:hidden lg:p-4" title="menu" type="button" data-p-navigation__toggle--open="">Menu</button>
+<button aria-controls="patterns-navigation-dropdown-dark-nav-0" aria-expanded="false" class="cursor-pointer border-action border-control px-4 py-control text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 focus-visible:outline-solid focus-visible:-outline-offset-ring max-lg:[&:is(:target_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden]))]:block hidden bg-canvas text-ink mt-0 mr-0 mb-auto ml-0 max-lg:pt-3 max-sm:pr-4 max-lg:pb-3 max-sm:pl-4 no-underline border-solid [&:is(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:hover:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active))]:bg-rollover [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover))]:bg-transparent [&:is(:disabled:hover:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)),:disabled[aria-expanded=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)),:disabled[aria-selected=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)),:disabled[aria-pressed=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)),:disabled:active:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)))]:bg-transparent [&:is(:active:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_:hover),:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover))]:bg-pressed [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)]:border-0 [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)]:border-none [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_*)]:border-current sm:max-lg:pr-6 sm:max-lg:pl-6 lg:p-4" title="close menu" type="button" data-p-navigation__toggle--close="">Close menu</button>
+</div>
+<nav aria-label="Example main" class="max-lg:[&:is(:is([data-has-menu-open]_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden])),:is([data-has-search-open]_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden])),:is(:target_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden])))]:flex max-lg:hidden max-sm:col-span-4 max-lg:flex-col in-data-[has-search-open]:z-search in-data-[has-search-open]:relative sm:max-lg:col-span-6 lg:flex lg:col-span-9 lg:flex-row lg:justify-between lg:w-full lg:mr-6" id="patterns-navigation-dropdown-dark-nav-0" data-p-navigation__nav="">
+<ul class="mb-6 list-none max-lg:[&:is(:is([data-has-menu-open]_*_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden])),:is(:target_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden]),:is([data-has-search-open]_*_*)))]:block max-lg:hidden max-lg:-mt-0.5 max-lg:mb-0 max-lg:ml-0 max-lg:mr-0 max-lg:relative p-0 before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 max-lg:[&:first-child::before]:content-none sm:before:left-12 lg:[&:is([data-has-search-open]_*_*):not(:is([data-has-menu-open]_*_*))]:hidden lg:flex lg:static lg:flex-wrap lg:m-0 lg:first:-ml-4 lg:before:content-none" data-p-navigation__items="">
+<li class="after:bg-center after:size-icon relative after:bg-select-chevron after:content-[''] after:pointer-events-none after:indent-[calc(100%_+_10rem)] after:bg-no-repeat after:bg-contain after:block after:absolute max-lg:after:top-4 max-sm:after:right-4 max-lg:after:[transform:rotate(-90deg)] max-lg:[&[data-is-active]::after]:[transform:rotate(0deg)] data-[is-active]:bg-pressed sm:max-lg:after:right-6 lg:max-w-nav-item lg:after:top-5 lg:after:right-2 lg:after:[transform:rotate(0deg)] lg:[&[data-is-active]::after]:rotate-180" id="patterns-navigation-dropdown-dark-link-2">
+<button aria-controls="patterns-navigation-dropdown-dark-link-2-menu" class="mb-4 mr-4 cursor-pointer border border-control px-4 py-control text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 block bg-transparent text-ink text-left max-lg:py-3 pr-8 max-sm:pl-10 font-normal no-underline text-ellipsis text-nowrap rounded-none w-full relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active))]:bg-transparent [&:is(:active:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover))]:bg-pressed [&:hover:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active)]:bg-rollover [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control motion-safe:[&:is([aria-expanded=true],:active)]:duration-0 motion-safe:duration-fast motion-safe:transition-[background-color,color,opacity] before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:before:left-12 lg:py-4 lg:pl-4 lg:before:content-none" type="button">LXD</button>
+<ul aria-hidden="true" class="mb-6 list-none [&:is([data-is-active]>*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden]))]:block hidden max-lg:shadow-none bg-canvas z-dropdown min-w-full m-0 p-0 lg:shadow-raised lg:absolute lg:top-14" hidden="" id="patterns-navigation-dropdown-dark-link-2-menu" inert="" data-p-navigation__dropdown="">
+<li>
+<a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/">Introduction</a>
+</li>
+<li>
+<a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/blog">News</a>
+</li>
+<li>
+<a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/">Getting started - Command line</a>
+</li>
+<li>
+<a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/">Getting started - OpenStack</a>
+</li>
+<li>
+<a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/">Getting started - OpenNebula</a>
+</li>
+</ul>
+</li>
+<li class="after:bg-center after:size-icon relative after:bg-select-chevron after:content-[''] after:pointer-events-none after:indent-[calc(100%_+_10rem)] after:bg-no-repeat after:bg-contain after:block after:absolute max-lg:after:top-4 max-sm:after:right-4 max-lg:after:[transform:rotate(-90deg)] max-lg:[&[data-is-active]::after]:[transform:rotate(0deg)] data-[is-active]:bg-pressed sm:max-lg:after:right-6 lg:max-w-nav-item lg:after:top-5 lg:after:right-2 lg:after:[transform:rotate(0deg)] lg:[&[data-is-active]::after]:rotate-180" id="patterns-navigation-dropdown-dark-link-3">
+<button aria-controls="patterns-navigation-dropdown-dark-link-3-menu" class="mb-4 mr-4 cursor-pointer border border-control px-4 py-control text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 block bg-transparent text-ink text-left max-lg:py-3 pr-8 max-sm:pl-10 font-normal no-underline text-ellipsis text-nowrap rounded-none w-full relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active))]:bg-transparent [&:is(:active:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover))]:bg-pressed [&:hover:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active)]:bg-rollover [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control motion-safe:[&:is([aria-expanded=true],:active)]:duration-0 motion-safe:duration-fast motion-safe:transition-[background-color,color,opacity] before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:before:left-12 lg:py-4 lg:pl-4 lg:before:content-none" type="button">LXCFS</button>
+<ul aria-hidden="true" class="mb-6 list-none [&:is([data-is-active]>*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden]))]:block hidden max-lg:shadow-none bg-canvas z-dropdown min-w-full m-0 p-0 lg:shadow-raised lg:absolute lg:top-14" hidden="" id="patterns-navigation-dropdown-dark-link-3-menu" inert="" data-p-navigation__dropdown="">
+<li>
+<a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/">Introduction</a>
+</li>
+<li>
+<a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/blog">News</a>
+</li>
+<li>
+<a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://ubuntu.com/">Getting started</a>
+</li>
+</ul>
+</li>
+</ul>
+<ul class="mb-6 list-none max-lg:[&:is(:is([data-has-menu-open]_*_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden])),:is(:target_*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden]),:is([data-has-search-open]_*_*)))]:block max-lg:hidden max-lg:-mt-0.5 max-lg:mb-0 max-lg:ml-0 max-lg:mr-0 max-lg:relative p-0 before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 max-lg:[&:first-child::before]:content-none sm:before:left-12 lg:[&:is([data-has-search-open]_*_*):not(:is([data-has-menu-open]_*_*))]:hidden lg:flex lg:static lg:flex-wrap lg:m-0 lg:first:-ml-4 lg:first:w-[calc(100%_+_1rem)] lg:before:content-none" data-p-navigation__items="">
+<li class="after:bg-center after:size-icon relative after:bg-select-chevron after:content-[''] after:pointer-events-none after:indent-[calc(100%_+_10rem)] after:bg-no-repeat after:bg-contain after:block after:absolute max-lg:after:top-4 max-sm:after:right-4 max-lg:after:[transform:rotate(-90deg)] max-lg:[&[data-is-active]::after]:[transform:rotate(0deg)] data-[is-active]:bg-pressed sm:max-lg:after:right-6 lg:max-w-nav-item lg:after:top-5 lg:after:right-2 lg:after:[transform:rotate(0deg)] lg:[&[data-is-active]::after]:rotate-180" id="patterns-navigation-dropdown-dark-link-4">
+<button aria-controls="patterns-navigation-dropdown-dark-account-menu" class="mb-4 mr-4 cursor-pointer border border-control px-4 py-control text-center text-base transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 block bg-transparent text-ink text-left max-lg:py-3 pr-8 max-sm:pl-10 font-normal no-underline text-ellipsis text-nowrap rounded-none w-full relative m-0 border-[medium] border-none border-current overflow-hidden focus-visible:outline-solid focus-visible:-outline-offset-ring [&:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active))]:bg-transparent [&:is(:active:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active),[aria-expanded=true]:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:hover))]:bg-pressed [&:hover:not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[aria-expanded='true']:not(:hover):not(:active)),:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,:active)]:bg-rollover [&:is(:disabled:hover,:disabled[aria-expanded=true],:disabled[aria-selected=true],:disabled[aria-pressed=true],:disabled:active,[aria-expanded=true],:active,:hover)]:border-control motion-safe:[&:is([aria-expanded=true],:active)]:duration-0 motion-safe:duration-fast motion-safe:transition-[background-color,color,opacity] before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:before:left-12 lg:py-4 lg:pl-4 lg:before:content-none" type="button">
+            My account
+          </button>
+<ul aria-hidden="true" class="mb-6 list-none [&:is([data-is-active]>*):not(:is([data-vanilla-example='navigation-examples/patterns-navigation-dropdown-dark']_[hidden]))]:block hidden max-lg:shadow-none bg-canvas z-dropdown min-w-full right-0 m-0 p-0 lg:shadow-raised lg:absolute lg:top-14" hidden="" id="patterns-navigation-dropdown-dark-account-menu" inert="" data-p-navigation__dropdown--right="">
+<li>
+<a class="hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-pressed [&:hover:not(:active)]:bg-rollover block text-ink py-3 max-sm:pl-10 max-sm:pr-4 lg:pr-4 text-nowrap relative before:bg-edge-subtle max-lg:before:content-[''] before:h-px before:absolute before:top-0 max-sm:before:left-10 before:right-0 sm:max-lg:pl-12 sm:max-lg:pr-6 sm:before:left-12 lg:pl-4 lg:before:content-none" href="https://login.ubuntu.com/">Sign out</a>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</header><script>function VanillaPatternsNavigationDropdownDark() {
+  return {
+    init() {
+      const root = this.$refs.root;
+      const header = root.querySelector('header');
+      const secondary = root.querySelector('[data-is-secondary]');
+      const nav = header.querySelector('[data-p-navigation__nav]');
+      const secondaryNav = secondary?.querySelector('nav');
+      const menu = header.querySelector('[data-js-menu-button], [data-p-navigation__toggle--open]');
+      const menuClose = header.querySelector('[data-p-navigation__toggle--close]');
+      const secondaryToggle = root.querySelector('[data-js-secondary-menu-toggle-button]');
+      const searchButtons = [...header.querySelectorAll('[data-js-search-button]')];
+      const search = header.querySelector('[data-p-navigation__search]');
+      const input = search?.querySelector('input');
+      const overlay = header.querySelector('[data-p-navigation__search-overlay]');
+      const sliding = header.matches('[data-p-navigation--sliding], [data-p-navigation--reduced]');
+      const reduced = header.matches('[data-p-navigation--reduced]');
+      const media = matchMedia('(min-width: 1036px)');
+      const controller = new AbortController();
+      const options = { signal: controller.signal };
+      const state = { mode: 'closed', path: [] };
+      let searchReturn = null;
+      let frame = 0;
+      const focusable = 'a[href], button, input, [tabindex="0"]';
+      const records = [...nav.querySelectorAll('[aria-controls]:not([data-js-back-button])')].map(button => ({
+        button,
+        panel: root.querySelector('#' + CSS.escape(button.getAttribute('aria-controls')))
+      })).filter(record => record.panel?.matches('[data-p-navigation__dropdown], [data-p-navigation__dropdown--right]'));
+      const byId = new Map(records.map(record => [record.panel.id, record]));
+      for (const record of records) {
+        record.parent = records.find(parent => parent.panel.contains(record.button) && !records.some(between => between !== parent && between.panel.contains(record.button) && parent.panel.contains(between.panel)));
+      }
+      const visible = element => element && !element.closest('[hidden], [inert]') && element.getClientRects().length;
+      const focus = element => {
+        cancelAnimationFrame(frame);
+        if (visible(element)) element.focus();
+        else frame = requestAnimationFrame(() => { if (visible(element)) element.focus(); });
+      };
+      const links = container => [...container.querySelectorAll(focusable)].filter(visible);
+      const ancestors = record => record.parent ? [...ancestors(record.parent), record.panel.id] : [record.panel.id];
+      const render = () => {
+        const wide = media.matches;
+        header.toggleAttribute('data-has-menu-open', state.mode === 'menu');
+        header.toggleAttribute('data-has-search-open', state.mode === 'search');
+        if (secondary) secondary.toggleAttribute('data-has-menu-open', state.mode === 'secondary');
+        menu.setAttribute('aria-expanded', String(state.mode === 'menu'));
+        menu.textContent = state.mode === 'menu' && !menuClose ? 'Close menu' : 'Menu';
+        if (menuClose) {
+          menu.hidden = wide || state.mode === 'menu';
+          menuClose.hidden = wide || state.mode !== 'menu';
+          menuClose.style.display = menuClose.hidden ? 'none' : 'block';
+          menuClose.setAttribute('aria-expanded', String(state.mode === 'menu'));
+        }
+        if (secondaryToggle) secondaryToggle.setAttribute('aria-expanded', String(state.mode === 'secondary'));
+        nav.hidden = !wide && !['menu', 'search'].includes(state.mode);
+        nav.inert = nav.hidden;
+        if (secondaryNav) {
+          secondaryNav.hidden = !wide && state.mode !== 'secondary';
+          secondaryNav.inert = secondaryNav.hidden;
+        }
+        if (search) {
+          search.hidden = state.mode !== 'search';
+          search.inert = search.hidden;
+        }
+        if (overlay) overlay.hidden = state.mode !== 'search';
+        for (const button of searchButtons) button.setAttribute('aria-expanded', String(state.mode === 'search'));
+        for (const record of records) {
+          const open = state.path.includes(record.panel.id);
+          record.button.setAttribute('aria-expanded', String(open));
+          record.panel.setAttribute('aria-hidden', String(!open));
+          record.panel.hidden = !open;
+          record.panel.inert = !open;
+          record.panel.toggleAttribute('data-is-collapsed', !open);
+          record.button.parentElement.toggleAttribute('data-is-active', open);
+          if (sliding) record.panel.toggleAttribute('data-is-active', open && state.path.at(-1) !== record.panel.id);
+        }
+        if (sliding) {
+          for (const list of nav.querySelectorAll(':scope > [data-p-navigation__items]')) {
+            list.toggleAttribute('data-is-active', state.path.length > 0 && records.some(record => list.contains(record.button) && state.path.includes(record.panel.id)));
+          }
+        }
+        const leaf = byId.get(state.path.at(-1))?.panel;
+        for (const element of nav.querySelectorAll(focusable)) {
+          element.inert = state.mode === 'search' && !search?.contains(element) && !(wide && reduced)
+            || !wide && sliding && !!leaf && !leaf.contains(element);
+        }
+      };
+      const close = (restore = false) => {
+        const target = state.mode === 'search' ? searchReturn : state.mode === 'secondary' ? secondaryToggle : menu;
+        state.mode = 'closed';
+        state.path = [];
+        render();
+        if (restore) focus(target);
+      };
+      const toggleDropdown = (record, keyboard = null) => {
+        const open = !state.path.includes(record.panel.id) || keyboard;
+        state.mode = 'menu';
+        state.path = open ? ancestors(record) : ancestors(record).slice(0, -1);
+        render();
+        if (open && (keyboard || !media.matches && sliding)) {
+          const items = links(record.panel);
+          focus(keyboard === 'ArrowUp' ? items.at(-1) : items[0]);
+        } else if (!open) focus(record.button);
+      };
+      const back = record => {
+        state.path = ancestors(record).slice(0, -1);
+        render();
+        focus(record.button);
+      };
+      root.addEventListener('click', event => {
+        const button = event.target.closest('button, a');
+        if (button && (button === menu || button === menuClose)) {
+          event.preventDefault();
+          if (state.mode === 'menu') close(true);
+          else { state.mode = 'menu'; state.path = []; render(); if (menuClose) focus(menuClose); }
+          return;
+        }
+        if (button && button === secondaryToggle) {
+          event.preventDefault();
+          if (state.mode === 'secondary') close(true);
+          else { state.mode = 'secondary'; state.path = []; render(); }
+          return;
+        }
+        if (button && searchButtons.includes(button)) {
+          event.preventDefault();
+          if (state.mode === 'search') close(true);
+          else {
+            searchReturn = button;
+            state.mode = 'search';
+            state.path = [];
+            render();
+            focus(input);
+          }
+          return;
+        }
+        if (event.target === overlay) { close(true); return; }
+        if (button?.matches('[data-js-back-button]')) {
+          event.preventDefault();
+          const record = byId.get(button.getAttribute('aria-controls'));
+          if (record) back(record);
+          return;
+        }
+        const record = records.find(record => record.button === button);
+        if (record) { event.preventDefault(); toggleDropdown(record); return; }
+        if (button?.matches('a[href]') && !button.closest('[data-p-navigation__tagged-logo]')) close();
+      }, options);
+      root.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          if (state.path.length) { event.preventDefault(); back(byId.get(state.path.at(-1))); }
+          else if (state.mode !== 'closed') { event.preventDefault(); close(true); }
+          return;
+        }
+        const record = records.find(record => record.button === event.target);
+        if (record && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+          event.preventDefault();
+          toggleDropdown(record, event.key);
+        }
+      }, options);
+      const outside = event => {
+        if (!root.contains(event.target)) close();
+      };
+      document.addEventListener('pointerdown', outside, options);
+      document.addEventListener('focusin', outside, options);
+      media.addEventListener('change', () => {
+        const active = document.activeElement;
+        close();
+        if (root.contains(active) && !visible(active)) focus(media.matches ? links(nav)[0] : menu);
+      }, options);
+      if (input) {
+        input.value = new URLSearchParams(location.search).get('q') || '';
+        search.querySelector('form').addEventListener('reset', () => focus(input), options);
+      }
+      render();
+      return () => { controller.abort(); cancelAnimationFrame(frame); };
+    }
+  };
+}
+</script></div>

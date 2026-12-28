@@ -1,0 +1,174 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div ref="root" v-scope="BasecoatMenubar()" @vue:mounted="init" @keydown="onKeydown($event)" @focusout="onFocusout($event)">
+  <div class="flex h-8 w-72 max-w-full items-center gap-0.5 rounded-lg border p-[3px]" role="menubar" aria-label="Application menu">
+    <div class="relative flex" role="none">
+      <button class="inline-flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium whitespace-nowrap hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50 aria-disabled:opacity-50 aria-expanded:bg-muted" ref="fileTrigger" type="button" role="menuitem" id="demo-file" aria-haspopup="menu" :aria-expanded="activePanel === 0" aria-controls="demo-file-menu" :tabindex="current === 0 ? 0 : -1" @focus="current = 0" @click="toggle(0)" @pointerenter="hover(0, $event)">File</button>
+      <div class="absolute -start-1 z-50 flex w-max min-w-36 flex-col gap-0 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 aria-hidden:invisible aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none" ref="filePanel" id="demo-file-menu" role="menu" aria-labelledby="demo-file" data-popover :aria-hidden="activePanel !== 0" :hidden="activePanel !== 0" :inert="activePanel !== 0" :style="panelStyle" :data-side="side" @focusin="activeItem = items(0).indexOf($event.target)">
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="choose('New Tab')"><span>New Tab</span><kbd class="ms-auto shrink-0 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘T</kbd></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="choose('New Window')"><span>New Window</span><kbd class="ms-auto shrink-0 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘N</kbd></div>
+        <div class="relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" aria-disabled="true" @click.prevent>New Incognito Window</div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="choose('Print...')"><span>Print...</span><kbd class="ms-auto shrink-0 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘P</kbd></div>
+      </div>
+    </div>
+    <div class="relative flex" role="none">
+      <button class="inline-flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium whitespace-nowrap hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50 aria-disabled:opacity-50 aria-expanded:bg-muted" ref="editTrigger" type="button" role="menuitem" id="demo-edit" aria-haspopup="menu" :aria-expanded="activePanel === 1" aria-controls="demo-edit-menu" :tabindex="current === 1 ? 0 : -1" @focus="current = 1" @click="toggle(1)" @pointerenter="hover(1, $event)">Edit</button>
+      <div class="absolute -start-1 z-50 flex w-max min-w-36 flex-col gap-0 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 aria-hidden:invisible aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none" ref="editPanel" id="demo-edit-menu" role="menu" aria-labelledby="demo-edit" data-popover :aria-hidden="activePanel !== 1" :hidden="activePanel !== 1" :inert="activePanel !== 1" :style="panelStyle" :data-side="side" @focusin="activeItem = items(1).indexOf($event.target)">
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="choose('Undo')"><span>Undo</span><kbd class="ms-auto shrink-0 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘Z</kbd></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="choose('Redo')"><span>Redo</span><kbd class="ms-auto shrink-0 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⇧⌘Z</kbd></div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div class="relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="choose('Cut')">Cut</div>
+        <div class="relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="choose('Copy')">Copy</div>
+        <div class="relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" @click="choose('Paste')">Paste</div>
+      </div>
+    </div>
+    <div class="relative flex" role="none">
+      <button class="inline-flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium whitespace-nowrap hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50 aria-disabled:opacity-50 aria-expanded:bg-muted" ref="viewTrigger" type="button" role="menuitem" id="demo-view" aria-haspopup="menu" :aria-expanded="activePanel === 2" aria-controls="demo-view-menu" :tabindex="current === 2 ? 0 : -1" @focus="current = 2" @click="toggle(2)" @pointerenter="hover(2, $event)">View</button>
+      <div ref="viewPanel" id="demo-view-menu" role="menu" aria-labelledby="demo-view" class="absolute -start-1 z-50 flex w-44 min-w-36 flex-col gap-0 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 aria-hidden:invisible aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none" data-popover :aria-hidden="activePanel !== 2" :hidden="activePanel !== 2" :inert="activePanel !== 2" :style="panelStyle" :data-side="side" @focusin="activeItem = items(2).indexOf($event.target)">
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" role="menuitemcheckbox" tabindex="-1" :aria-checked="bookmarks" @click="toggleCheck('bookmarks')"><span class="pointer-events-none invisible absolute start-1.5 flex size-4 items-center justify-center group-aria-checked:visible" data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>Bookmarks Bar</span></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" role="menuitemcheckbox" tabindex="-1" :aria-checked="fullUrls" @click="toggleCheck('fullUrls')"><span class="pointer-events-none invisible absolute start-1.5 flex size-4 items-center justify-center group-aria-checked:visible" data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>Full URLs</span></div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" data-inset @click="choose('Reload')"><span>Reload</span><kbd class="ms-auto shrink-0 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⌘R</kbd></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" data-inset aria-disabled="true" @click.prevent><span>Force Reload</span><kbd class="ms-auto shrink-0 text-end font-sans text-xs tracking-widest text-muted-foreground group-focus-visible:text-accent-foreground">⇧⌘R</kbd></div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div class="relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" data-inset @click="choose('Toggle Fullscreen')">Toggle Fullscreen</div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div class="relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" data-inset @click="choose('Hide Sidebar')">Hide Sidebar</div>
+      </div>
+    </div>
+    <div class="relative flex" role="none">
+      <button class="inline-flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium whitespace-nowrap hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50 aria-disabled:opacity-50 aria-expanded:bg-muted" ref="profilesTrigger" type="button" role="menuitem" id="demo-profiles" aria-haspopup="menu" :aria-expanded="activePanel === 3" aria-controls="demo-profiles-menu" :tabindex="current === 3 ? 0 : -1" @focus="current = 3" @click="toggle(3)" @pointerenter="hover(3, $event)">Profiles</button>
+      <div class="absolute z-50 flex w-max min-w-36 flex-col gap-0 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 aria-hidden:invisible aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none" ref="profilesPanel" id="demo-profiles-menu" role="menu" aria-labelledby="demo-profiles" data-popover data-align="end" :aria-hidden="activePanel !== 3" :hidden="activePanel !== 3" :inert="activePanel !== 3" :style="panelStyle" :data-side="side" @focusin="activeItem = items(3).indexOf($event.target)">
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" role="menuitemradio" tabindex="-1" :aria-checked="profile === 'Andy'" @click="selectProfile('Andy')"><span class="pointer-events-none invisible absolute start-1.5 flex size-4 items-center justify-center group-aria-checked:visible" data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>Andy</span></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" role="menuitemradio" tabindex="-1" :aria-checked="profile === 'Benoit'" @click="selectProfile('Benoit')"><span class="pointer-events-none invisible absolute start-1.5 flex size-4 items-center justify-center group-aria-checked:visible" data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>Benoit</span></div>
+        <div class="group relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4" role="menuitemradio" tabindex="-1" :aria-checked="profile === 'Luis'" @click="selectProfile('Luis')"><span class="pointer-events-none invisible absolute start-1.5 flex size-4 items-center justify-center group-aria-checked:visible" data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>Luis</span></div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div class="relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" data-inset @click="choose('Edit...')">Edit...</div>
+        <hr class="-mx-1 my-1 h-px border-0 bg-border" role="separator" />
+        <div class="relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 ps-7 text-sm outline-hidden select-none focus-visible:bg-accent focus-visible:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-hidden:hidden" role="menuitem" tabindex="-1" data-inset @click="choose('Add Profile...')">Add Profile...</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function BasecoatMenubar() {
+  return {
+    activePanel: -1,
+    current: 0,
+    activeItem: -1,
+    selected: '',
+    bookmarks: false,
+    fullUrls: true,
+    profile: 'Benoit',
+    alive: true,
+    side: 'bottom',
+    panelStyle: { position: 'fixed', inset: 'auto', margin: '0', translate: 'none', maxWidth: 'calc(100vw - 16px)', maxHeight: 'calc(100vh - 16px)', overflowY: 'auto' },
+    triggers() { return [this.$refs.fileTrigger, this.$refs.editTrigger, this.$refs.viewTrigger, this.$refs.profilesTrigger]; },
+    panels() { return [this.$refs.filePanel, this.$refs.editPanel, this.$refs.viewPanel, this.$refs.profilesPanel]; },
+    items(index) {
+      return Array.from(this.panels()[index].querySelectorAll('[role^="menuitem"]:not([aria-disabled="true"])'));
+    },
+    show(index, edge) {
+      this.current = index;
+      this.activePanel = index;
+      this.activeItem = -1;
+      this.panelStyle = { ...this.panelStyle, maxHeight: 'calc(100vh - 16px)' };
+      queueMicrotask(() => {
+        if (!this.alive || this.activePanel !== index) return;
+        this.position();
+        if (edge) {
+          const items = this.items(index);
+          this.activeItem = edge === 'last' ? items.length - 1 : 0;
+          items[this.activeItem]?.focus({ preventScroll: true });
+        }
+      });
+    },
+    toggle(index) { if (this.activePanel === index) this.close(false); else this.show(index, 'first'); },
+    hover(index, event) { if (event.pointerType !== 'touch' && this.activePanel >= 0) this.show(index); },
+    close(restore) {
+      const index = this.activePanel;
+      this.activePanel = -1;
+      this.activeItem = -1;
+      if (restore && index >= 0) this.triggers()[index].focus({ preventScroll: true });
+    },
+    choose(label) { this.selected = label; this.close(true); },
+    toggleCheck(name) {
+      if (name === 'bookmarks') this.bookmarks = !this.bookmarks;
+      else this.fullUrls = !this.fullUrls;
+      this.choose(name);
+    },
+    selectProfile(name) { this.profile = name; this.choose(name); },
+    onKeydown(event) {
+      const triggers = this.triggers();
+      const triggerIndex = triggers.indexOf(event.target);
+      const inPanel = this.activePanel >= 0 && this.panels()[this.activePanel].contains(event.target);
+      if (event.key === 'Escape' && this.activePanel >= 0) {
+        event.preventDefault(); event.stopPropagation(); this.close(true); return;
+      }
+      if ((triggerIndex >= 0 || inPanel) && ['ArrowRight', 'ArrowLeft'].includes(event.key)
+        || triggerIndex >= 0 && ['Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const rtl = event.target.ownerDocument.defaultView.getComputedStyle(this.$refs.root).direction === 'rtl';
+        const delta = (event.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? triggers.length - 1
+          : ((triggerIndex >= 0 ? triggerIndex : this.activePanel) + delta + triggers.length) % triggers.length;
+        const wasOpen = this.activePanel >= 0;
+        this.current = next;
+        triggers[next].focus({ preventScroll: true });
+        if (wasOpen) this.show(next, inPanel ? 'first' : undefined);
+        return;
+      }
+      if (triggerIndex >= 0 && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+        event.preventDefault(); this.show(triggerIndex, event.key === 'ArrowUp' ? 'last' : 'first'); return;
+      }
+      if (!inPanel) return;
+      if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const items = this.items(this.activePanel);
+        const current = items.indexOf(event.target.closest('[role^="menuitem"]'));
+        this.activeItem = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+          : (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items[this.activeItem]?.focus({ preventScroll: true });
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        const item = event.target.closest('[role^="menuitem"]');
+        if (item && item.getAttribute('aria-disabled') !== 'true') item.click();
+      }
+    },
+    onFocusout(event) {
+      if (this.activePanel >= 0 && !this.$refs.root.contains(event.relatedTarget)) this.close(false);
+    },
+    position() {
+      if (this.activePanel < 0) return;
+      const index = this.activePanel;
+      const rect = this.triggers()[index].getBoundingClientRect();
+      const panel = this.panels()[index];
+      const win = panel.ownerDocument.defaultView;
+      const below = win.innerHeight - rect.bottom - 16;
+      const above = rect.top - 16;
+      this.side = panel.offsetHeight > below && above > below ? 'top' : 'bottom';
+      const available = Math.max(0, this.side === 'top' ? above : below);
+      const x = index === 3 ? rect.right - panel.offsetWidth : rect.left;
+      this.panelStyle = { ...this.panelStyle,
+        left: Math.max(8, Math.min(x, win.innerWidth - panel.offsetWidth - 8)) + 'px',
+        top: (this.side === 'top' ? Math.max(8, rect.top - Math.min(panel.offsetHeight, available) - 8) : rect.bottom + 8) + 'px',
+        maxHeight: available + 'px'
+      };
+    },
+    init() {
+      const root = this.$refs.root;
+      const doc = root.ownerDocument;
+      const win = doc.defaultView;
+      const controller = new win.AbortController();
+      const outside = event => { if (this.activePanel >= 0 && !root.contains(event.target)) this.close(false); };
+      const reposition = () => this.position();
+      doc.addEventListener('pointerdown', outside, { signal: controller.signal });
+      doc.addEventListener('focusin', outside, { signal: controller.signal });
+      win.addEventListener('resize', reposition, { signal: controller.signal });
+      win.addEventListener('scroll', reposition, { capture: true, passive: true, signal: controller.signal });
+      return () => { this.alive = false; controller.abort(); };
+    }
+  };
+}
+</script>
+</div>

@@ -1,0 +1,215 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div ref="root" v-scope="BasecoatNavigationMenu()" @vue:mounted="init" @keydown="onKeydown($event)" @focusout="onFocusout($event)" @pointerenter="cancelLeave" @pointerleave="scheduleClose">
+  <nav class="relative inline-flex" aria-label="Main navigation" @click="follow($event)">
+    <ul class="flex list-none items-center gap-1">
+      <li class="relative" @pointerenter="hover(0, $event)">
+        <button class="group relative inline-flex h-9 items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:opacity-50 aria-expanded:bg-muted/50 aria-expanded:after:absolute aria-expanded:after:inset-x-0 aria-expanded:after:top-full aria-expanded:after:z-50 aria-expanded:after:h-2 aria-expanded:hover:bg-muted aria-expanded:focus:bg-muted" ref="gettingTrigger" type="button" aria-controls="navigation-getting-started" :aria-expanded="activePanel === 0" @click="toggle(0)">Getting started <svg class="pointer-events-none relative top-px ms-1 size-3 shrink-0 transition-transform duration-300 motion-reduce:transition-none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></button>
+        <div class="absolute z-50 mt-2 flex w-max max-w-[calc(100vw-2rem)] min-w-0 origin-top-left flex-col gap-2.5 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] aria-hidden:invisible aria-hidden:scale-90 aria-hidden:opacity-0 aria-hidden:duration-150 motion-reduce:transition-none rtl:origin-top-right" ref="gettingPanel" id="navigation-getting-started" data-popover :aria-hidden="activePanel !== 0" :hidden="activePanel !== 0" :inert="activePanel !== 0" :style="panelStyle" :data-side="side" @focusin="activeLink = links(0).indexOf($event.target)">
+          <ul class="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+            <li class="row-span-3">
+              <a href="https://basecoatui.com/" class="flex h-full w-full flex-col items-start justify-end gap-2 rounded-md bg-linear-to-b from-muted/50 to-muted p-4 text-sm no-underline transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="mb-2 text-lg font-medium">Basecoat</div>
+                <p class="text-sm leading-tight text-muted-foreground">Beautifully designed components built with Tailwind CSS.</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://basecoatui.com/introduction" class="flex flex-col items-start gap-1 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="leading-none font-medium">Introduction</div>
+                <p class="line-clamp-2 leading-snug text-muted-foreground">Re-usable components built with Tailwind CSS.</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://basecoatui.com/installation" class="flex flex-col items-start gap-1 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="leading-none font-medium">Installation</div>
+                <p class="line-clamp-2 leading-snug text-muted-foreground">How to install dependencies and structure your app.</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://basecoatui.com/typeset" class="flex flex-col items-start gap-1 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="leading-none font-medium">Typography</div>
+                <p class="line-clamp-2 leading-snug text-muted-foreground">Styles for headings, paragraphs, lists...etc</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li class="relative hidden md:flex" @pointerenter="hover(1, $event)">
+        <button class="group relative inline-flex h-9 items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:opacity-50 aria-expanded:bg-muted/50 aria-expanded:after:absolute aria-expanded:after:inset-x-0 aria-expanded:after:top-full aria-expanded:after:z-50 aria-expanded:after:h-2 aria-expanded:hover:bg-muted aria-expanded:focus:bg-muted" ref="componentsTrigger" type="button" aria-controls="navigation-components" :aria-expanded="activePanel === 1" @click="toggle(1)">Components <svg class="pointer-events-none relative top-px ms-1 size-3 shrink-0 transition-transform duration-300 motion-reduce:transition-none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></button>
+        <div class="absolute z-50 mt-2 flex w-max max-w-[calc(100vw-2rem)] min-w-0 origin-top-left flex-col gap-2.5 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] aria-hidden:invisible aria-hidden:scale-90 aria-hidden:opacity-0 aria-hidden:duration-150 motion-reduce:transition-none rtl:origin-top-right" ref="componentsPanel" id="navigation-components" data-popover :aria-hidden="activePanel !== 1" :hidden="activePanel !== 1" :inert="activePanel !== 1" :style="panelStyle" :data-side="side" @focusin="activeLink = links(1).indexOf($event.target)">
+          <ul class="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+            <li>
+              <a href="https://basecoatui.com/components/alert-dialog" class="flex flex-col items-start gap-1 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="leading-none font-medium">Alert Dialog</div>
+                <p class="line-clamp-2 leading-snug text-muted-foreground">A modal dialog that interrupts the user with important content and expects a response.</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://basecoatui.com/components/hover-card" class="flex flex-col items-start gap-1 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="leading-none font-medium">Hover Card</div>
+                <p class="line-clamp-2 leading-snug text-muted-foreground">For sighted users to preview content available behind a link.</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://basecoatui.com/components/progress" class="flex flex-col items-start gap-1 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="leading-none font-medium">Progress</div>
+                <p class="line-clamp-2 leading-snug text-muted-foreground">Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://basecoatui.com/components/scroll-area" class="flex flex-col items-start gap-1 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="leading-none font-medium">Scroll Area</div>
+                <p class="line-clamp-2 leading-snug text-muted-foreground">Scroll through content within a fixed area.</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://basecoatui.com/components/tabs" class="flex flex-col items-start gap-1 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="leading-none font-medium">Tabs</div>
+                <p class="line-clamp-2 leading-snug text-muted-foreground">A set of layered sections of content—known as tab panels—that are displayed one at a time.</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://basecoatui.com/components/tooltip" class="flex flex-col items-start gap-1 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none">
+                <div class="leading-none font-medium">Tooltip</div>
+                <p class="line-clamp-2 leading-snug text-muted-foreground">A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li class="relative" @pointerenter="hover(2, $event)">
+        <button class="group relative inline-flex h-9 items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:opacity-50 aria-expanded:bg-muted/50 aria-expanded:after:absolute aria-expanded:after:inset-x-0 aria-expanded:after:top-full aria-expanded:after:z-50 aria-expanded:after:h-2 aria-expanded:hover:bg-muted aria-expanded:focus:bg-muted" ref="iconsTrigger" type="button" aria-controls="navigation-icons" :aria-expanded="activePanel === 2" @click="toggle(2)">With Icon <svg class="pointer-events-none relative top-px ms-1 size-3 shrink-0 transition-transform duration-300 motion-reduce:transition-none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></button>
+        <div class="absolute z-50 mt-2 flex w-max max-w-[calc(100vw-2rem)] min-w-0 origin-top-left flex-col gap-2.5 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] aria-hidden:invisible aria-hidden:scale-90 aria-hidden:opacity-0 aria-hidden:duration-150 motion-reduce:transition-none rtl:origin-top-right" ref="iconsPanel" id="navigation-icons" data-popover :aria-hidden="activePanel !== 2" :hidden="activePanel !== 2" :inert="activePanel !== 2" :style="panelStyle" :data-side="side" @focusin="activeLink = links(2).indexOf($event.target)">
+          <ul class="w-[200px]">
+            <li><a class="flex items-center gap-2 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-4" href="#"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="M12 8v4m0 4h.01" /></svg>Backlog</a></li>
+            <li><a class="flex items-center gap-2 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-4" href="#"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-dasharray="3 3" /></svg>To Do</a></li>
+            <li><a class="flex items-center gap-2 rounded-md p-2 text-sm transition-[color,background-color,box-shadow] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-4" href="#"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="m8 12 3 3 5-6" /></svg>Done</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="relative" @pointerenter="close(false)"><a class="relative inline-flex h-9 items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1" ref="docsLink" href="https://basecoatui.com/introduction">Docs</a></li>
+    </ul>
+  </nav>
+</div>
+<script>
+function BasecoatNavigationMenu() {
+  return {
+    activePanel: -1,
+    activeLink: -1,
+    current: 0,
+    leaveTimer: null,
+    alive: true,
+    side: 'bottom',
+    panelStyle: { position: 'fixed', inset: 'auto', margin: '0', translate: 'none', maxWidth: 'calc(100vw - 16px)', maxHeight: 'calc(100vh - 16px)', overflow: 'auto' },
+    triggers() { return [this.$refs.gettingTrigger, this.$refs.componentsTrigger, this.$refs.iconsTrigger]; },
+    panels() { return [this.$refs.gettingPanel, this.$refs.componentsPanel, this.$refs.iconsPanel]; },
+    links(index) { return Array.from(this.panels()[index].querySelectorAll('a[href]:not([aria-disabled="true"])')); },
+    cancelLeave() { clearTimeout(this.leaveTimer); this.leaveTimer = null; },
+    scheduleClose() {
+      this.cancelLeave();
+      this.leaveTimer = setTimeout(() => {
+        this.leaveTimer = null;
+        if (!this.$refs.root.contains(this.$refs.root.ownerDocument.activeElement)) this.close(false);
+      }, 180);
+    },
+    hover(index, event) { if (event.pointerType !== 'touch') this.show(index); },
+    show(index, edge) {
+      this.cancelLeave();
+      this.current = index;
+      this.activePanel = index;
+      this.activeLink = -1;
+      this.panelStyle = { ...this.panelStyle, maxHeight: 'calc(100vh - 16px)' };
+      queueMicrotask(() => {
+        if (!this.alive || this.activePanel !== index) return;
+        this.position();
+        if (edge) {
+          const links = this.links(index);
+          this.activeLink = edge === 'last' ? links.length - 1 : 0;
+          links[this.activeLink]?.focus({ preventScroll: true });
+        }
+      });
+    },
+    toggle(index) { if (this.activePanel === index) this.close(false); else this.show(index); },
+    close(restore) {
+      this.cancelLeave();
+      const index = this.activePanel;
+      this.activePanel = -1;
+      this.activeLink = -1;
+      if (restore && index >= 0) this.triggers()[index].focus({ preventScroll: true });
+    },
+    follow(event) {
+      const link = event.target.closest('a[href]');
+      if (link && this.$refs.root.contains(link)) this.close(false);
+    },
+    onFocusout(event) {
+      if (!this.$refs.root.contains(event.relatedTarget)) this.close(false);
+    },
+    onKeydown(event) {
+      const triggers = this.triggers();
+      const triggerIndex = triggers.indexOf(event.target);
+      const inPanel = this.activePanel >= 0 && this.panels()[this.activePanel].contains(event.target);
+      if (event.key === 'Escape' && this.activePanel >= 0) {
+        event.preventDefault(); event.stopPropagation(); this.close(true); return;
+      }
+      const topControls = [...triggers, this.$refs.docsLink].filter(control => control.getClientRects().length && control.getAttribute('aria-disabled') !== 'true');
+      const topIndex = topControls.indexOf(event.target);
+      if ((topIndex >= 0 || inPanel) && ['ArrowRight', 'ArrowLeft'].includes(event.key)
+        || topIndex >= 0 && ['Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const rtl = event.target.ownerDocument.defaultView.getComputedStyle(this.$refs.root).direction === 'rtl';
+        const delta = (event.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1);
+        const current = topIndex >= 0 ? topIndex : topControls.indexOf(triggers[this.activePanel]);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? topControls.length - 1
+          : (current + delta + topControls.length) % topControls.length;
+        const control = topControls[next];
+        const nextPanel = triggers.indexOf(control);
+        const wasOpen = this.activePanel >= 0;
+        control.focus({ preventScroll: true });
+        this.current = nextPanel;
+        if (wasOpen && nextPanel >= 0) this.show(nextPanel, inPanel ? 'first' : undefined);
+        else if (nextPanel < 0) this.close(false);
+        return;
+      }
+      if (triggerIndex >= 0 && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+        event.preventDefault(); this.show(triggerIndex, event.key === 'ArrowUp' ? 'last' : 'first'); return;
+      }
+      if (inPanel && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const links = this.links(this.activePanel);
+        const current = links.indexOf(event.target.closest('a[href]'));
+        this.activeLink = event.key === 'Home' ? 0 : event.key === 'End' ? links.length - 1
+          : (current + (event.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+        links[this.activeLink]?.focus({ preventScroll: true });
+      }
+    },
+    position() {
+      if (this.activePanel < 0) return;
+      const rect = this.triggers()[this.activePanel].getBoundingClientRect();
+      const panel = this.panels()[this.activePanel];
+      const win = panel.ownerDocument.defaultView;
+      const below = win.innerHeight - rect.bottom - 16;
+      const above = rect.top - 16;
+      this.side = panel.offsetHeight > below && above > below ? 'top' : 'bottom';
+      const available = Math.max(0, this.side === 'top' ? above : below);
+      this.panelStyle = { ...this.panelStyle,
+        left: Math.max(8, Math.min(rect.left, win.innerWidth - panel.offsetWidth - 8)) + 'px',
+        top: (this.side === 'top' ? Math.max(8, rect.top - Math.min(panel.offsetHeight, available) - 8) : rect.bottom + 8) + 'px',
+        maxHeight: available + 'px'
+      };
+    },
+    init() {
+      const root = this.$refs.root;
+      const doc = root.ownerDocument;
+      const win = doc.defaultView;
+      const controller = new win.AbortController();
+      const outside = event => { if (this.activePanel >= 0 && !root.contains(event.target)) this.close(false); };
+      const reposition = () => this.position();
+      doc.addEventListener('pointerdown', outside, { signal: controller.signal });
+      doc.addEventListener('focusin', outside, { signal: controller.signal });
+      win.addEventListener('resize', reposition, { signal: controller.signal });
+      win.addEventListener('scroll', reposition, { capture: true, passive: true, signal: controller.signal });
+      return () => { this.alive = false; this.cancelLeave(); controller.abort(); };
+    }
+  };
+}
+</script>
+</div>

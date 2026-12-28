@@ -1,0 +1,16 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/basic-section/code-variants.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="basic-section-examples/patterns-basic-section-code-variants">
+
+<section class="pb-section">
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-page px-page-inset">
+<hr class="border-0 border-t border-edge h-px bg-edge w-full mt-0 mb-2 relative max-lg:col-span-4 border-none border-current lg:col-span-8">
+<div class="col-span-4">
+<h2 class="mb-after-title font-fine pt-before-title text-title">Code Block Variants</h2>
+</div>
+<div class="col-span-4"><p class="max-w-prose not-italic mb-4 text-heading font-book">This example shows different code block configurations and content types.</p><div><pre class="mb-6 overflow-auto bg-code px-4 py-2 font-mono text-ink">#!/bin/bash<br># Build CSS into the ./build/ directory:<br>dotrun build<br><br># Build CSS into the ./build/ directory,<br># and start the server:<br>dotrun<br><br># Dynamically watch for changes to the<br># Sass files and build automatically:<br>dotrun watch<br><br># See a full list of commands:<br>dotrun exec yarn run --non-interactive<br></pre>
+</div><div><pre class="mb-6 overflow-auto bg-code px-4 py-2 font-mono text-ink"><code class="bg-transparent p-0 font-mono">document.addEventListener("DOMContentLoaded", () =&gt; {<br>  const examples = document.querySelectorAll(".js-example");<br><br>  [].slice.call(examples).forEach((placementElement) =&gt; {<br>    renderExample(placementElement).catch((error) =&gt; {<br>      console.error("Failed to render example", {placementElement, error});<br>    });<br>  });<br>});<br></code></pre>
+</div></div>
+</div>
+</section>
+
+</div>

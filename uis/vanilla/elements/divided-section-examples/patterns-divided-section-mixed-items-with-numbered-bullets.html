@@ -1,0 +1,32 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/divided-section/mixed-items-with-numbered-bullets.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="divided-section-examples/patterns-divided-section-mixed-items-with-numbered-bullets">
+
+<section class="pb-section">
+<div class="grid w-full mx-auto max-w-page gap-x-gutter grid-cols-page px-page-inset">
+<hr class="border-0 border-t border-edge h-px bg-edge w-full mt-0 mb-2 relative max-lg:col-span-4 border-none border-current lg:col-span-8">
+<div class="col-span-4">
+<h2 class="mb-after-title font-fine pt-before-title text-title">The quick brown fox jumps over the lazy dog</h2></div>
+<div class="col-span-4">
+<ol class="list-decimal pl-4 flex mb-0 ml-0 [counter-reset:p-stepped-list-counter_0] flex-col list-none after:clear-both after:content-[''] after:block p-0!"><li class="ml-0 [counter-increment:p-stepped-list-counter_1] float-none w-full relative overflow-visible pb-0! before:font-strong">
+<div class="before:font-strong before:[content:counter(p-stepped-list-counter)_'.'] before:text-right before:w-6 before:h-6 before:mr-6 before:block before:absolute before:left-0 pb-6 ml-0 pl-12 list-none relative"><h3 class="max-w-prose not-italic mb-4 text-base font-strong p-0!">Install the Raspberry Pi Imaging Tool</h3><div><div class="flex flex-wrap items-baseline pt-0 border-[medium] border-none border-current pb-0!">
+<a href="https://ubuntu.com/" class="text-link no-underline hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Download the imaging tool for Ubuntu ›</a>
+</div></div></div>
+</li><hr class="border-0 border-t border-edge h-px bg-edge-subtle w-full mt-0 mb-2 relative border-none border-current"><li class="ml-0 [counter-increment:p-stepped-list-counter_1] float-none w-full relative overflow-visible pb-0! before:font-strong">
+<div class="before:font-strong before:[content:counter(p-stepped-list-counter)_'.'] before:text-right before:w-6 before:h-6 before:mr-6 before:block before:absolute before:left-0 pb-6 ml-0 pl-12 list-none relative"><h3 class="max-w-prose not-italic mb-4 text-base font-strong p-0!">Prepare the microSD card</h3><div><div class="bg-icon-caution [background-position-x:1rem] [background-position-y:1.16rem] bg-[length:1rem_auto] bg-no-repeat bg-canvas text-ink mb-6 pt-2 pb-2 pl-12 relative border border-solid border-edge before:-left-0.5! before:bg-caution before:content-[''] before:z-1 before:w-indicator before:h-auto before:absolute before:-top-0.5 before:-bottom-0.5">
+<div class="mt-0 pt-1.5 leading-6 max-w-none mb-2.5 pr-8">
+<h5 class="mb-4 text-base font-strong m-0 p-0">Warning</h5>
+<p class="mb-4 text-base max-w-none m-0 p-0 empty:leading-none">This will completely erase the microSD card.</p>
+</div>
+</div>
+</div><div><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Insert the microSD card into your computer, run the image, and click 'Choose OS'</p></div><div class="pb-6"><div class="block w-full relative bg-surface before:content-[''] before:pb-[56.25%] before:block">
+<img alt="16:9 aspect ratio image" class="block max-w-full object-contain max-h-full absolute top-0 right-0 bottom-0 left-0 m-auto" src="images/vanilla/e24d92fc-raspberry-pi-imager-2024-1344f422489db98a.png">
+</div></div><div><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Next, choose 'Use Custom'.</p></div></div>
+</li><hr class="border-0 border-t border-edge h-px bg-edge-subtle w-full mt-0 mb-2 relative border-none border-current"><li class="ml-0 [counter-increment:p-stepped-list-counter_1] float-none w-full relative overflow-visible pb-0! before:font-strong">
+<div class="before:font-strong before:[content:counter(p-stepped-list-counter)_'.'] before:text-right before:w-6 before:h-6 before:mr-6 before:block before:absolute before:left-0 ml-0 pl-12 list-none relative"><h3 class="max-w-prose not-italic mb-4 text-base font-strong p-0!">Generate Secure Shell (SSH) keys</h3><div><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">The 'Secure Shell' protocol provides access to your Ubuntu Appliance and uses cryptographic keys to authenticate you to the device. You need SSH software  and keys.</p></div><div><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">Run the following command:</p></div><div><pre class="mb-6 overflow-auto bg-code px-4 py-2 font-mono text-ink">ssh-keygen -t rsa</pre>
+</div><div><ol class="mb-6 list-decimal ml-0 pl-0 list-none [counter-reset:p-list-divided-counter_0]"><li class="pt-2 pb-4 pl-8 [counter-increment:p-list-divided-counter_1] inset-shadow-divider relative m-0 [&::marker]:content-none [&::marker]:hidden before:text-ink before:[content:counter(p-stepped-list-counter)_'.'_counter(p-list-divided-counter)_'.'] before:text-right before:inline-block before:w-4 before:absolute before:left-0 first:inset-shadow-none">This starts the key generation process. When you execute this command, the ssh-keygen utility prompts you to indicate where to store the key</li><li class="pt-2 pb-4 pl-8 [counter-increment:p-list-divided-counter_1] inset-shadow-divider relative m-0 [&::marker]:content-none [&::marker]:hidden before:text-ink before:[content:counter(p-stepped-list-counter)_'.'_counter(p-list-divided-counter)_'.'] before:text-right before:inline-block before:w-4 before:absolute before:left-0 first:inset-shadow-none">Press the enter key to accept the default location.<br>The ssh-keygen utility prompts you for a passphrase</li><li class="pt-2 pb-4 pl-8 [counter-increment:p-list-divided-counter_1] inset-shadow-divider relative m-0 [&::marker]:content-none [&::marker]:hidden before:text-ink before:[content:counter(p-stepped-list-counter)_'.'_counter(p-list-divided-counter)_'.'] before:text-right before:inline-block before:w-4 before:absolute before:left-0 first:inset-shadow-none">Type in a passphrase</li></ol></div><div><p class="max-w-prose text-base mb-4 empty:leading-none empty:mb-0 empty:mr-0 empty:ml-0 empty:p-0">You now have a public and private key that you can use to authenticate.</p></div></div>
+</li></ol>
+</div>
+</div>
+</section>
+
+</div>

@@ -1,0 +1,5 @@
+<div class="flex w-full max-w-sm items-center justify-center gap-4">
+<div v-scope="{ level: 50 }" class="w-full max-w-sm">
+  <input type="range" aria-label="Level" class="flex h-5 w-full appearance-none items-center p-0 outline-none disabled:pointer-events-none disabled:opacity-50" min="0" max="100" value="50" v-model="level" :aria-valuenow="level" :style="{ '--slider-value': level + '%' }">
+</div>
+</div>

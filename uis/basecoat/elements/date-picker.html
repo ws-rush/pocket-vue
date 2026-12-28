@@ -1,0 +1,206 @@
+<div class="flex w-full max-w-[212px] items-center justify-center gap-4">
+<div v-scope="BasecoatDatePicker()" @vue:mounted="init" ref="root" class="w-full max-w-[212px]" @keydown="onRootKey($event)" @focusout="onFocusout($event)">
+  <div class="flex w-full flex-col gap-2 *:w-full data-invalid:text-destructive" data-stay-open>
+    <input ref="field" type="date" name="pick" hidden id="pick-value" :value="value" :min="minimum" :max="maximum" :disabled="disabled" />
+    <div class="relative inline-flex">
+      <button ref="trigger" class="inline-flex h-8 w-full shrink-0 items-center justify-between gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-normal whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-expanded:bg-muted aria-expanded:text-foreground data-empty:text-muted-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0" type="button" id="pick-trigger" aria-haspopup="dialog" aria-controls="pick-popup" :aria-expanded="String(open)" :data-empty="value ? null : ''" :disabled="disabled" @click="open ? close(true) : show()" @keydown="onTriggerKey($event)">
+        <span data-date-format="F J, Y">{{ displayDate || 'Pick a date' }}</span>
+        <svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <div id="pick-popup" data-popover role="dialog" aria-label="Pick a date" :aria-hidden="String(!open)" :hidden="!open" v-show="open" class="absolute start-0 top-full z-50 mt-1 flex w-max max-w-[min(90vw,40rem)] min-w-0 flex-col gap-2.5 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-0 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale,translate] duration-100 aria-hidden:invisible aria-hidden:-translate-y-2 aria-hidden:scale-95 aria-hidden:opacity-0 motion-reduce:transition-none">
+        <div class="relative w-fit max-w-full bg-transparent p-2 text-sm text-foreground">
+          <input type="hidden" :value="value" />
+          <div class="relative grid w-49 max-w-full" role="group" aria-label="Calendar, single date selection">
+            <div>
+              <div class="flex h-7 items-center justify-center gap-1 px-7 text-sm font-medium" id="pick-month-heading" aria-live="polite">{{ monthLabel }}</div>
+              <span class="absolute start-0 top-0 grid size-7 place-items-center"><button class="grid size-full place-items-center rounded-md hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:invisible rtl:-scale-x-100" type="button" aria-label="Previous month" :disabled="previousDisabled" @click="moveMonth(-1)">‹</button></span>
+              <span class="absolute end-0 top-0 grid size-7 place-items-center"><button class="grid size-full place-items-center rounded-md hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:invisible rtl:-scale-x-100" type="button" aria-label="Next month" :disabled="nextDisabled" @click="moveMonth(1)">›</button></span>
+            </div>
+            <div class="grid grid-cols-7 content-start" aria-hidden="true">
+              <span v-for="weekday in weekdays" :key="weekday" class="mt-4 grid h-5 min-w-0 place-content-center text-center text-[0.8rem] font-normal text-muted-foreground">{{ weekday }}</span>
+            </div>
+            <div class="isolate grid grid-cols-7 content-start" role="grid" aria-labelledby="pick-month-heading" aria-multiselectable="false">
+              <div v-for="week in weeks" :key="week[0].value" role="row" class="contents">
+                <button v-for="day in week" :key="day.value" :ref="dayRef(day.value)" type="button" class="mt-2 grid h-7 min-w-0 place-content-center rounded-md text-center text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring enabled:cursor-pointer enabled:hover:bg-accent enabled:hover:text-accent-foreground disabled:text-muted-foreground disabled:line-through disabled:opacity-50 aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:enabled:hover:bg-primary aria-selected:enabled:hover:text-primary-foreground aria-[current=date]:bg-muted" :class="{ 'text-muted-foreground': day.outside && value !== day.value }" role="gridcell" :data-date="day.value" :aria-label="day.label" :aria-selected="String(value === day.value)" :aria-current="day.value === today ? 'date' : null" :aria-disabled="String(unavailable(day.value))" :disabled="unavailable(day.value)" :tabindex="focused === day.value && !unavailable(day.value) ? 0 : -1" @focus="focused = day.value" @keydown="onDayKey($event, day.value)" @click="choose(day.value)">{{ day.number }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function BasecoatDatePicker() {
+  function stamp(date) {
+    return String(date.getFullYear()).padStart(4, '0') + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+  }
+  function read(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
+    const date = new Date(value + 'T12:00:00');
+    return !Number.isNaN(date.getTime()) && stamp(date) === value ? date : null;
+  }
+  function monthOf(value) {
+    const date = read(value);
+    date.setDate(1);
+    return stamp(date);
+  }
+  const today = stamp(new Date());
+  return {
+    open: false,
+    value: '',
+    today: today,
+    focused: today,
+    month: monthOf(today),
+    minimum: '',
+    maximum: '',
+    disabled: false,
+    disposed: false,
+    dayButtons: {},
+    weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+    get displayDate() {
+      const date = read(this.value);
+      if (!date) return '';
+      const day = date.getDate();
+      const suffix = day % 100 >= 11 && day % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th');
+      return date.toLocaleDateString('en-US', { month: 'long' }) + ' ' + day + suffix + ', ' + date.getFullYear();
+    },
+    get monthLabel() { return read(this.month).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }); },
+    get weeks() {
+      const month = read(this.month);
+      const first = new Date(month.getFullYear(), month.getMonth(), 1 - month.getDay(), 12);
+      return Array.from({ length: 6 }, (_, row) => Array.from({ length: 7 }, (_, column) => {
+        const date = new Date(first.getFullYear(), first.getMonth(), first.getDate() + row * 7 + column, 12);
+        return {
+          value: stamp(date),
+          number: date.getDate(),
+          label: date.toLocaleDateString('en-US', { dateStyle: 'full' }),
+          outside: date.getMonth() === month.getMonth() ? 0 : date < month ? -1 : 1
+        };
+      }));
+    },
+    get previousDisabled() {
+      const month = read(this.month);
+      month.setDate(0);
+      return this.disabled || !!(this.minimum && stamp(month) < this.minimum);
+    },
+    get nextDisabled() {
+      const month = read(this.month);
+      month.setMonth(month.getMonth() + 1);
+      return this.disabled || !!(this.maximum && stamp(month) > this.maximum);
+    },
+    unavailable(value) {
+      return this.disabled || !!(this.minimum && value < this.minimum) || !!(this.maximum && value > this.maximum);
+    },
+    clamp(value) {
+      if (!read(value)) value = this.today;
+      if (this.minimum && value < this.minimum) value = this.minimum;
+      if (this.maximum && value > this.maximum) value = this.maximum;
+      return value;
+    },
+    dayRef(value) {
+      let button = null;
+      return element => {
+        if (element) {
+          button = element;
+          this.dayButtons[value] = element;
+        } else if (this.dayButtons[value] === button) {
+          delete this.dayButtons[value];
+        }
+      };
+    },
+    focusDate(value) {
+      if (this.disabled) return;
+      this.focused = this.clamp(value);
+      this.month = monthOf(this.focused);
+      const target = this.focused;
+      this.$nextTick(() => {
+        if (!this.disposed && this.open && this.focused === target) this.dayButtons[target]?.focus();
+      });
+    },
+    show() {
+      if (this.disabled || this.open) return;
+      this.open = true;
+      this.focusDate(this.value || this.today);
+    },
+    close(restoreFocus = false) {
+      this.open = false;
+      if (restoreFocus) this.$refs.trigger.focus();
+    },
+    moveMonth(amount) {
+      if (this.disabled || (amount < 0 && this.previousDisabled) || (amount > 0 && this.nextDisabled)) return;
+      const month = read(this.month);
+      const focused = read(this.focused);
+      const last = new Date(month.getFullYear(), month.getMonth() + amount + 1, 0, 12).getDate();
+      this.focusDate(stamp(new Date(month.getFullYear(), month.getMonth() + amount, Math.min(focused.getDate(), last), 12)));
+    },
+    choose(value) {
+      if (!read(value) || this.unavailable(value)) return;
+      this.value = value;
+      this.focused = value;
+      this.month = monthOf(value);
+      const field = this.$refs.field;
+      field.value = value;
+      const Event = field.ownerDocument.defaultView.Event;
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      field.dispatchEvent(new Event('change', { bubbles: true }));
+      this.focusDate(value);
+    },
+    onDayKey(event, value) {
+      if (event.isComposing || this.disabled) return;
+      const date = read(value);
+      const offsets = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -date.getDay(), End: 6 - date.getDay() };
+      if (event.key in offsets) {
+        event.preventDefault();
+        event.stopPropagation();
+        date.setDate(date.getDate() + offsets[event.key]);
+        this.focusDate(stamp(date));
+      } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.moveMonth((event.key === 'PageUp' ? -1 : 1) * (event.shiftKey ? 12 : 1));
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.choose(value);
+      }
+    },
+    onTriggerKey(event) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.show();
+      }
+    },
+    onRootKey(event) {
+      if (event.key === 'Escape' && this.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.close(true);
+      }
+    },
+    onFocusout(event) {
+      if (!this.$refs.root.contains(event.relatedTarget)) this.close();
+    },
+    init() {
+      this.disposed = false;
+      const controller = new AbortController();
+      const root = this.$refs.root;
+      root.ownerDocument.addEventListener('pointerdown', event => {
+        if (this.open && !root.contains(event.target)) this.close();
+      }, { signal: controller.signal });
+      this.$refs.field.form?.addEventListener('reset', event => {
+        this.$nextTick(() => {
+          if (!this.disposed && !event.defaultPrevented) {
+            this.value = '';
+            this.focused = this.clamp(this.today);
+            this.month = monthOf(this.focused);
+            this.close();
+          }
+        });
+      }, { signal: controller.signal });
+      return () => { this.disposed = true; controller.abort(); this.dayButtons = {}; };
+    }
+  };
+}
+</script>
+</div>

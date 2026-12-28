@@ -1,0 +1,154 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/layouts/application/structure.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="application-examples/layouts-application-structure" ref="root" v-scope="VanillaPageApplicationExamplesLayoutsApplicationStructure()" @vue:mounted="init" class="m-0">
+
+
+<div class="grid grid-rows-[min-content_1fr_min-content] grid-cols-app [grid-template-areas:'nav_navbar_navbar'_'nav_main_aside'_'nav_status_status'] w-screen h-dvh overflow-hidden" role="presentation">
+<div class="max-sm:row-start-[navbar] max-sm:col-start-[navbar] max-sm:row-end-[navbar] max-sm:col-end-[navbar] sm:row-start-[nav] sm:col-start-[nav] sm:row-end-[nav] sm:col-end-[nav] sm:invisible sm:w-16 sm:overflow-hidden lg:hidden">
+<div class="bg-canvas text-ink max-w-full min-h-full" data-is-dark="">
+<code class="bg-code px-1 font-mono">l-navigation-bar</code>
+<button class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block float-right! m-0!" type="button" data-js-menu-toggle="">Menu</button>
+</div>
+</div>
+<header class="z-app-nav [@media(width<=460px)]:w-full h-dvh max-lg:fixed top-0 bottom-0 left-0 max-sm:overflow-y-auto lg:overflow-y-auto [transform:translate(0px)] max-sm:shadow-panel max-sm:motion-safe:[transition-property:transform,_box-shadow] motion-safe:duration-normal [&[data-is-collapsed]:focus-within]:transform-none max-sm:[&[data-is-collapsed]:not([data-is-collapsed]:focus-within)]:[transform:translate(-100%)] max-sm:[&[data-is-collapsed]:not([data-is-collapsed]:focus-within)]:shadow-none xs:max-sm:w-auto sm:max-lg:w-16 sm:max-lg:shadow-none sm:max-lg:overflow-hidden sm:max-lg:[&:is([data-is-pinned],:focus-within,:hover)]:w-sidebar sm:max-lg:data-[is-pinned]:static sm:max-lg:[&:is([data-is-pinned],:focus-within,:hover)]:overflow-y-auto sm:max-lg:data-[is-pinned]:row-start-[nav] sm:max-lg:data-[is-pinned]:col-start-[nav] sm:max-lg:data-[is-pinned]:row-end-[nav] sm:max-lg:data-[is-pinned]:col-end-[nav] sm:motion-safe:[transition-property:width,_box-shadow] sm:max-lg:[&:is([data-is-collapsed]:focus-within,:hover:not([data-is-pinned]))]:shadow-panel lg:w-sidebar lg:static lg:shadow-none lg:overflow-x-hidden lg:row-start-[nav] lg:col-start-[nav] lg:row-end-[nav] lg:col-end-[nav] lg:[&[data-is-collapsed]:focus-within]:shadow-panel lg:[&:is([data-is-pinned]:not([data-is-collapsed]:focus-within,:hover),[data-is-collapsed]:not([data-is-collapsed]:focus-within,:hover))]:shadow-none" id="application-examples-layouts-application-structure-navigation-panel" data-l-navigation="" data-is-collapsed="">
+<div class="[@media(width<=460px)]:w-auto h-dvh xs:w-sidebar">
+<div class="bg-canvas text-ink max-w-full min-h-full" data-is-dark="">
+<code class="bg-code px-1 font-mono">l-navigation</code>
+<button class="mb-4 mr-4 inline-block cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 max-sm:hidden! lg:hidden! float-right! m-0! sm:max-lg:inline-block" type="button" data-js-menu-pin="">Pin</button>
+<button class="mb-4 mr-4 inline-block cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 max-sm:inline-block float-right! m-0! sm:hidden!" type="button" data-js-menu-close="">Close</button>
+</div>
+</div>
+</header>
+<main class="row-start-[main] col-start-[main] row-end-[main] col-end-[main] overflow-y-auto">
+<div class="bg-canvas text-ink max-w-full min-h-full">
+<code class="bg-code px-1 font-mono">l-main</code>
+<button class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block float-right! m-0!" type="button" data-js-aside-open="">Open aside panel</button>
+<div class="w-full mx-auto max-w-page px-page-inset">
+<table aria-label="Table with demo content" class="w-full table-fixed border-collapse text-left leading-6 mb-6">
+<thead>
+<tr class="border-b border-edge">
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase mb-3 py-3 pl-2 pr-2"></th>
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase mb-3 py-3 pl-2 pr-2">Demo content</th>
+<th scope="col" class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis text-xs uppercase mb-3 py-3 pl-2 pr-2">Demo content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-t border-edge-subtle first:border-t-0">
+<th class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis pt-2 pb-2 pl-2 pr-2">Demo content</th>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis pt-2 pb-2 pl-2 pr-2">Demo content</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis pt-2 pb-2 pl-2 pr-2">Demo content</td>
+</tr>
+<tr class="border-t border-edge-subtle first:border-t-0">
+<th class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis pt-2 pb-2 pl-2 pr-2">Demo content</th>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis pt-2 pb-2 pl-2 pr-2">Demo content</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis pt-2 pb-2 pl-2 pr-2">Demo content</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<th class="overflow-hidden px-2 py-3 text-left align-top font-medium text-ellipsis pt-2 pb-2 pl-2 pr-2">Demo content</th>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis pt-2 pb-2 pl-2 pr-2">Demo content</td>
+<td class="overflow-hidden px-2 py-2 text-left align-top font-normal text-ellipsis pt-2 pb-2 pl-2 pr-2">Demo content</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+</main>
+<aside class="z-backdrop row-start-[main] col-start-[main] row-end-[main] col-end-[main] [justify-self:right] [@media(width<=460px)]:w-full overflow-y-auto shadow-panel motion-safe:[transition-property:transform,_box-shadow,_visibility] motion-safe:duration-fast max-sm:data-[is-collapsed]:shadow-none data-[is-collapsed]:invisible data-[is-collapsed]:[transform:translate(100%)] xs:w-134 xs:max-w-full xs:data-[is-narrow]:w-87 xs:[&[data-is-wide]:not([data-is-narrow])]:w-320 sm:[&:is([data-is-pinned][data-is-collapsed],[hidden])]:hidden sm:data-[is-pinned]:row-start-[aside] sm:data-[is-pinned]:col-start-[aside] sm:data-[is-pinned]:row-end-[aside] sm:data-[is-pinned]:col-end-[aside] sm:data-[is-pinned]:justify-self-auto sm:data-[is-pinned]:shadow-none sm:data-[is-pinned]:max-w-[50vw] sm:data-[is-pinned]:border-l-1 sm:data-[is-pinned]:border-solid sm:data-[is-pinned]:border-l-edge sm:[&[data-is-collapsed]:not([data-is-pinned])]:shadow-none" id="application-examples-layouts-application-structure-aside-panel" data-l-aside="">
+<div class="bg-canvas text-ink max-w-full min-h-full">
+<code class="bg-code px-1 font-mono">l-aside</code>
+<button class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block float-right! m-0!" type="button" data-js-aside-pin="">Pin</button>
+<button class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block float-right! m-0!" type="button" data-js-aside-close="">Close</button>
+<div>
+<p class="max-w-prose text-base mb-4 empty:leading-none [&:is(:empty,[data-vanilla-example='application-examples/layouts-application-structure'])]:mb-0 [&:is(:empty,[data-vanilla-example='application-examples/layouts-application-structure'])]:mr-0 [&:is(:empty,[data-vanilla-example='application-examples/layouts-application-structure'])]:ml-0 empty:p-0">Panel width: <button aria-controls="application-examples-layouts-application-structure-aside-panel" class="cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block -mt-1.5 mr-4 mb-0.5 ml-0 [&:is([data-vanilla-example='application-examples/layouts-application-structure'],:last-child)]:mr-0 [&:is(p+p>button):not([data-vanilla-example='application-examples/layouts-application-structure'])]:mt-0.5" data-resize-class="is-narrow" type="button" data-js-aside-resize="">narrow</button> <button aria-controls="application-examples-layouts-application-structure-aside-panel" class="cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block -mt-1.5 mr-4 mb-0.5 ml-0 [&:is([data-vanilla-example='application-examples/layouts-application-structure'],:last-child)]:mr-0 [&:is(p+p>button):not([data-vanilla-example='application-examples/layouts-application-structure'])]:mt-0.5" data-resize-class="" type="button" data-js-aside-resize="">default</button> <button aria-controls="application-examples-layouts-application-structure-aside-panel" class="cursor-pointer border-action border-control bg-canvas px-4 py-control-dense text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 inline-block -mt-1.5 mr-4 mb-0.5 ml-0 [&:is([data-vanilla-example='application-examples/layouts-application-structure'],:last-child)]:mr-0 [&:is(p+p>button):not([data-vanilla-example='application-examples/layouts-application-structure'])]:mt-0.5" data-resize-class="is-wide" type="button" data-js-aside-resize="">wide</button></p>
+</div>
+</div>
+</aside>
+<aside class="border-t-1 border-solid border-t-edge z-drawer row-start-[status] col-start-[status] row-end-[status] col-end-[status]">
+<div class="bg-canvas text-ink max-w-full min-h-full">
+<code class="bg-code px-1 font-mono">l-status</code>
+</div>
+</aside>
+</div>
+
+
+</div>
+
+<script>
+function VanillaPageApplicationExamplesLayoutsApplicationStructure() {
+  return {
+    init() {
+      const root = this.$refs.root;
+      const navigation = root.querySelector('[data-l-navigation]');
+      const aside = root.querySelector('[data-l-aside]');
+      const opener = root.querySelector('[data-js-menu-toggle]');
+      const closeMenu = root.querySelector('[data-js-menu-close]');
+      const openAside = root.querySelector('[data-js-aside-open]');
+      const closeAside = root.querySelector('[data-js-aside-close]');
+      const controller = new AbortController();
+      const options = { signal: controller.signal };
+      const media = matchMedia('(min-width: 620px)');
+      const visible = node => node && !node.closest('[hidden], [inert]') && node.getClientRects().length;
+      const focus = node => { if (visible(node)) node.focus(); };
+      const focusables = panel => [...panel.querySelectorAll('a[href], button, input, select, textarea, [tabindex="0"]')].filter(visible);
+      const update = () => {
+        const menuOpen = !navigation.hasAttribute('data-is-collapsed');
+        navigation.inert = !media.matches && !menuOpen;
+        opener?.setAttribute('aria-expanded', String(menuOpen));
+        opener?.setAttribute('aria-controls', navigation.id);
+        const asideIsOpen = aside && !aside.hasAttribute('data-is-collapsed');
+        if (aside) aside.inert = !asideIsOpen;
+        openAside?.setAttribute('aria-expanded', String(!!asideIsOpen));
+        if (aside) openAside?.setAttribute('aria-controls', aside.id);
+      };
+      const close = (panel, trigger) => {
+        panel.setAttribute('data-is-collapsed', '');
+        update();
+        focus(trigger);
+      };
+      root.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        if (button === opener) {
+          navigation.toggleAttribute('data-is-collapsed'); update();
+          if (!navigation.hasAttribute('data-is-collapsed')) focus(closeMenu || focusables(navigation)[0]);
+        } else if (button === closeMenu) close(navigation, opener);
+        else if (button === openAside && aside) {
+          aside.removeAttribute('data-is-collapsed'); update(); focus(closeAside || focusables(aside)[0]);
+        } else if (button === closeAside && aside) close(aside, openAside);
+        else if (button.matches('[data-js-menu-pin]')) {
+          navigation.toggleAttribute('data-is-pinned');
+          button.setAttribute('aria-pressed', String(navigation.hasAttribute('data-is-pinned')));
+          const icon = button.querySelector('i');
+          icon?.toggleAttribute('data-p-icon--close', navigation.hasAttribute('data-is-pinned'));
+          icon?.toggleAttribute('data-p-icon--pin', !navigation.hasAttribute('data-is-pinned'));
+        } else if (button.matches('[data-js-aside-pin]') && aside) {
+          aside.toggleAttribute('data-is-pinned');
+          button.textContent = aside.hasAttribute('data-is-pinned') ? 'Unpin' : 'Pin';
+          button.setAttribute('aria-pressed', String(aside.hasAttribute('data-is-pinned')));
+        } else if (button.matches('[data-js-aside-resize]') && aside) {
+          aside.removeAttribute('data-is-narrow'); aside.removeAttribute('data-is-medium'); aside.removeAttribute('data-is-wide');
+          if (button.dataset.resizeClass) aside.setAttribute('data-' + button.dataset.resizeClass, '');
+        }
+      }, options);
+      root.addEventListener('keydown', event => {
+        const panel = aside?.contains(event.target) && !aside.hasAttribute('data-is-collapsed') ? aside : !media.matches && !navigation.hasAttribute('data-is-collapsed') ? navigation : null;
+        if (!panel) return;
+        if (event.key === 'Escape') { event.preventDefault(); close(panel, panel === aside ? openAside : opener); }
+        if (event.key === 'Tab' && !media.matches) {
+          const nodes = focusables(panel);
+          if (event.shiftKey && event.target === nodes[0]) { event.preventDefault(); focus(nodes.at(-1)); }
+          else if (!event.shiftKey && event.target === nodes.at(-1)) { event.preventDefault(); focus(nodes[0]); }
+        }
+      }, options);
+      media.addEventListener('change', () => {
+        const active = document.activeElement;
+        update();
+        if (navigation.contains(active) && navigation.inert) focus(opener);
+      }, options);
+      update();
+      return () => controller.abort();
+    }
+  };
+}
+</script>

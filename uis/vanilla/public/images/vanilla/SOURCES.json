@@ -1,0 +1,2739 @@
+{
+  "project": "Vanilla Framework",
+  "owner": "Canonical Ltd.",
+  "version": "4.61.0",
+  "revision": "0afdee45c2e14373e9c0df9c3f846148f08f84c9",
+  "notice": "NOTICE.txt",
+  "assets": [
+    {
+      "file": "000a7695-Kernelt-industries-80-1-3-7664eab520222209.jpg",
+      "url": "https://assets.ubuntu.com/v1/000a7695-Kernelt%20industries-80%201-3.jpg",
+      "sha256": "28945aaa4f324c58d811beccf1519026f2b7dbf634ff43d594568d25ad96a0e3",
+      "bytes": 161627,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-height-row-examples/patterns-equal-height-row-4-items-per-column-responsive.html",
+        "elements/equal-height-row-examples/patterns-equal-height-row-4-items-per-column-wrap-responsive.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "0a529437-karlos-9333bb8b0a918081.jpg",
+      "url": "https://assets.ubuntu.com/v1/0a529437-karlos.jpeg",
+      "sha256": "c783a8fa3ea742e0e4d5fbf993f1359d1b20b9f8b422011ff8ec01505e537852",
+      "bytes": 25071,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/media-object-examples/patterns-media-object-media-object-circ-img.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "0a98afcd-screenshot_desktop-9367a54e5e001648.jpg",
+      "url": "https://assets.ubuntu.com/v1/0a98afcd-screenshot_desktop.jpg",
+      "sha256": "46f8e722b60f3284b067ae161d27850d5c18aa0107c3dea1539e673678bb1681",
+      "bytes": 229051,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/card-examples/patterns-card-overlay.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "0b9f0328-aws-logo-ae079e3bc91b7f9f.png",
+      "url": "https://assets.ubuntu.com/v1/0b9f0328-aws-logo.png",
+      "sha256": "9826687fff2f65c03d73ed1aee90606474e80246249c24ab374cb3aee4577b00",
+      "bytes": 5014,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "0de4fcd5-logo-maas-icon-0eeda438b91ff5b1.svg",
+      "url": "https://assets.ubuntu.com/v1/0de4fcd5-logo-maas-icon.svg",
+      "sha256": "75041b29d751bf76b00eebf6e9dade06512e77e14ba1aa2e8390c39fb39aa0f2",
+      "bytes": 2835,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/matrix-examples/patterns-matrix.html",
+        "elements/matrix.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "0f33d832-The-State-of-Robotics-5bfde085636beeb8.jpg",
+      "url": "https://assets.ubuntu.com/v1/0f33d832-The-State-of-Robotics.jpg",
+      "sha256": "03b3625a3adf2e63f047b8c6f98800cb9773a0bbae7f09744b6395e64a0ca2b1",
+      "bytes": 134026,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/card-examples/patterns-card-content-bleed.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "1624c652-Kernelt-industries-80-1-1-517e7185db205895.jpg",
+      "url": "https://assets.ubuntu.com/v1/1624c652-Kernelt%20industries-80%201-1.jpg",
+      "sha256": "5b5fb2ca6d41ca9fe5e6c59d66fee14252059ab032e8585f52a5d72484e89d21",
+      "bytes": 185635,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-height-row-examples/patterns-equal-height-row-4-items-per-column-responsive.html",
+        "elements/equal-height-row-examples/patterns-equal-height-row-4-items-per-column-wrap-responsive.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "183c7231-windows_logo-69024381b85f06d8.svg",
+      "url": "https://assets.ubuntu.com/v1/183c7231-windows_logo.svg",
+      "sha256": "0f6b74d8d8ede1ec0e454b3c6fcdfba65fbe989af9a49ad4ff0c498f4dc3afbb",
+      "bytes": 179,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-height-row-examples/patterns-equal-height-row-default-responsive.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "19c7461a-snapcraft-primary-icon--dark-d8f45d4ac4277c92.svg",
+      "url": "https://assets.ubuntu.com/v1/19c7461a-snapcraft-primary-icon--dark.svg",
+      "sha256": "fe50856288423b9a908a39e18d13bf1408fd0b75d3f160be9d1564194d273f45",
+      "bytes": 1033,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/matrix-examples/patterns-matrix.html",
+        "elements/matrix.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "1abb8716-conjure-up-illustration-f81195bd15f0f53d.svg",
+      "url": "https://assets.ubuntu.com/v1/1abb8716-conjure-up-illustration.svg",
+      "sha256": "4e583312b6b5cc0c09e800a77b98e0b89545e90e57b44cc7b81c8a72de9909f0",
+      "bytes": 13558,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/strip-examples/patterns-strips-image.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "1d2ab6ba-suru-background-8e77b022e0a13f15.png",
+      "url": "https://assets.ubuntu.com/v1/1d2ab6ba-suru-background.png",
+      "sha256": "0e9725e2fae956e8c7aaf2de692c686ee78e99edc25004249adc497881247016",
+      "bytes": 3135,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/strip-examples/patterns-strips-image.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "210f44e4-microsoft-azure-new-logo-11802afdaae305ae.png",
+      "url": "https://assets.ubuntu.com/v1/210f44e4-microsoft-azure-new-logo.png",
+      "sha256": "1204b1383d2c8fa4cb267e827134613b469b94970fd146f52a53acbd8696601d",
+      "bytes": 4784,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-default.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dense.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-lazyloaded.html",
+        "elements/logo-block.html",
+        "elements/logo-section-examples/patterns-logo-section-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-default.html",
+        "elements/logo-section-examples/patterns-logo-section-linked-title.html",
+        "elements/logo-section-examples/patterns-logo-section-minimal.html",
+        "elements/logo-section-examples/patterns-logo-section-no-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description-and-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description.html",
+        "elements/logo-section-examples/patterns-logo-section-padding-variants.html",
+        "elements/logo-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "2217d1c8-Security-6c8498789eecc190.svg",
+      "url": "https://assets.ubuntu.com/v1/2217d1c8-Security.svg",
+      "sha256": "ad6438c63d08e8357e9157ecab5805810c81d5ce84f401fa3fa7248556a15c5a",
+      "bytes": 1272,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/strip-examples/patterns-strips-accent.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "252e2017-logo-ea-b7b5fa9424be6dcd.png",
+      "url": "https://assets.ubuntu.com/v1/252e2017-logo-ea.png",
+      "sha256": "7602a4f6617fe168ae33214096c3c8a8ccdf6632ad676141e5030108d31c2640",
+      "bytes": 4203,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-in-six-column-parent.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "263e7c5d-iot_orange-fb9b232e7f5749ae.svg",
+      "url": "https://assets.ubuntu.com/v1/263e7c5d-iot_orange.svg",
+      "sha256": "ec9105ddf784ec84a68d4fa2516be6961e57122294fc8019e26b61d66320a487",
+      "bytes": 5390,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/empty-state-examples/patterns-empty-state-no-content.html",
+        "elements/tables-examples/patterns-empty-state-no-content.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "2adade55-suru-corner-fan--bottom-0000_light-d22066d7435932a3.jpg",
+      "url": "https://assets.ubuntu.com/v1/2adade55-suru-corner-fan--bottom-0000_light.jpg",
+      "sha256": "a47c1fd4f35e3e5b5c1d08a8530d9350995b039197d3dc4bf48c843fd9ba6eb8",
+      "bytes": 357248,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "2ef3c028-amazon-web-services-logo-994031e7e0931399.png",
+      "url": "https://assets.ubuntu.com/v1/2ef3c028-amazon-web-services-logo.png",
+      "sha256": "6ab4d3af9f6536b10a640a6e3d0503e21822c77fd64fa827bc0a8167e8e28835",
+      "bytes": 9862,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-logo-block.html",
+        "elements/logo-block-examples/patterns-logo-block-default.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dense.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-lazyloaded.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-line-breaks.html",
+        "elements/logo-block.html",
+        "elements/logo-section-examples/patterns-logo-section-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-default.html",
+        "elements/logo-section-examples/patterns-logo-section-linked-title.html",
+        "elements/logo-section-examples/patterns-logo-section-minimal.html",
+        "elements/logo-section-examples/patterns-logo-section-no-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description-and-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description.html",
+        "elements/logo-section-examples/patterns-logo-section-padding-variants.html",
+        "elements/logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "31bd2627-logo-raspberry-pi-1270e3a68a528fd4.svg",
+      "url": "https://assets.ubuntu.com/v1/31bd2627-logo-raspberry-pi.svg",
+      "sha256": "cc60df6005eb1ee5441d9097c8892c991acbda0a1df697aff7644ac22973bb4c",
+      "bytes": 6411,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/card-examples/patterns-card-header.html",
+        "elements/equal-height-row-examples/patterns-equal-height-row-default-responsive.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "3267d9f8-nvidia-logo-533174896afa1288.png",
+      "url": "https://assets.ubuntu.com/v1/3267d9f8-nvidia-logo.png",
+      "sha256": "c67c3ee897399c80883bfe6a5779f0553e81c8041754528928ca1e7c1474ab10",
+      "bytes": 8357,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "33e9a7bd-dell-logo-62bb0a655c538b01.png",
+      "url": "https://assets.ubuntu.com/v1/33e9a7bd-dell-logo.png",
+      "sha256": "92b68e0b23b6078bcffb2d0b90ee61b29cb7fb7b643c07b67443d7812cf67f9a",
+      "bytes": 6466,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "36f1139e-Design-and-Web-Team-Blog-18e33005fbb39d46.jpg",
+      "url": "https://assets.ubuntu.com/v1/36f1139e-Design-and-Web-Team-Blog.jpg",
+      "sha256": "c00b413e6566d17ab350d1b9256b847dbafffc26ddaa18a24d0b26e28d936817",
+      "bytes": 115846,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/card-examples/patterns-card-image.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "38fdfd23-Dell-logo-877bec59dd840389.png",
+      "url": "https://assets.ubuntu.com/v1/38fdfd23-Dell-logo.png",
+      "sha256": "165c1398a3173d3070a18f4307122b1bc3d3c96f66bf5c06040bfcfde362dd4e",
+      "bytes": 8391,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-logo-block.html",
+        "elements/basic-section-examples/patterns-basic-section-mixed-content.html",
+        "elements/basic-section.html",
+        "elements/logo-block-examples/patterns-logo-block-default.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dense.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-lazyloaded.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-line-breaks.html",
+        "elements/logo-block.html",
+        "elements/logo-section-examples/patterns-logo-section-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-default.html",
+        "elements/logo-section-examples/patterns-logo-section-linked-title.html",
+        "elements/logo-section-examples/patterns-logo-section-minimal.html",
+        "elements/logo-section-examples/patterns-logo-section-no-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description-and-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description.html",
+        "elements/logo-section-examples/patterns-logo-section-padding-variants.html",
+        "elements/logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50-basic-section-single.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "3dee82a5-landscape-logo_smaller-ec71d3a5b66f7a8f.svg",
+      "url": "https://assets.ubuntu.com/v1/3dee82a5-landscape-logo_smaller.svg",
+      "sha256": "4b088404324d0e318238af748a2c72f3c0a72fcc215271f7e54ac2d104e193b5",
+      "bytes": 1150,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/matrix-examples/patterns-matrix.html",
+        "elements/matrix.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "425efe3a-lxd-3fbc79a99983ddb0.svg",
+      "url": "https://assets.ubuntu.com/v1/425efe3a-lxd.svg",
+      "sha256": "737e25e1499f8ae863e9785513f9a709adbddbacfdf25bf74a5bd7b3862ca21c",
+      "bytes": 1221,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/heading-icon-examples/patterns-heading-icon-heading-icon-small.html",
+        "elements/heading-icon-examples/patterns-heading-icon-heading-icon-stacked.html",
+        "elements/heading-icon-examples/patterns-heading-icon-heading-icon.html",
+        "elements/heading-icon.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "44095efb-photo-1580536793208-117fdb20ffc1--1--06b591192471480b.jpg",
+      "url": "https://assets.ubuntu.com/v1/44095efb-photo-1580536793208-117fdb20ffc1%20(1).jpeg",
+      "sha256": "3b4a0b790567ff47ad286f7235aea4c029b7c7c1768a0a9835dfae12377a0421",
+      "bytes": 2487401,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/images-examples/patterns-image-container-cover-explicit-aspect-ratio.html",
+        "elements/images-examples/patterns-image-container-cover-explicit-height.html",
+        "elements/images-examples/patterns-image-container-cover-intrinsic-aspect-ratio.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright 2000 Adobe Systems Incorporated"
+      ]
+    },
+    {
+      "file": "4c6fb640-logo-verizon-7ae626cda68fc85a.png",
+      "url": "https://assets.ubuntu.com/v1/4c6fb640-logo-verizon.png",
+      "sha256": "1bc947eca56a838f0ec17ef625b31079dbebf1c875dfb3a9bdcdbde1f33aef56",
+      "bytes": 5241,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-in-six-column-parent.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "505636a6-0000_suru-main-25x75-light-8a365f14da576e70.png",
+      "url": "https://assets.ubuntu.com/v1/505636a6-0000_suru-main-25x75-light.png",
+      "sha256": "ee7ab47a30f46fc3433f51253847b6e1d77158a07076c56212a573cb07fc5eee",
+      "bytes": 243820,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "560da749-arm-logo-6dc296fe25fd9e0b.png",
+      "url": "https://assets.ubuntu.com/v1/560da749-arm-logo.png",
+      "sha256": "ac2dc056ff8558ccc9a61b85e7793ee0f862d44b411fe9d9a80704f09b7826bc",
+      "bytes": 2495,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "584903f3-iot-drone-52d040f8f6cc040d.png",
+      "url": "https://assets.ubuntu.com/v1/584903f3-iot-drone.png",
+      "sha256": "bf56d138100516dc9327da7d534490e982dee60302678fce764f8334d55b547d",
+      "bytes": 78577,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/images-examples/patterns-image-bordered.html",
+        "elements/images-examples/patterns-image-caption.html",
+        "elements/images-examples/patterns-image-shadowed.html",
+        "elements/images-examples/patterns-image-spacing.html",
+        "elements/images.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "59392278-hp-logo-b6477aee1f0fe32b.png",
+      "url": "https://assets.ubuntu.com/v1/59392278-hp-logo.png",
+      "sha256": "e419e9d45900ae93f877be1e37bd12d9b2517b43688a964f00420ec980611cb8",
+      "bytes": 5475,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "5afa90c1-google-cloud-logo-b8ce5429a9ab82cd.png",
+      "url": "https://assets.ubuntu.com/v1/5afa90c1-google-cloud-logo.png",
+      "sha256": "580513bef3bea4629b954e4b92f8a10ae5ad84630ecab5082acdce323595f867",
+      "bytes": 12308,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "5d9f8cd3-suru-pyramid-top-right-corner_0000_light-84471a162ef22edd.jpg",
+      "url": "https://assets.ubuntu.com/v1/5d9f8cd3-suru-pyramid-top-right-corner_0000_light.jpg",
+      "sha256": "32fa070156463bb63eb4c0f88519ed3e80c21fe73bf79835e967adbf7bf06bc4",
+      "bytes": 63493,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "5e3456e3-hadoop-b975e8310f1458f5.svg",
+      "url": "https://assets.ubuntu.com/v1/5e3456e3-hadoop.svg",
+      "sha256": "6c81d3191f71b1c2dbb3880f6f3e39cc74f3504d4a62c73d499b46cd23abf9df",
+      "bytes": 37320,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/modal-examples/patterns-modal-default.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "60d9b81e-picto-canonical-5e434d11c3c961ce.svg",
+      "url": "https://assets.ubuntu.com/v1/60d9b81e-picto-canonical.svg",
+      "sha256": "a9de7b823e9dae316d518788e1bc0c82eca0a1861fd90b9c5912289c6293da0c",
+      "bytes": 591,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/matrix-examples/patterns-matrix.html",
+        "elements/matrix.html",
+        "elements/media-object-examples/patterns-media-object-media-object.html",
+        "elements/media-object.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "6d382a53-image-juju-256-de489822687a54b6.svg",
+      "url": "https://assets.ubuntu.com/v1/6d382a53-image-juju-256.svg",
+      "sha256": "05138fe383e6985ffc5a21c3b19953f103467514f6643391fc5e39324187b3e1",
+      "bytes": 3159,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/matrix-examples/patterns-matrix.html",
+        "elements/matrix.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "70c2bbcd-0002_suru-main-50x50-dark-a05e365727b69e09.png",
+      "url": "https://assets.ubuntu.com/v1/70c2bbcd-0002_suru-main-50x50-dark.png",
+      "sha256": "85c0c67f4edb14a742a9b7e8c6fed8fede2bf900ce24c205df0b9880617b824f",
+      "bytes": 192688,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "725af649-suru-corner-fan--bottom-0001_dark-5730483ef5b64f89.jpg",
+      "url": "https://assets.ubuntu.com/v1/725af649-suru-corner-fan--bottom-0001_dark.jpg",
+      "sha256": "efcbac81aaebbb04e89614b6d53c329ed4d2e87addac5f4a0dd88f8d50fa048f",
+      "bytes": 354861,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "74705d48-amd-logo-4d32e2bec3b1a3b4.png",
+      "url": "https://assets.ubuntu.com/v1/74705d48-amd-logo.png",
+      "sha256": "6b7ce0fa81c0eb43cdee75514872887e2867ec8eb8c4b4fe102286319bde289a",
+      "bytes": 3804,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "77ee3313-lenovo-logo-be893c2c01a98ab8.png",
+      "url": "https://assets.ubuntu.com/v1/77ee3313-lenovo-logo.png",
+      "sha256": "138fdaa4a51013f3f13f31fc4c258fef8c2508496e09184fc43c6788542929c6",
+      "bytes": 4666,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "7ccd4f39-0003_suru-main-25x75-dark-3384b4e36b1b044b.png",
+      "url": "https://assets.ubuntu.com/v1/7ccd4f39-0003_suru-main-25x75-dark.png",
+      "sha256": "8385b21b3096849e258f6e69328a6b277a31ab022069b43e1b4cd14d04e8e0bb",
+      "bytes": 186532,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "808a4e5b-iot-1bcc30860d381a1f.png",
+      "url": "https://assets.ubuntu.com/v1/808a4e5b-iot.png?h=300",
+      "sha256": "7bf73bc00c3423834cd2e7325cfa271d2e762ceb3abf37339b33758cfa18a91b",
+      "bytes": 134042,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/strip-examples/patterns-strips-deep.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "80cd67d3-mysql-c51fab5210340e6e.svg",
+      "url": "https://assets.ubuntu.com/v1/80cd67d3-mysql.svg",
+      "sha256": "1b566b073ec7680fe95f13c552dbdcf96f454e9a1ea35a6f95c9b8475b8b1e43",
+      "bytes": 5924,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/media-object-examples/patterns-media-object-media-object-large.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "82818827-CoF_white-fdc5c6fc8429b9d6.svg",
+      "url": "https://assets.ubuntu.com/v1/82818827-CoF_white.svg",
+      "sha256": "cd2ccc7b80b63c763630b7f7c1a91aaa03f1be434a36f697e967c30f7e73e8f5",
+      "bytes": 861,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/documentation-examples/layouts-docs.html",
+        "elements/documentation.html",
+        "elements/links-examples/patterns-links-links-skip.html",
+        "elements/navigation-examples/patterns-navigation-default.html",
+        "elements/navigation-examples/patterns-navigation-dropdown-dark.html",
+        "elements/navigation-examples/patterns-navigation-dropdown-full-width.html",
+        "elements/navigation-examples/patterns-navigation-reduced.html",
+        "elements/navigation-examples/patterns-navigation-search-dark.html",
+        "elements/navigation-examples/patterns-navigation-sliding-search.html",
+        "elements/navigation.html",
+        "elements/search-box-examples/patterns-navigation-search.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "86ed5771-suru-pyramid-top-corner_0001_dark-3c16ebd49945eacf.jpg",
+      "url": "https://assets.ubuntu.com/v1/86ed5771-suru-pyramid-top-corner_0001_dark.jpg",
+      "sha256": "7577c80ef189f45210f37c068446799a1faf6db3c93a2f4e8779b6a5b497764f",
+      "bytes": 59720,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "8846d6a5-suru-pyramid-top-corner_0000_light-3a36ef2a421ed6ac.jpg",
+      "url": "https://assets.ubuntu.com/v1/8846d6a5-suru-pyramid-top-corner_0000_light.jpg",
+      "sha256": "3dd492142ae52fe16f138be1dec9b8c84a143cad58bc489b78f1051ffef1d58a",
+      "bytes": 63436,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "9b4c074f-Kernelt-industries-80-short-45963c6e262fbb96.png",
+      "url": "https://assets.ubuntu.com/v1/9b4c074f-Kernelt%20industries-80-short.png",
+      "sha256": "5fef71500c4818f073b58537d3d382c84e4dd4409d4c490c59b649f40a4cef4a",
+      "bytes": 85590,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-media-variants.html",
+        "elements/basic-section-examples/patterns-basic-section-mixed-content.html",
+        "elements/basic-section.html",
+        "elements/hero-examples/patterns-hero-image-block.html",
+        "elements/images-examples/patterns-image-container-aspect-ratio-16-9.html",
+        "elements/images-examples/patterns-image-container-highlighted.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50-basic-section-single.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "9b68976e-Aubergine_suru_background_2-d413cc94356ef1eb.png",
+      "url": "https://assets.ubuntu.com/v1/9b68976e-Aubergine_suru_background_2.png",
+      "sha256": "af97862edf387fa3f4a88dfaddaff705411791bf5824e3c877a2ef0c2a1f78aa",
+      "bytes": 4440,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/strip-examples/patterns-strips-image.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "9c0bee5c-suru-triangle-from-left-edge--_0001_dark-6d131a296b6fff6d.jpg",
+      "url": "https://assets.ubuntu.com/v1/9c0bee5c-suru-triangle-from-left-edge--_0001_dark.jpg",
+      "sha256": "6088975d7c1a0a46163a150dd6c96358628b619dcb2025a59317935148a057e1",
+      "bytes": 51957,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "9c74eb2d-logo-canonical-white-0f9128eadca8d34b.svg",
+      "url": "https://assets.ubuntu.com/v1/9c74eb2d-logo-canonical-white.svg",
+      "sha256": "5b50f9db3d5ceeff74146d553bbbc216e9f6f1fe29e85b9967c1e532da1ff653",
+      "bytes": 5921,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/strip-examples/patterns-strips-image.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "9e25feb2-suru-triangle-from-left-edge--_0000_light-97dd998d712ba22c.jpg",
+      "url": "https://assets.ubuntu.com/v1/9e25feb2-suru-triangle-from-left-edge--_0000_light.jpg",
+      "sha256": "f63c930b2b477557a7877d4b4e368d37bd3d52f66ceb8f39b84bb1e4dfa3c19b",
+      "bytes": 53549,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "9f740811-suru-pyramid-top-right-corner_0001_dark-b38c1e094c46c238.jpg",
+      "url": "https://assets.ubuntu.com/v1/9f740811-suru-pyramid-top-right-corner_0001_dark.jpg",
+      "sha256": "ec26e46d649e89c0ed5803858ee614bd2da11ad2999f859f95ba6224b8e1825f",
+      "bytes": 59679,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "a554a818-google-cloud-logo-735ea567765316de.png",
+      "url": "https://assets.ubuntu.com/v1/a554a818-google-cloud-logo.png",
+      "sha256": "8c4e0da2920954301e592b07bf61437e125b574eb4cec025071109743d4e2ac8",
+      "bytes": 10017,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-logo-block.html",
+        "elements/logo-block-examples/patterns-logo-block-default.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dense.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-lazyloaded.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-line-breaks.html",
+        "elements/logo-block.html",
+        "elements/logo-section-examples/patterns-logo-section-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-default.html",
+        "elements/logo-section-examples/patterns-logo-section-linked-title.html",
+        "elements/logo-section-examples/patterns-logo-section-minimal.html",
+        "elements/logo-section-examples/patterns-logo-section-no-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description-and-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description.html",
+        "elements/logo-section-examples/patterns-logo-section-padding-variants.html",
+        "elements/logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "a7916513-picto-openstack-c2081b03f8eb89f9.svg",
+      "url": "https://assets.ubuntu.com/v1/a7916513-picto-openstack.svg",
+      "sha256": "c0119755163f8814c746d3e63a0e575cf81fe512a9807512ffcea130f5e29914",
+      "bytes": 749,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/matrix-examples/patterns-matrix.html",
+        "elements/matrix.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "ab9074df-logo-tele2-cf24cd6ce5dbae14.png",
+      "url": "https://assets.ubuntu.com/v1/ab9074df-logo-tele2.png",
+      "sha256": "b539ed7732ac27682c6a881c2fa52fbe482bc301465cf661feed2cbabb2b18c3",
+      "bytes": 2712,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-in-six-column-parent.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "add4119e-logo-sandia-c965f39060f03347.png",
+      "url": "https://assets.ubuntu.com/v1/add4119e-logo-sandia.png",
+      "sha256": "807525fade8309cf502f4161999f09c521c6cdb0599de681c32c262610cff2a7",
+      "bytes": 11610,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-in-six-column-parent.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "afb5991e-logo-ubisoft-72d3e2b8e81d0871.png",
+      "url": "https://assets.ubuntu.com/v1/afb5991e-logo-ubisoft.png",
+      "sha256": "ca08b55b0ee0d7ecede04d2da4785a592771138c885fa736d2bc249f86c00e62",
+      "bytes": 5863,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-in-six-column-parent.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "b3e692f4-oracle-new-logo-8a3fc5524df5a825.png",
+      "url": "https://assets.ubuntu.com/v1/b3e692f4-oracle-new-logo.png",
+      "sha256": "645aeb8ea75a3908e0d6950b1ee3b40a59f871f0f8aa7556939f129c3c3c01ae",
+      "bytes": 4168,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-logo-block.html",
+        "elements/logo-block-examples/patterns-logo-block-default.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dense.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-lazyloaded.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-line-breaks.html",
+        "elements/logo-block.html",
+        "elements/logo-section-examples/patterns-logo-section-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-default.html",
+        "elements/logo-section-examples/patterns-logo-section-linked-title.html",
+        "elements/logo-section-examples/patterns-logo-section-minimal.html",
+        "elements/logo-section-examples/patterns-logo-section-no-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description-and-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description.html",
+        "elements/logo-section-examples/patterns-logo-section-padding-variants.html",
+        "elements/logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "b81a45e4-kubernetes-c28fa471f319a5ba.svg",
+      "url": "https://assets.ubuntu.com/v1/b81a45e4-kubernetes.svg",
+      "sha256": "1ea6711be9316803171b096baeae2c6b790d41cb23a1e71da49b0a27537fe18d",
+      "bytes": 8539,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/matrix-examples/patterns-matrix.html",
+        "elements/matrix.html",
+        "elements/modal-examples/patterns-modal-default.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "bb183d2b-Group-3359-44b7d4abc10f37ae.png",
+      "url": "https://assets.ubuntu.com/v1/bb183d2b-Group%203359.png",
+      "sha256": "4155aa2f72c451cd899176b9822334f6fa59dc05f79f9f381ea6c17887c7ecd1",
+      "bytes": 6361,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "c4176cd9-Kernelt-industries-80-1-e3cc5787b9cb7156.jpg",
+      "url": "https://assets.ubuntu.com/v1/c4176cd9-Kernelt%20industries-80%201.jpg",
+      "sha256": "409d6cedabeef4782cc1c87d743fbc444f45cd675514aec8992cf10a3ed6bd3a",
+      "bytes": 175209,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-height-row-examples/patterns-equal-height-row-4-items-per-column-responsive.html",
+        "elements/equal-height-row-examples/patterns-equal-height-row-4-items-per-column-wrap-responsive.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "c4f35e06-products-hero-ubuntu-bdeefa875d94708b.svg",
+      "url": "https://assets.ubuntu.com/v1/c4f35e06-products-hero-ubuntu.svg",
+      "sha256": "66aaae3c8d9e965bc5064a1209bf88121817dd891ca4c8532fc3ac819b350b1b",
+      "bytes": 2197,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/matrix-examples/patterns-matrix.html",
+        "elements/matrix.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "c7881d6c-spiculelogo-spacingx2-01-9c923ddf352a1a92.svg",
+      "url": "https://assets.ubuntu.com/v1/c7881d6c-spiculelogo-spacingx2-01.svg",
+      "sha256": "56abaa81eea3fa6e95b7a41c1061fdd0f70fdea7c788f83126fb653ba25a0f4c",
+      "bytes": 43484,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/pull-quote-examples/patterns-pull-quotes-default-image.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "cb7ef8ac-ibm-cloud-logo-2c3435d3d782799a.png",
+      "url": "https://assets.ubuntu.com/v1/cb7ef8ac-ibm-cloud-logo.png",
+      "sha256": "1f731cb9f86601f96c6d500959c26e409f844835ce464b47590cd016d37fedbb",
+      "bytes": 6577,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-logo-block.html",
+        "elements/logo-block-examples/patterns-logo-block-default.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dense.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-lazyloaded.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-line-breaks.html",
+        "elements/logo-block.html",
+        "elements/logo-section-examples/patterns-logo-section-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-default.html",
+        "elements/logo-section-examples/patterns-logo-section-linked-title.html",
+        "elements/logo-section-examples/patterns-logo-section-minimal.html",
+        "elements/logo-section-examples/patterns-logo-section-no-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description-and-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description.html",
+        "elements/logo-section-examples/patterns-logo-section-padding-variants.html",
+        "elements/logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "cd5f636a-hp-logo-f84aed51106b76a9.png",
+      "url": "https://assets.ubuntu.com/v1/cd5f636a-hp-logo.png",
+      "sha256": "bcf932af976a7316e4888a8e02109b121f38690b8ea329273d07b763fecb1fa2",
+      "bytes": 3578,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-logo-block.html",
+        "elements/basic-section-examples/patterns-basic-section-mixed-content.html",
+        "elements/basic-section.html",
+        "elements/logo-block-examples/patterns-logo-block-default.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dense.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-lazyloaded.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-line-breaks.html",
+        "elements/logo-block.html",
+        "elements/logo-section-examples/patterns-logo-section-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-default.html",
+        "elements/logo-section-examples/patterns-logo-section-linked-title.html",
+        "elements/logo-section-examples/patterns-logo-section-minimal.html",
+        "elements/logo-section-examples/patterns-logo-section-no-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description-and-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description.html",
+        "elements/logo-section-examples/patterns-logo-section-padding-variants.html",
+        "elements/logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50-basic-section-single.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-logos-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "ded0bdb7-LXD-logo-2x-8d67e49f6ae70d3f.png",
+      "url": "https://assets.ubuntu.com/v1/ded0bdb7-LXD%20logo@2x.png",
+      "sha256": "f8e5e42461f3011f8cb24112deccf78ac23dad3eb54316372a25ee258f85f681",
+      "bytes": 52746,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-height-row-examples/patterns-equal-height-row-default-responsive.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "e66e280b-0001_suru-main-50x50-light-833bab47702ccaa9.png",
+      "url": "https://assets.ubuntu.com/v1/e66e280b-0001_suru-main-50x50-light.png",
+      "sha256": "beaa4fc07068f9bd1497c9ec70aeb0b8b2ff0cd027d93ea10639b65d175be635",
+      "bytes": 247821,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "e7dd8cc4-logo-at-t-59b72ddcc4ab253c.png",
+      "url": "https://assets.ubuntu.com/v1/e7dd8cc4-logo-at%26t.png",
+      "sha256": "0610c32ce08382aa7564e2896b7572bb260aca5453002638524ac5d1ee5e194c",
+      "bytes": 9371,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-in-six-column-parent.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "eb9824bf-Kernelt-industries-80-1-2-e0fadc54e71bfc09.jpg",
+      "url": "https://assets.ubuntu.com/v1/eb9824bf-Kernelt%20industries-80%201-2.jpg",
+      "sha256": "38f975b5686990603cabb9fdb07ee1aef75ab0bd5312752ba1ab4c544069c583",
+      "bytes": 179009,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-height-row-examples/patterns-equal-height-row-4-items-per-column-responsive.html",
+        "elements/equal-height-row-examples/patterns-equal-height-row-4-items-per-column-wrap-responsive.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "ed94a429-0000_suru-corner-fan--top-right-light-f97bc8b485f61e3e.jpg",
+      "url": "https://assets.ubuntu.com/v1/ed94a429-0000_suru-corner-fan--top-right-light.jpg",
+      "sha256": "01f4348dc324ba6a8154b410358a3ae445c10bf93f5edccbc6b5214e95f0fb03",
+      "bytes": 77888,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "ede1a596-Multipass-logo-0984d88afb20a510.svg",
+      "url": "https://assets.ubuntu.com/v1/ede1a596-Multipass%20logo.svg",
+      "sha256": "0eb31e4a563e48e47edf473381b8c9658ba05c1eb6abaa195200c02d4242d264",
+      "bytes": 7673,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-height-row-examples/patterns-equal-height-row-default-responsive.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "eedd1cbe-intel-new-logo-ec8655933e9118f2.png",
+      "url": "https://assets.ubuntu.com/v1/eedd1cbe-intel-new-logo.png",
+      "sha256": "4c027dfe84f294c4d14f05d575b00bd6bd6ed18b768670d6f39a0f58815e98ee",
+      "bytes": 2940,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dark.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "f74cb1d3-streaming-data-5a72695ff6f058d3.png",
+      "url": "https://assets.ubuntu.com/v1/f74cb1d3-streaming%20data.png",
+      "sha256": "5540ae92e1b94af6686e786417efc9f963a2abdda221c60cf0b9c80f1901ccda",
+      "bytes": 295842,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/images-examples/patterns-image-container-aspect-ratio-responsive.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata."
+    },
+    {
+      "file": "f90702cd-lenovo-logo-cb188791224dccc9.png",
+      "url": "https://assets.ubuntu.com/v1/f90702cd-lenovo-logo.png",
+      "sha256": "25a47124e51de0b4ae485f66e40cd4ca8ce16710003a1eecf91a0b59e05d3706",
+      "bytes": 3239,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-logo-block.html",
+        "elements/basic-section-examples/patterns-basic-section-mixed-content.html",
+        "elements/basic-section.html",
+        "elements/logo-block-examples/patterns-logo-block-default.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-dense.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-lazyloaded.html",
+        "elements/logo-block-examples/patterns-logo-block-logo-block-line-breaks.html",
+        "elements/logo-block.html",
+        "elements/logo-section-examples/patterns-logo-section-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-default.html",
+        "elements/logo-section-examples/patterns-logo-section-linked-title.html",
+        "elements/logo-section-examples/patterns-logo-section-minimal.html",
+        "elements/logo-section-examples/patterns-logo-section-no-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description-and-cta-block.html",
+        "elements/logo-section-examples/patterns-logo-section-no-description.html",
+        "elements/logo-section-examples/patterns-logo-section-padding-variants.html",
+        "elements/logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50-basic-section-single.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-logos-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "fd6ef995-0001_suru-corner-fan--top-right-dark-4660cffce66032b5.jpg",
+      "url": "https://assets.ubuntu.com/v1/fd6ef995-0001_suru-corner-fan--top-right-dark.jpg",
+      "sha256": "3c0401893833b482a31fd686d5f2ccded93bf2dbb4cb8972f10d42e71e2917ce",
+      "bytes": 76509,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "public/vanilla-4.61.0.min.css"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration or CSS artwork. See the pinned Vanilla contribution notice and retained embedded metadata.",
+      "embeddedNotices": [
+        "Copyright (c) 1998 Hewlett-Packard Company"
+      ]
+    },
+    {
+      "file": "fffc8205-lxd-logo_smaller-60f7329c44bc154f.svg",
+      "url": "https://assets.ubuntu.com/v1/fffc8205-lxd-logo_smaller.svg",
+      "sha256": "0cd70bd733b53012935abc995c63f2d9dc5b0a4e5a91a670db1d66275e85c416",
+      "bytes": 1023,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/matrix-examples/patterns-matrix.html",
+        "elements/matrix.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "6d588a1f-RigadoFullColorVert-800px-509d8dc25c537080.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_113,h_71/https://assets.ubuntu.com/v1/6d588a1f-RigadoFullColorVert-800px.png",
+      "sha256": "f4cc707fa02a42f8d25ceba1e8add0c1b5feca6a84d59cfbdf1c03a7658fd4f7",
+      "bytes": 1391,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "156ddbf8-rexroth_logo-f9c344f68dcdc015.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_131,h_53/https://assets.ubuntu.com/v1/156ddbf8-rexroth_logo.svg",
+      "sha256": "ed4a87e9e8c3713b06833b0a903c5b6d6f206aea4dc5c49c6fe929c0f6e30f94",
+      "bytes": 1811,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "1ccd490e-equinix-white-space-887b2e1e72beb5bb.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_144,h_144/https://assets.ubuntu.com/v1/1ccd490e-equinix-white-space.svg",
+      "sha256": "8762be5ffdfb27e51c5ce0c896f4024443bb78f796a90ead9521cd770216ae40",
+      "bytes": 1045,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "093f3200-aws-logo-white-spae-57a8e3f24660ba06.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_145,h_145/https://assets.ubuntu.com/v1/093f3200-aws-logo-white-spae.svg",
+      "sha256": "373d833bfa210e4a8fc791ee3dcd4c7b4af78f4a79ffda8b6e1b6352750f9710",
+      "bytes": 961,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "538fe31a-MS-Azure-white-space-3cb41653d5bacd93.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_146,h_144/https://assets.ubuntu.com/v1/538fe31a-MS+Azure-white-space.svg",
+      "sha256": "22e0eb9aecf0b064418fcfff349d91f8713ba61de1333a1b13c08aedfcaf27ca",
+      "bytes": 1118,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "57e46e3b-google-logo-981ec6afde998166.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_146,h_144/https://assets.ubuntu.com/v1/57e46e3b-google-logo.svg",
+      "sha256": "2cefefcb9654b561c0327a7a78783ba9161cfffcf61ba1aca60f6cbea90d1403",
+      "bytes": 1195,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "c5ee407e-cyberdyne-d7b410fb4895a95a.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_158,h_99/https://assets.ubuntu.com/v1/c5ee407e-cyberdyne.png",
+      "sha256": "a9c52e2cc3a1ab9eb2022d7000e66da71e405a559a77b18c35e3fc47a7def132",
+      "bytes": 2119,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "5c2662f7-dellemc-448dc77b3daf9511.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_162,h_29/https://assets.ubuntu.com/v1/5c2662f7-dellemc.png",
+      "sha256": "ec72bb0092f8e927a880b27d9216f7299166cfda861220aae14c7becef77e38b",
+      "bytes": 1110,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "84d82478-domotz-af06b56eb1a147bc.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_162,h_36/https://assets.ubuntu.com/v1/84d82478-domotz.svg",
+      "sha256": "fd7ba79f4a41ab693d7ad175ba5c21de4fa02241509c9a8d58ee6e52fa2b9be0",
+      "bytes": 982,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "5651e32d-lime-457e91a75dc0a8d0.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_162,h_69/https://assets.ubuntu.com/v1/5651e32d-lime.png",
+      "sha256": "9b602c2143bce7fbf01b514037aed8edf4d25568783fea425e32afdefd0f8605",
+      "bytes": 2292,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "6d588a1f-RigadoFullColorVert-800px-e38c624af8fddab7.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_226,h_142/https://assets.ubuntu.com/v1/6d588a1f-RigadoFullColorVert-800px.png",
+      "sha256": "6e56a9970fcfb5efe8c06fbfc317f312f6616e6e0033425d41adb91d6cdd89de",
+      "bytes": 2592,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "156ddbf8-rexroth_logo-d53ca99d1ddd7178.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_262,h_106/https://assets.ubuntu.com/v1/156ddbf8-rexroth_logo.svg",
+      "sha256": "da344a925d28ba57f26e0f18e568e51f6daaa5a01ffa027667638f537eee883f",
+      "bytes": 3403,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "1ccd490e-equinix-white-space-09bc0865bebf5516.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_288,h_288/https://assets.ubuntu.com/v1/1ccd490e-equinix-white-space.svg",
+      "sha256": "90409cedf70cabb29854f94043f66903a72b8de207ccc15b894cd8b7721c2f91",
+      "bytes": 1950,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "093f3200-aws-logo-white-spae-438013e9c0cc3074.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_290,h_290/https://assets.ubuntu.com/v1/093f3200-aws-logo-white-spae.svg",
+      "sha256": "fe54d6d42601b604ed2476233dd83f845f7dffc02fb88a00168e08290db48e9c",
+      "bytes": 1758,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "538fe31a-MS-Azure-white-space-8d0da085fa59711a.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_292,h_288/https://assets.ubuntu.com/v1/538fe31a-MS+Azure-white-space.svg",
+      "sha256": "c10ca4f645af4677a7c4d547ae9afa3508faa10da55db26c4adba4b3a786f6bb",
+      "bytes": 2108,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "57e46e3b-google-logo-850ec5afeca44952.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_292,h_288/https://assets.ubuntu.com/v1/57e46e3b-google-logo.svg",
+      "sha256": "0f7df6a3f04dbb3f025fa5dff6a7ca9888f4dd420e44be49cd0dc41a0bfe3523",
+      "bytes": 2179,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "c5ee407e-cyberdyne-f1c33ae1caf3f11a.jpg",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_316,h_198/https://assets.ubuntu.com/v1/c5ee407e-cyberdyne.png",
+      "sha256": "16d103d699c858f4b6e2a3c4bbe471883352ddef85c3744bcc65a767758e78be",
+      "bytes": 4386,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "5651e32d-lime-373d7cfd15c05338.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_324,h_138/https://assets.ubuntu.com/v1/5651e32d-lime.png",
+      "sha256": "7fc29cbb3b1dab9a8e84861533e5fae9d339fa3e23c21ee367e1734d0eb51827",
+      "bytes": 5354,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "5c2662f7-dellemc-dfd9b9051416a30c.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_324,h_58/https://assets.ubuntu.com/v1/5c2662f7-dellemc.png",
+      "sha256": "7a2ff1435912b2f2fa4a0108741521ddea396a8441895d37336e016cd8ea2f79",
+      "bytes": 1977,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "84d82478-domotz-580ac5d9afce2b45.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_324,h_72/https://assets.ubuntu.com/v1/84d82478-domotz.svg",
+      "sha256": "723c8f07d4fd20ecea9c4bf3a1e4e17eeac24e90e8d9fe38314ef5db5b7bbc0a",
+      "bytes": 1966,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "debf01e1-Oracle-Cloud-Logo-350-3a67fd7b763d1dcf.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_350,h_165/https://assets.ubuntu.com/v1/debf01e1-Oracle-Cloud-Logo-350.png",
+      "sha256": "9ede3fda767e86b5a102dda552a77c2fca1192b64439474eead6321a8223813a",
+      "bytes": 4523,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "debf01e1-Oracle-Cloud-Logo-350-229aabb26653c5cf.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_700,h_330/https://assets.ubuntu.com/v1/debf01e1-Oracle-Cloud-Logo-350.png",
+      "sha256": "d27c9a292b308cc78ae6247f995f6c986023294c56c88006cda5fe101ca06a95",
+      "bytes": 13654,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/logo-block-examples/patterns-logo-block-logo-block-fallback.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "f1464d22-vanilla_favicon_48px-f352dbf337d91ff3.png",
+      "url": "https://assets.ubuntu.com/v1/f1464d22-vanilla_favicon_48px.png",
+      "sha256": "d6af4970ddc81bf0c91d6a1c2584251151fc5d90ca44b0a81537de8ce60cfdba",
+      "bytes": 1895,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "index.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Vanilla Framework gallery mark by Canonical Ltd. No trademark rights or endorsement are granted."
+    },
+    {
+      "file": "7144ec6d-logo-jaas-icon-d19405c1a0418c22.svg",
+      "url": "https://assets.ubuntu.com/v1/7144ec6d-logo-jaas-icon.svg",
+      "sha256": "9c36c4b67050e8e4938d2bca3356fd687edc811f1411ae845a9b8ecebfb60c1f",
+      "bytes": 1901,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/application-examples/layouts-application-default.html",
+        "elements/application.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "2e04d794-logo-jaas-d87c4836a19415e2.svg",
+      "url": "https://assets.ubuntu.com/v1/2e04d794-logo-jaas.svg",
+      "sha256": "038466ffa1a645d5d0179ee385ecbc20fb9ea79fd64b1566e160d2858acbd695",
+      "bytes": 4079,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/application-examples/layouts-application-default.html",
+        "elements/application.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "94c82a15-blog_fallback_image-5ccce0154da409d1.png",
+      "url": "https://assets.ubuntu.com/v1/94c82a15-blog_fallback_image.png",
+      "sha256": "79446107ad1e75aafaf5dbad5f77b7f2bb9f0df661e7c68a5a8f01b2ea107195",
+      "bytes": 14123,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/blog-examples/patterns-blog-dynamic-3-blocks-responsive.html",
+        "elements/blog-examples/patterns-blog-dynamic-responsive.html",
+        "elements/blog-examples/patterns-blog-static-3-blocks-responsive.html",
+        "elements/blog-examples/patterns-blog-static-responsive.html",
+        "elements/blog.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-blog-single.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "010995f2-an_canonical_announces_ubuntu_pro_for_wsl_dark-92f4b93c2a44a011.png",
+      "url": "https://assets.ubuntu.com/v1/010995f2-an_canonical_announces_ubuntu_pro_for_wsl_dark.png",
+      "sha256": "5a3dce540d7c4396788698eb1c97809cfd21dd3c316dd630531d2958ab8bf066",
+      "bytes": 226312,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/content-card-examples/patterns-content-card-2-column.html",
+        "elements/content-card-examples/patterns-content-card-4-column-image-top.html",
+        "elements/content-card-examples/patterns-content-card-4-column-multiple-chips.html",
+        "elements/content-card-examples/patterns-content-card-4-column.html",
+        "elements/content-card-examples/patterns-content-card-6-column.html",
+        "elements/content-card-examples/patterns-content-card-8-column.html",
+        "elements/content-card.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "ff6a068d-kernelt-vanilla-ehp-1-56d69bc833509d0c.png",
+      "url": "https://assets.ubuntu.com/v1/ff6a068d-kernelt-vanilla-ehp-1.png",
+      "sha256": "bb11039cb5364c072b1b3f07309135bbb7aceed2ca868de83c6ee67953034ff4",
+      "bytes": 297036,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-heights-examples/patterns-equal-heights-2-columns-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-3-columns-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-4-columns-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-minimal-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-mixed-column-items-responsive.html",
+        "elements/equal-heights.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "7aa4ed28-kernelt-vanilla-ehp-2-c40ae2954bd11491.png",
+      "url": "https://assets.ubuntu.com/v1/7aa4ed28-kernelt-vanilla-ehp-2.png",
+      "sha256": "5bcac0a9d30b4dcdc1feb440903f234e002e2f325ff48ce19568db3b29505077",
+      "bytes": 317656,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-heights-examples/patterns-equal-heights-2-columns-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-3-columns-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-4-columns-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-minimal-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-mixed-column-items-responsive.html",
+        "elements/equal-heights.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "4936d43a-kernelt-vanilla-ehp-3-20c1109f0fd78ceb.png",
+      "url": "https://assets.ubuntu.com/v1/4936d43a-kernelt-vanilla-ehp-3.png",
+      "sha256": "b33d3463a3ad321c90408da743c0f339c83b10b931337ed2ec07ccff5dfad3a3",
+      "bytes": 295576,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-heights-examples/patterns-equal-heights-3-columns-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-4-columns-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-minimal-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-mixed-column-items-responsive.html",
+        "elements/equal-heights.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "bbe7b062-kernelt-vanilla-ehp-4-9bf7033fbb31bad8.png",
+      "url": "https://assets.ubuntu.com/v1/bbe7b062-kernelt-vanilla-ehp-4.png",
+      "sha256": "8f7c98a000adc094173cb9d8aa21687c1769665534fc706c3a795a09274bfbf3",
+      "bytes": 219834,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-heights-examples/patterns-equal-heights-4-columns-responsive.html",
+        "elements/equal-heights-examples/patterns-equal-heights-mixed-column-items-responsive.html",
+        "elements/equal-heights.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "b36b0862-Vanilla_icon_RGB_2022-47fb49c8a635e5f3.svg",
+      "url": "https://assets.ubuntu.com/v1/b36b0862-Vanilla_icon_RGB_2022.svg",
+      "sha256": "a4dd2c4d6c190debc7bc55cd7a63218c6b96eba9354d49f0b757516ac85a6564",
+      "bytes": 660,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/full-width-examples/layouts-full-width-default.html",
+        "elements/full-width.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "cf1e2ddb-datacenter-wide-crop-84ba655d4c9e6ad6.jpg",
+      "url": "https://assets.ubuntu.com/v1/cf1e2ddb-datacenter-wide-crop.jpeg",
+      "sha256": "a0164ed5fa939453fd5711e1da5f5b0c81285a0e19c98000a5f70a06cddb2f1a",
+      "bytes": 2163653,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/hero-examples/patterns-hero-hero-50-50-split-on-medium.html",
+        "elements/hero-examples/patterns-hero-hero-50-50.html",
+        "elements/hero-examples/patterns-hero-hero-fallback.html",
+        "elements/hero-examples/patterns-hero-hero-with-chip.html",
+        "elements/hero.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "cd89477e-kubeflow-logo-container-vert-fill-a622e8d5256ab2ff.png",
+      "url": "https://assets.ubuntu.com/v1/cd89477e-kubeflow-logo-container-vert-fill.png",
+      "sha256": "a71f23193f5008eff074594185f63d11f347817205785d0c73f9148d4a5f17c3",
+      "bytes": 7888,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-linked-logo-block.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-25-75.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-50-50.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-default.html",
+        "elements/linked-logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-logo-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "104192d9-mlflow-logo-container-vert-fill-e0a60c590bc7e80c.png",
+      "url": "https://assets.ubuntu.com/v1/104192d9-mlflow-logo-container-vert-fill.png",
+      "sha256": "73b95cce32b743a7f26d45349e5ca66705a2f7117534eb4088c53bfb7fb9b5aa",
+      "bytes": 4170,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-linked-logo-block.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-25-75.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-50-50.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-default.html",
+        "elements/linked-logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-logo-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "855deda8-apache-spark-logo-container-vert-fill-67106aa90965318f.png",
+      "url": "https://assets.ubuntu.com/v1/855deda8-apache-spark-logo-container-vert-fill.png",
+      "sha256": "50acfd6533ecf7d4981fa0553477bf4f885592da5645c6496b4c06412ce9e7c5",
+      "bytes": 9172,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-linked-logo-block.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-25-75.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-50-50.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-default.html",
+        "elements/linked-logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-logo-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "a8185f91-opensearch-logo-container-vert-fill-9d1509b73f24fefe.png",
+      "url": "https://assets.ubuntu.com/v1/a8185f91-opensearch-logo-container-vert-fill.png",
+      "sha256": "c461ebd18a6ed64da214e2c23142135bd442d4b6250feee1e7dc9fdbbc771678",
+      "bytes": 7150,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-linked-logo-block.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-25-75.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-50-50.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-default.html",
+        "elements/linked-logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-25-75.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-logo-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "d30de1f1-kafka-logo-container-vert-fill-fac64899d661d3d2.png",
+      "url": "https://assets.ubuntu.com/v1/d30de1f1-kafka-logo-container-vert-fill.png",
+      "sha256": "a9b3ae1922b5e31288e0549f54337d799df41aa5985f671c0d8ba4f00861cddc",
+      "bytes": 7406,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-linked-logo-block.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-25-75.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-50-50.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-default.html",
+        "elements/linked-logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-logo-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "f5605b7e-postgre-sql-container-vert-fill-a05a57c87d9bb96c.png",
+      "url": "https://assets.ubuntu.com/v1/f5605b7e-postgre-sql-container-vert-fill.png",
+      "sha256": "abb713e10e062aba4d4eb202bed2044953da8a395b385b903c7d91a1570edd24",
+      "bytes": 13083,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/basic-section-examples/patterns-basic-section-linked-logo-block.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-25-75.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-50-50.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-default.html",
+        "elements/linked-logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-logo-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "efdc8292-mongodb-logo-container-vert-fill-e7d3118787208e5e.png",
+      "url": "https://assets.ubuntu.com/v1/efdc8292-mongodb-logo-container-vert-fill.png",
+      "sha256": "9ca420ef0543e4db0c783aa154729d17d0aebd6bc0b63c8d493555459f3742f9",
+      "bytes": 9078,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-25-75.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-default.html",
+        "elements/linked-logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-logo-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "692e2b1d-mysql-logo-container-vert-fill-8c6fc3f09fc97eda.png",
+      "url": "https://assets.ubuntu.com/v1/692e2b1d-mysql-logo-container-vert-fill.png",
+      "sha256": "fb664338418b8440a491bce463bb7ec1dce286d242bcc34b4de6f1b68a8ea0d1",
+      "bytes": 8595,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-25-75.html",
+        "elements/linked-logo-section-examples/patterns-linked-logo-section-default.html",
+        "elements/linked-logo-section.html",
+        "elements/tab-section-examples/patterns-tab-section-50-50.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-logo-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "8c8bd206-example-logo-h2-0e45c4fa30a5590d.png",
+      "url": "https://assets.ubuntu.com/v1/8c8bd206-example-logo-h2.png",
+      "sha256": "1c9886f5c88a6e13cde197f4e588931b8a8df135ea1483203c15ca5aa4fc28f8",
+      "bytes": 8608,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/quote-wrapper-examples/patterns-quote-wrapper-large-no-citation.html",
+        "elements/quote-wrapper-examples/patterns-quote-wrapper-large-no-header.html",
+        "elements/quote-wrapper-examples/patterns-quote-wrapper-large.html",
+        "elements/quote-wrapper.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-custom-heading-level.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-linked-title.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width-quote-single.html",
+        "elements/tab-section-examples/patterns-tab-section-full-width.html",
+        "elements/tab-section.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "da3fbf74-summit2022_crowd-48eb96f04088b704.png",
+      "url": "https://assets.ubuntu.com/v1/da3fbf74-summit2022_crowd.png",
+      "sha256": "71eeecd746746456a7b8cc39a8a175acf2bbb21b2d95387a7d9695d4435a23bf",
+      "bytes": 883938,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/quote-wrapper-examples/patterns-quote-wrapper-large-no-citation.html",
+        "elements/quote-wrapper-examples/patterns-quote-wrapper-large-no-header.html",
+        "elements/quote-wrapper-examples/patterns-quote-wrapper-large-no-signpost.html",
+        "elements/quote-wrapper-examples/patterns-quote-wrapper-large.html",
+        "elements/quote-wrapper.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "9374033b-9374033b77400848b48de4d9746e205c48077ed8-18ffa6a91e98ee26.jpg",
+      "url": "https://assets.ubuntu.com/v1/9374033b-9374033b77400848b48de4d9746e205c48077ed8.jpg",
+      "sha256": "8c2b03dd91a3bc0c97d79bb2aa9ec69d75e881cd656f3774ee5858ba6c70d2b8",
+      "bytes": 3248012,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/resources-examples/patterns-resources-default.html",
+        "elements/resources-examples/patterns-resources-linked-title.html",
+        "elements/resources-examples/patterns-resources-mixed-images.html",
+        "elements/resources-examples/patterns-resources-multiple-authors.html",
+        "elements/resources-examples/patterns-resources-no-categories.html",
+        "elements/resources-examples/patterns-resources-section-description.html",
+        "elements/resources-examples/patterns-resources-with-cta-and-description.html",
+        "elements/resources.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "a299c914-GettyImages-DataCenter-afc9e6244d3608c4.jpg",
+      "url": "https://assets.ubuntu.com/v1/a299c914-GettyImages-DataCenter.jpeg",
+      "sha256": "284302f695444bb96ffe426a4352ad27e4ee4f4833dda89f3406144729af771d",
+      "bytes": 3322088,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/hero-examples/patterns-hero-hero-50-50-full-width-image.html",
+        "elements/hero-examples/patterns-hero-hero-signpost-full-width-image.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-50-50-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ordered-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ticked-responsive.html",
+        "elements/rich-list-horizontal.html",
+        "elements/tiered-list-examples/patterns-tiered-list-50-50-desktop-with-description.html",
+        "elements/tiered-list-examples/patterns-tiered-list-50-50-desktop-with-full-width-image-before-description.html",
+        "elements/tiered-list-examples/patterns-tiered-list-50-50-desktop-with-image-after-description.html",
+        "elements/tiered-list-examples/patterns-tiered-list-50-50-desktop-with-image-before-description.html",
+        "elements/tiered-list.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "e44aa9b2-nvidia-logo-1bdc54c7efd3e7ef.png",
+      "url": "https://assets.ubuntu.com/v1/e44aa9b2-nvidia-logo.png",
+      "sha256": "2b19495ed6777c035a0cf735de7eb54d9c17b2a5cbf1cbf717da2d841b9d02d1",
+      "bytes": 1589,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-50-50-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ordered-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ticked-responsive.html",
+        "elements/rich-list-horizontal.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked-flipped.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked.html",
+        "elements/rich-list-vertical.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "94b00f2b-intel-new-logo-021f489c8560c02b.png",
+      "url": "https://assets.ubuntu.com/v1/94b00f2b-intel-new-logo.png",
+      "sha256": "66fc8ddd51cecc0568c553f28bfd2f1dd9f6d4af026b2baefbe3d4b7d0d33421",
+      "bytes": 714,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-50-50-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ordered-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ticked-responsive.html",
+        "elements/rich-list-horizontal.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked-flipped.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked.html",
+        "elements/rich-list-vertical.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "e4bbd168-amd-logo-520f6bf55f16c84c.png",
+      "url": "https://assets.ubuntu.com/v1/e4bbd168-amd-logo.png",
+      "sha256": "e118fd3e33e8acb26a143315a11f1a92fec2f88eb09c57817f264eed2a764862",
+      "bytes": 1199,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-50-50-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ordered-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ticked-responsive.html",
+        "elements/rich-list-horizontal.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked-flipped.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked.html",
+        "elements/rich-list-vertical.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "b0404df4-hp-logo-078182872703025b.png",
+      "url": "https://assets.ubuntu.com/v1/b0404df4-hp-logo.png",
+      "sha256": "6f436c91c33bacb9cc77402e5f9878de71721785888be64bdb0585470cc94205",
+      "bytes": 9280,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-50-50-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ordered-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ticked-responsive.html",
+        "elements/rich-list-horizontal.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked-flipped.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked.html",
+        "elements/rich-list-vertical.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "90161e97-dell-logo-141572609ab25118.png",
+      "url": "https://assets.ubuntu.com/v1/90161e97-dell-logo.png",
+      "sha256": "a9911fc5d15267c402a625d1051fef260da0a83a27718f06fde97d0852d90370",
+      "bytes": 1703,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-50-50-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ordered-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ticked-responsive.html",
+        "elements/rich-list-horizontal.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked-flipped.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked.html",
+        "elements/rich-list-vertical.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "35549e17-lenovo-logo-4a42693271212479.png",
+      "url": "https://assets.ubuntu.com/v1/35549e17-lenovo-logo.png",
+      "sha256": "621b7e143462d4a9e78ea32d0261b90fd26838c3e1bd04b22fbd12c9c6cf9304",
+      "bytes": 1245,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-50-50-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-bulletless-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ordered-responsive.html",
+        "elements/rich-list-horizontal-examples/patterns-rich-list-horizontal-ticked-responsive.html",
+        "elements/rich-list-horizontal.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked-flipped.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked.html",
+        "elements/rich-list-vertical.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "e0ddbf8d-factory_floor_tall-6037823dba41db17.jpg",
+      "url": "https://assets.ubuntu.com/v1/e0ddbf8d-factory_floor_tall.jpeg",
+      "sha256": "cff0407232e58d75057d84d1a7018e3e52a048726b4c0e89b9e1e9c75cd9981f",
+      "bytes": 367873,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-media-aspect-ratios.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-minimal.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked-flipped.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-ticked.html",
+        "elements/rich-list-vertical-examples/patterns-rich-list-vertical-with-auto-height.html",
+        "elements/rich-list-vertical.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "3c7954dd-logo-canonical-white-bd4af6ffdb0ad47c.svg",
+      "url": "https://assets.ubuntu.com/v1/3c7954dd-logo-canonical-white.svg",
+      "sha256": "cbcb0406353f234418879cfdeedd71bc47739d8da0b48ffc3372fca9c45d2600",
+      "bytes": 5312,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/sticky-footer-examples/layouts-sticky-footer.html",
+        "elements/sticky-footer.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "ROSCon-2024-header-1-30e614b2f239669d.jpg",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,e_sharpen,c_fill,w_555/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2F40a4%2FROSCon-2024-header-1.png",
+      "sha256": "a3c73d967c37de631bd5104d8895f6471d4a9a47ec9703033ceb9bbf0843b4c6",
+      "bytes": 47976,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/blog-examples/patterns-blog-custom-fallback-image.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "f34edb1f-Google-Cloud-logo-158x40-f952ff3a812f689a.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_158,h_40/https://assets.ubuntu.com/v1/f34edb1f-Google+Cloud+logo+158x40.png",
+      "sha256": "42b2c8cecfc92b309ed06836608a07ae246c275fc4a2e525f2891107dd53afd4",
+      "bytes": 1499,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/brochure-examples/brochure-25-25-50-split.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "f34edb1f-Google-Cloud-logo-158x40-f59e3006990bffa5.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_316,h_80/https://assets.ubuntu.com/v1/f34edb1f-Google+Cloud+logo+158x40.png",
+      "sha256": "94088906e8963b75fc4c497d5e0b70b1054edb72fbc9a5ce517f1a26cd94a34d",
+      "bytes": 2165,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/brochure-examples/brochure-25-25-50-split.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "9257d79e-tenable-logo-158x40-e0aaf5fd1e960b3b.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_158,h_40/https://assets.ubuntu.com/v1/9257d79e-tenable+logo+158x40.png",
+      "sha256": "62648ea45f712175fb9efcaf3d8494f01ef332d13affe7a905d8cbf45f642c3b",
+      "bytes": 838,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/brochure-examples/brochure-25-25-50-split.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "9257d79e-tenable-logo-158x40-2472f56543e5347c.png",
+      "url": "https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_316,h_80/https://assets.ubuntu.com/v1/9257d79e-tenable+logo+158x40.png",
+      "sha256": "7808ac68a26cb9518fdb2bb21833af3c664a197f960c291689fc365b14dbfba6",
+      "bytes": 2016,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/brochure-examples/brochure-25-25-50-split.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "e24d92fc-raspberry-pi-imager-2024-1344f422489db98a.png",
+      "url": "https://assets.ubuntu.com/v1/e24d92fc-raspberry-pi-imager-2024.png",
+      "sha256": "4542682b43c37c94730b6483c5588b3f10adb11f517efc2fbc124320ab73d546",
+      "bytes": 84505,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/divided-section-examples/patterns-divided-section-mixed-items-with-bullets.html",
+        "elements/divided-section-examples/patterns-divided-section-mixed-items-with-numbered-bullets.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "566c5295-one-solution-6f590e1259cea558.png",
+      "url": "https://assets.ubuntu.com/v1/566c5295-one-solution.png",
+      "sha256": "59531b57e8b07ff940074acd6a82748ea64113a3dbc72198423c75738310ba64",
+      "bytes": 172731,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-heights-examples/patterns-equal-heights-4-columns-highlighted-images.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "1b774c6e-multi-user-51fdc27364b11ed8.png",
+      "url": "https://assets.ubuntu.com/v1/1b774c6e-multi-user.png",
+      "sha256": "f6075d04cd6c7dda619492743292b5b2f99a99d3ec72f8276deb79421d036e31",
+      "bytes": 120883,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-heights-examples/patterns-equal-heights-4-columns-highlighted-images.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "faa2c0b5-scale-with-1082266e94edec37.png",
+      "url": "https://assets.ubuntu.com/v1/faa2c0b5-scale-with.png",
+      "sha256": "fe6273256f79ff8fa2b1993aabc383f3c4496e7ef1565dd4e5b2841e53337b56",
+      "bytes": 164585,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-heights-examples/patterns-equal-heights-4-columns-highlighted-images.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "c9c7d08a-open-and-8527fa893accd83e.png",
+      "url": "https://assets.ubuntu.com/v1/c9c7d08a-open-and.png",
+      "sha256": "d731ceeca76cbfff73cabd3c56f234ef7e30de26719a3b43f3bfd881fe073010",
+      "bytes": 151010,
+      "kind": "image",
+      "mediaType": "image/png",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/equal-heights-examples/patterns-equal-heights-4-columns-highlighted-images.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "ef8dddf4-menu-icon--product-landscape-e0aa52e3d20ba6ca.svg",
+      "url": "https://assets.ubuntu.com/v1/ef8dddf4-menu-icon--product-landscape.svg",
+      "sha256": "6755340ea8dc231c17fded6507264299aa0f46cfe0eed8c70c5cfb2f25f3acff",
+      "bytes": 1748,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/fluid-breakout-examples/layouts-fluid-breakout-fluid-breakout-cards-with-aside-and-toolbar.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "dc11bd39-Linux-3ee47f34f2387a43.svg",
+      "url": "https://assets.ubuntu.com/v1/dc11bd39-Linux.svg",
+      "sha256": "9d2f94fa503ade76541402261ee73a00a09a9921c0a4751681ea1bdd17cb9b34",
+      "bytes": 9499,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/fluid-breakout-examples/layouts-fluid-breakout-fluid-breakout-cards-with-aside-and-toolbar.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "6c909bd8-datacenter-tall-59bed394faee0a57.jpg",
+      "url": "https://assets.ubuntu.com/v1/6c909bd8-datacenter-tall.jpeg",
+      "sha256": "9d8ef85cb6c68c66805f32cb0878fcb1e4e60ac892f53877b18dd81bee2e39ba",
+      "bytes": 1302348,
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/hero-examples/patterns-hero-hero-75-25.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "fe20126d-RISC-V-logo-d980eccf8ccc543a.svg",
+      "url": "https://assets.ubuntu.com/v1/fe20126d-RISC-V-logo.svg",
+      "sha256": "eda3a05ad775afcfa0945d19080052d1756310da1b7a0004aa92967dafdba26c",
+      "bytes": 2717,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/hero-examples/patterns-hero-hero-signpost-full-width-image.html",
+        "elements/hero-examples/patterns-hero-hero-signpost.html",
+        "elements/hero-examples/patterns-hero-signpost-image-block.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    },
+    {
+      "file": "c7ed6de4-canonical_logo-0cb12f95dbc0104b.svg",
+      "url": "https://assets.ubuntu.com/v1/c7ed6de4-canonical_logo.svg",
+      "sha256": "ab3eaac7dd87b53927fbf5d0a0e6496df8e6961574f46c5e1521bf0e3d6064be",
+      "bytes": 10279,
+      "kind": "image",
+      "mediaType": "image/svg+xml",
+      "requestHeaders": {
+        "Accept": "*/*"
+      },
+      "sourceUses": [
+        "elements/resources-examples/patterns-resources-mixed-images.html"
+      ],
+      "notice": "NOTICE.txt",
+      "usage": "Pinned upstream documentation illustration. Original embedded metadata and project content licence are retained. Product marks remain their owners’ property; no trademark rights or endorsement are granted."
+    }
+  ]
+}

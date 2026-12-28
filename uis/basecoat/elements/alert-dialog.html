@@ -1,0 +1,17 @@
+<div class="flex w-full items-center justify-center gap-4">
+<div v-scope="{ backdrop: false, init() { const dialog = this.$refs.dialog; return () => { if (dialog.open) dialog.close(); }; } }" @vue:mounted="init">
+<button type="button" data-dialog-open="demo-alert-dialog" @click="$refs.dialog.showModal()" class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50">Show Dialog</button>
+<dialog ref="dialog" id="demo-alert-dialog" class="group max-h-none max-w-none bg-transparent p-0 text-inherit opacity-0 transition-all transition-discrete backdrop:bg-black/10 backdrop:opacity-0 backdrop:backdrop-blur-xs backdrop:transition-all backdrop:transition-discrete backdrop:duration-100 open:opacity-100 open:backdrop:opacity-100 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:opacity-0 starting:open:backdrop:opacity-0" role="alertdialog" aria-labelledby="demo-alert-dialog-title" aria-describedby="demo-alert-dialog-description">
+  <div class="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%_-_2rem)] w-full max-w-xs -translate-x-1/2 -translate-y-1/2 scale-95 flex-col gap-4 rounded-xl bg-popover p-4 text-popover-foreground ring-1 ring-foreground/10 outline-hidden transition-all duration-100 group-open:scale-100 motion-reduce:transition-none sm:max-w-sm starting:group-open:scale-95">
+    <header class="grid grid-rows-[auto_1fr] place-items-center gap-x-4 gap-y-1.5 text-center sm:place-items-start sm:text-start">
+      <h2 class="text-base font-medium" id="demo-alert-dialog-title">Are you absolutely sure?</h2>
+      <p class="text-sm text-balance text-muted-foreground md:text-pretty" id="demo-alert-dialog-description">This action cannot be undone. This will permanently delete your account and remove your data from our servers.</p>
+    </header>
+    <footer class="-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end">
+      <button class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50" data-dialog-close @click="$refs.dialog.close()">Cancel</button>
+      <button class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-all outline-none select-none hover:bg-primary/80 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50" data-dialog-close @click="$refs.dialog.close()">Continue</button>
+    </footer>
+  </div>
+</dialog>
+</div>
+</div>

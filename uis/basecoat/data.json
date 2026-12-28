@@ -1,0 +1,600 @@
+{
+  "version": "1.5.2",
+  "revision": "dcb9261d0909a5bb11d14caaf19b96c5088db31c",
+  "components": [
+    {
+      "slug": "accordion",
+      "title": "Accordion",
+      "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/accordion"
+    },
+    {
+      "slug": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "A modal dialog that interrupts the user with important content and expects a response.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/alert-dialog"
+    },
+    {
+      "slug": "alert",
+      "title": "Alert",
+      "description": "Displays a callout for important user attention with optional icon, title, description, and actions.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/alert"
+    },
+    {
+      "slug": "aspect-ratio",
+      "title": "Aspect Ratio",
+      "description": "Display content at a fixed width-to-height ratio using Tailwind utilities.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/aspect-ratio"
+    },
+    {
+      "slug": "attachment",
+      "title": "Attachment",
+      "description": "Display files, image previews, upload states, and file actions.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/attachment"
+    },
+    {
+      "slug": "avatar",
+      "title": "Avatar",
+      "description": "An image element with a fallback for representing the user, including avatar groups and badges.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/avatar"
+    },
+    {
+      "slug": "badge",
+      "title": "Badge",
+      "description": "Displays a small status label, count, or category pill.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/badge"
+    },
+    {
+      "slug": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Displays the path to the current resource using a hierarchy of links.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/breadcrumb"
+    },
+    {
+      "slug": "bubble",
+      "title": "Bubble",
+      "description": "Display conversation content with message bubbles, reactions, and optional actions.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/bubble"
+    },
+    {
+      "slug": "button-group",
+      "title": "Button Group",
+      "description": "Groups related buttons, inputs, or menus with shared borders and spacing.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/button-group"
+    },
+    {
+      "slug": "button",
+      "title": "Button",
+      "description": "Displays a button or link styled as a button with variants and sizes.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/button"
+    },
+    {
+      "slug": "calendar",
+      "title": "Calendar",
+      "description": "Select a day or a date range using a keyboard-accessible calendar.",
+      "note": "This port supports single-date selection, not date ranges or Flatpickr options.",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/calendar"
+    },
+    {
+      "slug": "card",
+      "title": "Card",
+      "description": "Displays a card container with optional header, content, and footer.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/card"
+    },
+    {
+      "slug": "carousel",
+      "title": "Carousel",
+      "description": "A scrollable list with snap-aligned slides and optional previous/next buttons.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/carousel"
+    },
+    {
+      "slug": "chart",
+      "title": "Chart",
+      "description": "Use Chart.js with Basecoat defaults for themed colors, tooltips, and legends.",
+      "note": "This example is a static accessible SVG. It does not include Chart.js.",
+      "engine": "native",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/chart"
+    },
+    {
+      "slug": "checkbox",
+      "title": "Checkbox",
+      "description": "A native checkbox control styled for forms and grouped choices.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/checkbox"
+    },
+    {
+      "slug": "code-block",
+      "title": "Code Block",
+      "description": "Display code and terminal output with an optional header, line numbers, and copy button.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/code-block"
+    },
+    {
+      "slug": "collapsible",
+      "title": "Collapsible",
+      "description": "A disclosure that expands to reveal additional content.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/collapsible"
+    },
+    {
+      "slug": "combobox",
+      "title": "Combobox",
+      "description": "Autocomplete input and searchable listbox supporting single and multiple selection.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/combobox"
+    },
+    {
+      "slug": "command",
+      "title": "Command",
+      "description": "Fast, composable command menu for filtering and running actions.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/command"
+    },
+    {
+      "slug": "context-menu",
+      "title": "Context Menu",
+      "description": "Opens a menu at the pointer or beside a keyboard-focused target.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/context-menu"
+    },
+    {
+      "slug": "data-table",
+      "title": "Data Table",
+      "description": "Filter payments by email, sort the results, and select rows across pages.",
+      "note": "This adapted example supports local filtering and sorting, not remote data or pagination.",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/data-table"
+    },
+    {
+      "slug": "date-picker",
+      "title": "Date Picker",
+      "description": "Choose a date or a range from a calendar in a popover.",
+      "note": "This port supports single-date selection. Natural-language parsing and ranges are not implemented.",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/date-picker"
+    },
+    {
+      "slug": "dialog",
+      "title": "Dialog",
+      "description": "A modal window built on the native HTML dialog element.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/dialog"
+    },
+    {
+      "slug": "direction",
+      "title": "Direction",
+      "description": "Set text direction with the native dir attribute.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/direction"
+    },
+    {
+      "slug": "drawer",
+      "title": "Drawer",
+      "description": "A modal drawer panel that slides in from any edge using the native dialog element.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/drawer"
+    },
+    {
+      "slug": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "description": "Displays a menu of actions, links, checkboxes, or radio options triggered by a button.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/dropdown-menu"
+    },
+    {
+      "slug": "empty",
+      "title": "Empty",
+      "description": "Displays an empty state placeholder with optional icon, heading, description, and actions.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/empty"
+    },
+    {
+      "slug": "field",
+      "title": "Field",
+      "description": "Combines labels, form controls, descriptions, and validation errors into accessible form layouts.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/field"
+    },
+    {
+      "slug": "hover-card",
+      "title": "Hover Card",
+      "description": "Preview the content available behind a link.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/hover-card"
+    },
+    {
+      "slug": "input-group",
+      "title": "Input Group",
+      "description": "Pairs inputs or textareas with inline or block addons, icons, buttons, and text.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/input-group"
+    },
+    {
+      "slug": "input-otp",
+      "title": "Input OTP",
+      "description": "A single native input presented as a group of one-time-code slots.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/input-otp"
+    },
+    {
+      "slug": "input",
+      "title": "Input",
+      "description": "Displays a native form text input field.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/input"
+    },
+    {
+      "slug": "item",
+      "title": "Item",
+      "description": "Flexible list row for displaying media, titles, descriptions, and trailing actions.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/item"
+    },
+    {
+      "slug": "kbd",
+      "title": "Kbd",
+      "description": "Displays keyboard keys and shortcut combinations.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/kbd"
+    },
+    {
+      "slug": "label",
+      "title": "Label",
+      "description": "Renders an accessible label associated with a form control.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/label"
+    },
+    {
+      "slug": "marker",
+      "title": "Marker",
+      "description": "Display an inline status, note, bordered row, or labeled separator.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/marker"
+    },
+    {
+      "slug": "menubar",
+      "title": "Menubar",
+      "description": "A row of application menus with a single Tab stop.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/menubar"
+    },
+    {
+      "slug": "message-scroller",
+      "title": "Message Scroller",
+      "description": "Keep a conversation readable while responses stream or older messages load.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/message-scroller"
+    },
+    {
+      "slug": "message",
+      "title": "Message",
+      "description": "A conversation turn with optional sender, avatar, attachments, and actions.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/message"
+    },
+    {
+      "slug": "native-select",
+      "title": "Native Select",
+      "description": "A styled native HTML select element for simple dropdown choices.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/native-select"
+    },
+    {
+      "slug": "navigation-menu",
+      "title": "Navigation Menu",
+      "description": "A collection of links for navigating websites.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/navigation-menu"
+    },
+    {
+      "slug": "pagination",
+      "title": "Pagination",
+      "description": "Pagination pattern composed with Basecoat buttons and semantic navigation markup.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/pagination"
+    },
+    {
+      "slug": "popover",
+      "title": "Popover",
+      "description": "Displays floating rich content anchored to a trigger button.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/popover"
+    },
+    {
+      "slug": "progress",
+      "title": "Progress",
+      "description": "Displays an indicator showing the completion progress of a task.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/progress"
+    },
+    {
+      "slug": "questionnaire",
+      "title": "Questionnaire",
+      "description": "Guide someone through a short form, one question at a time.",
+      "note": "This adapted example supports required fields and linear steps, not conditional branching.",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/questionnaire"
+    },
+    {
+      "slug": "radio-group",
+      "title": "Radio Group",
+      "description": "A set of mutually exclusive radio buttons built on native radio inputs.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/radio-group"
+    },
+    {
+      "slug": "resizable",
+      "title": "Resizable",
+      "description": "Two panels separated by a handle you can drag or adjust with the keyboard.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/resizable"
+    },
+    {
+      "slug": "scroll-area",
+      "title": "Scroll Area",
+      "description": "Style the native scrollbar on an element with overflowing content.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/scroll-area"
+    },
+    {
+      "slug": "select",
+      "title": "Select",
+      "description": "Displays a custom listbox of options triggered by a button with native form submission.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/select"
+    },
+    {
+      "slug": "separator",
+      "title": "Separator",
+      "description": "Visual horizontal or vertical divider composed with Tailwind utilities.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/separator"
+    },
+    {
+      "slug": "sheet",
+      "title": "Sheet",
+      "description": "A modal panel for viewing or editing information alongside the current page.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/sheet"
+    },
+    {
+      "slug": "sidebar",
+      "title": "Sidebar",
+      "description": "A responsive navigation sidebar with mobile overlay behavior and collapsible submenus.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/sidebar"
+    },
+    {
+      "slug": "skeleton",
+      "title": "Skeleton",
+      "description": "Use to show a placeholder while content is loading.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/skeleton"
+    },
+    {
+      "slug": "slider",
+      "title": "Slider",
+      "description": "A styled native range input where the user selects a value from within a given range.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/slider"
+    },
+    {
+      "slug": "spinner",
+      "title": "Spinner",
+      "description": "Animated loading indicator composed with an SVG icon and Tailwind utilities.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/spinner"
+    },
+    {
+      "slug": "switch",
+      "title": "Switch",
+      "description": "A control that allows the user to toggle between checked and unchecked states.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/switch"
+    },
+    {
+      "slug": "table",
+      "title": "Table",
+      "description": "A responsive styled HTML table with header, body, footer, and caption support.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/table"
+    },
+    {
+      "slug": "tabs",
+      "title": "Tabs",
+      "description": "A set of layered sections of content displayed one tab panel at a time.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/tabs"
+    },
+    {
+      "slug": "textarea",
+      "title": "Textarea",
+      "description": "Displays a styled multi-line form textarea.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/textarea"
+    },
+    {
+      "slug": "theme-switcher",
+      "title": "Theme Switcher",
+      "description": "Toggles light and dark color schemes with persistent preference and system fallback.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/theme-switcher"
+    },
+    {
+      "slug": "toast",
+      "title": "Toast",
+      "description": "A short notification for an action, status update, or asynchronous task.",
+      "note": "",
+      "engine": "pocket-vue",
+      "adapted": true,
+      "source": "https://basecoatui.com/components/toast"
+    },
+    {
+      "slug": "toggle-group",
+      "title": "Toggle Group",
+      "description": "A set of related choices styled as toggle buttons.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/toggle-group"
+    },
+    {
+      "slug": "toggle",
+      "title": "Toggle",
+      "description": "A checkbox styled as a toggle button.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/toggle"
+    },
+    {
+      "slug": "tooltip",
+      "title": "Tooltip",
+      "description": "CSS-only popup hint displayed on hover or keyboard focus.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/tooltip"
+    },
+    {
+      "slug": "trace",
+      "title": "Trace",
+      "description": "Show the steps in an agent’s turn, with optional status, timing, and expandable output.",
+      "note": "",
+      "engine": "native",
+      "adapted": false,
+      "source": "https://basecoatui.com/components/trace"
+    }
+  ]
+}

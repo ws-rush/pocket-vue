@@ -22,7 +22,9 @@ Start the development server for the package you are changing.
 ```bash
 pnpm pocket-vue dev
 pnpm docs:dev
+pnpm basecoat dev
 pnpm pines dev
+pnpm vanilla dev
 ```
 
 ## Verify changes
@@ -38,11 +40,12 @@ pnpm pocket-vue build
 
 Use `pnpm pocket-vue test` for watch mode. The release-tooling tests use Node.js, temporary directories, and command shims. They do not publish or use network credentials.
 
-For Pines changes, build the deployed site and test that output.
+For UI changes, build pocket-vue first, then run the checks for the gallery you changed. `pnpm build` builds the library, docs, and all three galleries.
 
 ```bash
-pnpm pines build
-pnpm pines test
+pnpm basecoat check && pnpm basecoat build && pnpm basecoat test
+pnpm pines build && pnpm pines test:dev && pnpm pines test
+pnpm vanilla build && pnpm vanilla test
 ```
 
 Commit focused changes with [conventional commits](https://www.conventionalcommits.org/), such as `feat:`, `fix:`, `docs:`, or `chore:`. Open a pull request with a description of the change and the checks you ran.

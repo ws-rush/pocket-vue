@@ -13,8 +13,6 @@
     "test:dev": "node --test tests/dev-source.test.mjs"
   },
   "dependencies": {
-    "highlight.js": "^11.12.0",
-    "monaco-editor": "0.39.0",
     "pocket-vue": "workspace:*"
   },
   "devDependencies": {

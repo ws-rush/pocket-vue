@@ -1,0 +1,144 @@
+<!-- Adapted from Canonical Ltd., Vanilla Framework 4.61.0, LGPL-3.0.
+Source: templates/docs/examples/patterns/tooltips/default.html
+Revision: 0afdee45c2e14373e9c0df9c3f846148f08f84c9 -->
+<div @vue:mounted="init" data-vanilla-example="tooltips-examples/patterns-tooltips-default" ref="root" v-scope="VanillaTooltipsPatternsTooltipsDefault()" class="[&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden!">
+<button aria-describedby="vf-patterns-tooltips-default-default-tooltip" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 [&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden! inline-block relative" type="button">
+  Bottom left
+  <span class="hidden pt-2 text-sm bg-surface text-ink text-left whitespace-pre-wrap text-nowrap z-tooltip px-4 pb-2 absolute top-full -left-4 [transform:translate(0px)_translateY(13px)] border-none before:border-b-8 before:border-b-surface before:content-[''] before:pointer-events-none before:border-l-8 before:border-l-transparent before:border-r-8 before:border-r-transparent before:absolute before:bottom-full before:left-4 in-data-[detached-tooltip]:before:fixed in-data-[detached-tooltip]:before:bottom-auto in-data-[detached-tooltip]:before:left-[var(--tooltip-arrow-x)] in-data-[detached-tooltip]:before:block in-data-[detached-tooltip]:before:top-[var(--tooltip-arrow-y)] in-data-[detached-tooltip]:before:[transform:rotate(var(--tooltip-arrow-rotation))] after:content-[''] after:[border-top-left-radius:10%_100%] after:[border-top-right-radius:90%_100%] after:[border-bottom-right-radius:0%] after:[border-bottom-left-radius:100%_0%] after:h-4 after:absolute after:-top-4 after:inset-x-0" hidden="" id="vf-patterns-tooltips-default-default-tooltip" role="tooltip">Product name to be displayed on the storefront.</span>
+</button>
+<button aria-describedby="vf-patterns-tooltips-default-btm-cntr" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 [&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden! inline-block relative" type="button" data-p-tooltip--btm-center="">
+  Bottom center
+  <span class="hidden pt-2 text-sm bg-surface text-ink text-left whitespace-pre-wrap text-nowrap z-tooltip px-4 pb-2 absolute top-full left-1/2 [transform:translate(-50%)_translateY(13px)] border-none before:border-b-8 before:border-b-surface before:content-[''] before:pointer-events-none before:border-l-8 before:border-l-transparent before:border-r-8 before:border-r-transparent before:absolute before:bottom-full before:left-1/2 before:[transform:translate(-50%)] in-data-[detached-tooltip]:before:fixed in-data-[detached-tooltip]:before:bottom-auto in-data-[detached-tooltip]:before:block in-data-[detached-tooltip]:before:top-[var(--tooltip-arrow-y)] after:content-[''] after:[border-top-left-radius:50%_100%] after:[border-top-right-radius:50%_100%] after:[border-bottom-right-radius:0%] after:[border-bottom-left-radius:100%_0%] after:h-4 after:absolute after:-top-4 after:inset-x-0" hidden="" id="vf-patterns-tooltips-default-btm-cntr" role="tooltip">Product name to be displayed on the storefront.</span>
+</button>
+<button aria-describedby="vf-patterns-tooltips-default-btm-rgt" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 [&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden! inline-block relative" type="button">
+  Bottom right
+  <span class="hidden pt-2 text-sm bg-surface text-ink text-left whitespace-pre-wrap text-nowrap z-tooltip px-4 pb-2 absolute top-full [left:initial] [transform:translateY(13px)] -right-4 border-none before:border-b-8 before:border-b-surface before:content-[''] before:pointer-events-none before:border-l-8 before:border-l-transparent before:border-r-8 before:border-r-transparent before:absolute before:bottom-full before:[left:initial] before:right-4 in-data-[detached-tooltip]:before:fixed in-data-[detached-tooltip]:before:bottom-auto in-data-[detached-tooltip]:before:block in-data-[detached-tooltip]:before:top-[var(--tooltip-arrow-y)] in-data-[detached-tooltip]:before:[transform:rotate(var(--tooltip-arrow-rotation))] after:content-[''] after:[border-top-left-radius:90%_100%] after:[border-top-right-radius:10%_100%] after:[border-bottom-right-radius:0%] after:[border-bottom-left-radius:100%_0%] after:h-4 after:absolute after:-top-4 after:inset-x-0" hidden="" id="vf-patterns-tooltips-default-btm-rgt" role="tooltip">Product name to be displayed on the storefront.</span>
+</button>
+<button aria-describedby="vf-patterns-tooltips-default-left" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 [&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden! inline-block relative" type="button">
+  Left
+  <span class="hidden pt-2 text-sm bg-surface text-ink text-left whitespace-pre-wrap text-nowrap z-tooltip px-4 pb-2 absolute top-1/2 -left-4 [transform:translate(-100%)_translateY(-50%)] border-none before:border-b-transparent before:content-[''] before:pointer-events-none before:border-l-surface before:border-r-transparent before:absolute before:[bottom:inherit] before:left-full before:border-t-transparent before:top-1/2 before:[transform:translate(0px)_translateY(-50%)] before:border-8 in-data-[detached-tooltip]:before:fixed in-data-[detached-tooltip]:before:block after:content-[''] after:rounded-none after:h-auto after:absolute after:top-0 after:left-auto after:-right-4 after:w-4 after:bottom-0" hidden="" id="vf-patterns-tooltips-default-left" role="tooltip">Product name to be displayed on the storefront.</span>
+</button>
+<br class="[&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden!">
+<br class="[&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden!">
+<button aria-describedby="vf-patterns-tooltips-default-rght" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 [&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden! inline-block relative" type="button">
+  Right
+  <span class="hidden pt-2 text-sm bg-surface text-ink text-left whitespace-pre-wrap text-nowrap z-tooltip px-4 pb-2 absolute top-1/2 left-full [transform:translate(14px)_translateY(-50%)] border-none before:border-b-transparent before:content-[''] before:pointer-events-none before:border-l-transparent before:border-r-surface before:absolute before:[bottom:inherit] before:left-0 before:border-t-transparent before:top-1/2 before:[transform:translate(-16px)_translateY(-50%)] before:border-8 in-data-[detached-tooltip]:before:fixed in-data-[detached-tooltip]:before:block after:content-[''] after:rounded-none after:h-auto after:absolute after:top-0 after:-left-4 after:right-auto after:w-4 after:bottom-0" hidden="" id="vf-patterns-tooltips-default-rght" role="tooltip">Product name to be displayed on the storefront.</span>
+</button>
+<button aria-describedby="vf-patterns-tooltips-default-tp-lft" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 [&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden! inline-block relative" type="button">
+  Top left
+  <span class="hidden pt-2 text-sm bg-surface text-ink text-left whitespace-pre-wrap text-nowrap z-tooltip px-4 pb-2 absolute -left-4 [transform:translate(0px)_translateY(-13px)] bottom-full border-none before:border-b-transparent before:content-[''] before:pointer-events-none before:border-l-transparent before:border-r-transparent before:absolute before:-bottom-4 before:left-4 before:border-t-surface before:border-8 in-data-[detached-tooltip]:before:fixed in-data-[detached-tooltip]:before:block in-data-[detached-tooltip]:before:top-[var(--tooltip-arrow-y)] in-data-[detached-tooltip]:before:[transform:rotate(var(--tooltip-arrow-rotation))] after:content-[''] after:[border-top-left-radius:0%] after:[border-top-right-radius:100%_0%] after:[border-bottom-right-radius:90%_100%] after:[border-bottom-left-radius:10%_100%] after:h-4 after:absolute after:inset-x-0 after:-bottom-4" hidden="" id="vf-patterns-tooltips-default-tp-lft" role="tooltip">Product name to be displayed on the storefront.</span>
+</button>
+<button aria-describedby="vf-patterns-tooltips-default-tp-cntr" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 [&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden! inline-block relative" type="button">
+  Top center
+  <span class="hidden pt-2 text-sm bg-surface text-ink text-left whitespace-pre-wrap text-nowrap z-tooltip px-4 pb-2 absolute left-1/2 [transform:translate(-50%)_translateY(-13px)] bottom-full border-none before:border-b-transparent before:content-[''] before:pointer-events-none before:border-l-transparent before:border-r-transparent before:absolute before:-bottom-4 before:left-1/2 before:border-t-surface before:[transform:translate(-50%)] before:border-8 in-data-[detached-tooltip]:before:fixed in-data-[detached-tooltip]:before:block in-data-[detached-tooltip]:before:top-[var(--tooltip-arrow-y)] after:content-[''] after:[border-top-left-radius:100%_0%] after:[border-top-right-radius:0%] after:[border-bottom-right-radius:50%_100%] after:[border-bottom-left-radius:50%_100%] after:h-4 after:absolute after:inset-x-0 after:-bottom-4" hidden="" id="vf-patterns-tooltips-default-tp-cntr" role="tooltip">Product name to be displayed on the storefront.</span>
+</button>
+<button aria-describedby="vf-patterns-tooltips-default-tp-rght" class="mb-4 mr-4 cursor-pointer border-action border-control bg-canvas px-4 py-control text-center text-base text-ink transition-colors duration-fast ease-accelerate enabled:hover:bg-rollover enabled:active:bg-pressed aria-pressed:bg-pressed aria-selected:bg-pressed aria-expanded:bg-pressed focus-visible:outline-ring focus-visible:-outline-offset-ring focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-disabled last:mr-0 [&:is(:is([data-vanilla-example='tooltips-examples/patterns-tooltips-default']_[hidden]),[data-u-hide])]:hidden! inline-block relative" type="button">
+  Top right
+  <span class="hidden pt-2 text-sm bg-surface text-ink text-left whitespace-pre-wrap text-nowrap z-tooltip px-4 pb-2 absolute [left:initial] [transform:translate(0px)_translateY(-13px)] bottom-full -right-4 border-none before:border-b-transparent before:content-[''] before:pointer-events-none before:border-l-transparent before:border-r-transparent before:absolute before:-bottom-4 before:[left:initial] before:border-t-surface before:right-4 before:border-8 in-data-[detached-tooltip]:before:fixed in-data-[detached-tooltip]:before:block in-data-[detached-tooltip]:before:top-[var(--tooltip-arrow-y)] in-data-[detached-tooltip]:before:[transform:rotate(var(--tooltip-arrow-rotation))] after:content-[''] after:[border-top-left-radius:100%_0%] after:[border-top-right-radius:0%] after:[border-bottom-right-radius:10%_100%] after:[border-bottom-left-radius:90%_100%] after:h-4 after:absolute after:inset-x-0 after:-bottom-4" hidden="" id="vf-patterns-tooltips-default-tp-rght" role="tooltip">Product name to be displayed on the storefront.</span>
+</button>
+</div>
+<script>
+function VanillaTooltipsPatternsTooltipsDefault() {
+  return {
+    init() {
+      const root = this.$refs.root;
+      const doc = root.ownerDocument;
+      const win = doc.defaultView;
+      const controller = new AbortController();
+      const entries = [...root.querySelectorAll('button[aria-describedby]')].map(trigger => {
+        const described = doc.getElementById(trigger.getAttribute('aria-describedby'));
+        const message = described.matches('[role="tooltip"]') ? described : described.querySelector('[role="tooltip"]');
+        const detached = described.parentElement.hasAttribute('data-is-detached');
+        const tip = detached ? described.parentElement : message;
+        const marker = detached ? doc.createComment('Detached tooltip home') : null;
+        if (marker) {
+          tip.before(marker);
+          doc.body.append(tip);
+          tip.removeAttribute('data-u-hide');
+          tip.dataset.detachedTooltip = 'tooltips-examples/patterns-tooltips-default';
+          Object.assign(tip.style, { position: 'fixed', zIndex: '10000', width: 'max-content', maxWidth: 'calc(100vw - 16px)', margin: '0', padding: '0' });
+          Object.assign(message.style, { position: 'relative', inset: 'auto', transform: 'none', margin: '0', whiteSpace: 'normal', maxWidth: 'calc(100vw - 16px)', overflowWrap: 'anywhere', maxHeight: 'calc(100dvh - 16px)', overflow: 'auto' });
+          message.hidden = false;
+          message.style.setProperty('display', 'block', 'important');
+        }
+        const entry = { trigger, tip, message, detached, marker, hovered: false, focused: false, pinned: false, dismissed: false, tipHovered: false };
+        const on = (target, type, handler) => target.addEventListener(type, handler, { signal: controller.signal });
+        on(trigger, 'pointerenter', event => { if (event.pointerType !== 'touch') { entry.hovered = true; entry.dismissed = false; render(entry); } });
+        on(trigger, 'pointerleave', () => { entry.hovered = false; clearTimeout(entry.hideTimer); entry.hideTimer = setTimeout(() => render(entry), 150); });
+        on(trigger, 'focus', () => { entry.focused = true; entry.dismissed = false; render(entry); });
+        on(trigger, 'blur', () => { entry.focused = false; entry.pinned = false; render(entry); });
+        on(trigger, 'click', () => { entry.pinned = !entry.pinned; entry.dismissed = !entry.pinned; render(entry); });
+        on(tip, 'pointerenter', event => { if (event.pointerType !== 'touch') { clearTimeout(entry.hideTimer); entry.tipHovered = true; render(entry); } });
+        on(tip, 'pointerleave', () => { entry.tipHovered = false; render(entry); });
+        return entry;
+      });
+      function position(entry) {
+        if (!entry.detached || entry.tip.hidden) return;
+        const { trigger, tip } = entry;
+        const theme = trigger.closest('[data-is-dark], [data-is-light], [data-is-paper]');
+        tip.toggleAttribute('data-is-dark', theme?.hasAttribute('data-is-dark') || false);
+        tip.toggleAttribute('data-is-light', !!theme && !theme.hasAttribute('data-is-dark'));
+        const rect = trigger.getBoundingClientRect();
+        const bounds = tip.getBoundingClientRect();
+        const viewport = win.visualViewport;
+        const width = viewport?.width || win.innerWidth;
+        const height = viewport?.height || win.innerHeight;
+        const offsetX = viewport?.offsetLeft || 0;
+        const offsetY = viewport?.offsetTop || 0;
+        const centered = tip.hasAttribute('data-p-tooltip--btm-center');
+        const wantedX = centered ? rect.left + (rect.width - bounds.width) / 2 : rect.left;
+        const below = rect.bottom + 13;
+        const above = rect.top - bounds.height - 13;
+        const flipped = below + bounds.height > offsetY + height - 8 && above >= offsetY + 8;
+        tip.dataset.flipped = String(flipped);
+        const left = Math.max(offsetX + 8, Math.min(wantedX, offsetX + width - bounds.width - 8));
+        const top = Math.max(offsetY + 8, Math.min(flipped ? above : below, offsetY + height - bounds.height - 8));
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+        const arrow = Math.max(left + 8, Math.min(rect.left + (centered ? rect.width / 2 : 24), left + bounds.width - 8));
+        entry.message.style.setProperty('--tooltip-arrow-x', arrow - 8 + 'px');
+        entry.message.style.setProperty('--tooltip-arrow-y', (flipped ? top + bounds.height : top - 8) + 'px');
+        entry.message.style.setProperty('--tooltip-arrow-rotation', flipped ? '180deg' : '0deg');
+      }
+      function render(entry) {
+        const visible = !entry.dismissed && (entry.hovered || entry.focused || entry.pinned || entry.tipHovered);
+        entry.tip.hidden = !visible;
+        entry.tip.style.setProperty('display', visible ? (entry.detached ? 'block' : 'inline') : 'none', 'important');
+        position(entry);
+      }
+      const update = () => entries.forEach(position);
+      doc.addEventListener('pointerdown', event => {
+        for (const entry of entries) {
+          if (!entry.trigger.contains(event.target) && !entry.tip.contains(event.target)) {
+            entry.pinned = false;
+            entry.hovered = false;
+            entry.tipHovered = false;
+            entry.dismissed = true;
+            render(entry);
+          }
+        }
+      }, { signal: controller.signal });
+      doc.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        for (const entry of entries) { entry.pinned = false; entry.dismissed = true; render(entry); }
+      }, { signal: controller.signal });
+      win.addEventListener('scroll', update, { capture: true, passive: true, signal: controller.signal });
+      win.addEventListener('resize', update, { signal: controller.signal });
+      win.visualViewport?.addEventListener('resize', update, { signal: controller.signal });
+      win.visualViewport?.addEventListener('scroll', update, { signal: controller.signal });
+      const observer = new ResizeObserver(update);
+      entries.forEach(entry => { observer.observe(entry.trigger); observer.observe(entry.message); render(entry); });
+      return () => {
+        controller.abort();
+        observer.disconnect();
+        entries.forEach(entry => {
+          clearTimeout(entry.hideTimer);
+          entry.tip.hidden = true;
+          entry.tip.style.setProperty('display', 'none', 'important');
+          if (entry.marker) { entry.marker.replaceWith(entry.tip); delete entry.tip.dataset.detachedTooltip; }
+        });
+      };
+    }
+  };
+}
+</script>

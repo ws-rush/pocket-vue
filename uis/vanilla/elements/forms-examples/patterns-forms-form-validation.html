@@ -1,0 +1,32 @@
+<!-- Adapted from Canonical Ltd. Vanilla Framework, LGPL-3.0. templates/docs/examples/patterns/forms/form-validation.html at 0afdee45c2e14373e9c0df9c3f846148f08f84c9. -->
+<div data-vanilla-example="forms-examples/patterns-forms-form-validation">
+<form>
+<div>
+<label for="forms-examples-patterns-forms-form-validation-exampleTextInputError" class="mb-2.5 inline-block cursor-pointer pt-1.5 leading-6">Email address</label>
+<input aria-describedby="forms-examples-patterns-forms-form-validation-exampleInputErrorMessage" aria-invalid="true" autocomplete="email" class="mb-4 block h-9 w-full min-w-0 rounded-none border-0 border-y border-t-transparent px-4 py-control text-base text-ink placeholder:text-muted focus:outline-ring focus:-outline-offset-ring disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted focus:bg-danger-200 enabled:hover:not-focus:bg-danger-100 bg-danger-50 border-b-danger focus:outline-danger-500" id="forms-examples-patterns-forms-form-validation-exampleTextInputError" name="exampleTextInputError" placeholder="example@canonical.com" type="email">
+<p class="max-w-prose empty:leading-none empty:pr-0 empty:pb-0 empty:pl-0 empty:m-0 -mt-1 pt-0 mb-3.5 text-sm pl-6 [background-position-x:0px,_50%] [background-position-y:center,_center] bg-no-repeat bg-icon-error text-danger" id="forms-examples-patterns-forms-form-validation-exampleInputErrorMessage">This field is required.</p>
+</div>
+<div>
+<label for="forms-examples-patterns-forms-form-validation-exampleTextInputCaution" class="mb-2.5 inline-block cursor-pointer pt-1.5 leading-6">Mail configuration ID</label>
+<input aria-describedby="forms-examples-patterns-forms-form-validation-exampleInputCautionMessage" autocomplete="on" class="mb-4 block h-9 w-full min-w-0 rounded-none border-0 border-y border-t-transparent px-4 py-control text-base text-ink placeholder:text-muted focus:outline-ring focus:-outline-offset-ring disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted focus:bg-caution-200 enabled:hover:not-focus:bg-caution-100 bg-caution-50 border-b-caution focus:outline-caution-700" id="forms-examples-patterns-forms-form-validation-exampleTextInputCaution" name="exampleTextInputCaution" placeholder="14" type="text">
+<p class="max-w-prose empty:leading-none empty:pr-0 empty:pb-0 empty:pl-0 empty:m-0 -mt-1 pt-0 mb-3.5 text-sm pl-6 [background-position-x:0px,_50%] [background-position-y:center,_center] bg-no-repeat bg-icon-caution text-caution" id="forms-examples-patterns-forms-form-validation-exampleInputCautionMessage">No validation is performed in preview mode.</p>
+</div>
+<div>
+<label for="forms-examples-patterns-forms-form-validation-exampleTextInputSuccess" class="mb-2.5 inline-block cursor-pointer pt-1.5 leading-6">Card number</label>
+<input aria-describedby="forms-examples-patterns-forms-form-validation-exampleInputSuccessMessage" autocomplete="off" class="mb-4 block h-9 w-full min-w-0 rounded-none border-0 border-y border-t-transparent px-4 py-control text-base text-ink placeholder:text-muted focus:outline-ring focus:-outline-offset-ring disabled:cursor-not-allowed disabled:opacity-disabled read-only:text-muted focus:bg-success-200 enabled:hover:not-focus:bg-success-100 bg-success-50 border-b-success focus:outline-success-500" id="forms-examples-patterns-forms-form-validation-exampleTextInputSuccess" name="exampleTextInputSuccess" placeholder="**** **** **** ****" type="text">
+<p class="max-w-prose empty:leading-none empty:pr-0 empty:pb-0 empty:pl-0 empty:m-0 -mt-1 pt-0 mb-3.5 text-sm pl-6 [background-position-x:0px,_50%] [background-position-y:center,_center] bg-no-repeat bg-icon-success text-success" id="forms-examples-patterns-forms-form-validation-exampleInputSuccessMessage">Verified.</p>
+</div>
+<div>
+<label for="forms-examples-patterns-forms-form-validation-exampleSelectInputError" class="mb-2.5 inline-block cursor-pointer pt-1.5 leading-6">Ubuntu releases</label>
+<div>
+<select aria-describedby="forms-examples-patterns-forms-form-validation-exampleSelectErrorMessage" aria-invalid="true" class="mb-4 block h-9 w-full min-w-0 rounded-none border-0 border-y border-t-transparent px-4 py-control text-base text-ink placeholder:text-muted focus:outline-ring focus:-outline-offset-ring disabled:cursor-not-allowed disabled:opacity-disabled focus:bg-danger-200 enabled:hover:not-focus:bg-danger-100 bg-danger-50 border-b-danger focus:outline-danger-500 appearance-none bg-select-chevron bg-auto bg-position-select bg-no-repeat pr-8" id="forms-examples-patterns-forms-form-validation-exampleSelectInputError" name="exampleSelectInputError">
+<option value="" class="bg-surface text-ink">--Select an option--</option>
+<option value="1" class="bg-surface text-ink">Cosmic Cuttlefish</option>
+<option value="2" class="bg-surface text-ink">Bionic Beaver</option>
+<option value="3" class="bg-surface text-ink">Xenial Xerus</option>
+</select>
+</div>
+<p class="max-w-prose empty:leading-none empty:pr-0 empty:pb-0 empty:pl-0 empty:m-0 -mt-1 pt-0 mb-3.5 text-sm pl-6 [background-position-x:0px,_50%] [background-position-y:center,_center] bg-no-repeat bg-icon-error text-danger" id="forms-examples-patterns-forms-form-validation-exampleSelectErrorMessage">You need to select an OS to complete your install.</p>
+</div>
+</form>
+</div>

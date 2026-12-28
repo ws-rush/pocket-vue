@@ -188,4 +188,4 @@ Here is a dropdown component before and after migration.
 
 This version is a nonmodal dropdown. It uses the browser's top layer and light dismissal. It intentionally does not retain the original `x-trap.inert.noscroll` contract. If that contract is required, use a modal dialog and verify focus and scrolling instead.
 
-The Pines API opportunity register at `uis/pines/POCKET_VUE_ISSUES.md` tracks gaps separately from component-specific fixes.
+Report gaps in the pocket-vue API in [GitHub Discussions](https://github.com/ws-rush/pocket-vue/discussions), with a minimal example that demonstrates the missing behavior.

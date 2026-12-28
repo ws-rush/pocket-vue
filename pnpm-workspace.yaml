@@ -1,4 +1,3 @@
 packages:
   - 'packages/*'
   - 'uis/*'
-  - '!uis/basecoat'
