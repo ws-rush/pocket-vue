@@ -1,6 +1,6 @@
 # Pines UI for Pocket Vue
 
-<img src="cover.jpg" alt="Pines UI cover" />
+<img src="public/pines-components-gallery.png" alt="Pines components powered by Pocket Vue" />
 
 This directory adapts [DevDojo Pines](https://github.com/thedevdojo/pines) to [Pocket Vue](../../packages/pocket-vue).
 

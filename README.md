@@ -62,6 +62,14 @@ For detailed setup instructions, bundle options, and usage with various framewor
 | `v-show`       | Toggle visibility                  |
 | `v-effect`     | Reactive side effects              |
 
+## UI component libraries
+
+Explore copyable HTML components powered by pocket-vue. Select a preview for setup and usage.
+
+| [Basecoat](uis/basecoat/README.md) | [Pines](uis/pines/Readme.md) | [Vanilla](uis/vanilla/README.md) |
+| --- | --- | --- |
+| [![Basecoat component gallery](uis/basecoat/public/basecoat-components-gallery.png)](uis/basecoat/README.md) | [![Pines component gallery](uis/pines/public/pines-components-gallery.png)](uis/pines/Readme.md) | [![Vanilla component gallery](uis/vanilla/public/vanilla-components-gallery.png)](uis/vanilla/README.md) |
+
 ## Documentation
 
 Full documentation, guides, and API reference are available at [pocket-vue.byrush.me](https://pocket-vue.byrush.me).
