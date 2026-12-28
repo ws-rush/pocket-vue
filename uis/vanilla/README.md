@@ -1,5 +1,7 @@
 # Vanilla Framework with pocket-vue
 
+<img src="public/vanilla-components-gallery.png" alt="Vanilla component gallery" />
+
 519 copyable examples based on Canonical’s Vanilla Framework 4.61.0. The stories use pocket-vue for behavior and Tailwind CSS v4 for styling.
 
 ## Run

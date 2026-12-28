@@ -1,5 +1,7 @@
 # Basecoat for pocket-vue
 
+<img src="public/basecoat-components-gallery.png" alt="Basecoat component gallery" />
+
 Browse 66 representative [Basecoat](https://basecoatui.com) components. Each example is self-contained HTML, like the examples in `uis/pines/`.
 
 Small interactions use `v-scope`, event bindings, and reactive attributes directly in the markup. Complex examples include their factory in a plain `<script>` within the same file. There is no component runtime to import or custom directive to register.
