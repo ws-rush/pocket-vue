@@ -1805,22 +1805,6 @@
       "usage": "Upstream documentation illustration. Logos and product marks remain the property of their respective owners. No trademark rights or endorsement are granted."
     },
     {
-      "file": "f1464d22-vanilla_favicon_48px-f352dbf337d91ff3.png",
-      "url": "https://assets.ubuntu.com/v1/f1464d22-vanilla_favicon_48px.png",
-      "sha256": "d6af4970ddc81bf0c91d6a1c2584251151fc5d90ca44b0a81537de8ce60cfdba",
-      "bytes": 1895,
-      "kind": "image",
-      "mediaType": "image/png",
-      "requestHeaders": {
-        "Accept": "*/*"
-      },
-      "sourceUses": [
-        "index.html"
-      ],
-      "notice": "NOTICE.txt",
-      "usage": "Vanilla Framework gallery mark by Canonical Ltd. No trademark rights or endorsement are granted."
-    },
-    {
       "file": "7144ec6d-logo-jaas-icon-d19405c1a0418c22.svg",
       "url": "https://assets.ubuntu.com/v1/7144ec6d-logo-jaas-icon.svg",
       "sha256": "9c36c4b67050e8e4938d2bca3356fd687edc811f1411ae845a9b8ecebfb60c1f",
