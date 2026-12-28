@@ -14,7 +14,7 @@ pnpm pocket-vue build
 pnpm vanilla dev
 ```
 
-Run `pnpm vanilla build` for production. Run `pnpm vanilla test` after building to check Storybook, copied controls and Tailwind integration in desktop and mobile Chromium. The tests start their own preview on port 4182. They use `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, `/usr/bin/chromium`, or Playwright’s installed Chromium.
+Run `pnpm vanilla build` for production. Run `pnpm vanilla test` after building to check Storybook, copied controls and Tailwind integration in desktop and mobile Chromium. The tests start their own preview on port 4182. They use Playwright’s Chromium by default. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use a different executable.
 
 ## Preview and copy
 

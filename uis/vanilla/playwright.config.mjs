@@ -1,5 +1,4 @@
 import { defineConfig } from 'playwright/test'
-import { existsSync } from 'node:fs'
 
 export default defineConfig({
   testDir: './tests',
@@ -12,11 +11,16 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4182',
     colorScheme: 'light',
-    locale: 'en-US'
+    locale: 'en-US',
+    timezoneId: 'UTC',
+    launchOptions: {
+      executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+      args: ['--no-sandbox']
+    }
   },
   projects: [
-    { name: 'desktop', use: { viewport: { width: 1440, height: 1000 }, launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), args: ['--no-sandbox'] } } },
-    { name: 'mobile', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), args: ['--no-sandbox'] } } },
+    { name: 'desktop', use: { viewport: { width: 1440, height: 1000 } } },
+    { name: 'mobile', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
   ],
   webServer: {
     command: 'pnpm preview --host 127.0.0.1 --port 4182 --strictPort',

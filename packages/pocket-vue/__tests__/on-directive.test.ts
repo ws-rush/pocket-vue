@@ -1101,9 +1101,8 @@ describe("on directive", () => {
 
   it("should stop firing listeners on retained element after app unmount and not duplicate on remount", () => {
     const root = document.createElement("div");
-    const btn = document.createElement("button");
-    btn.setAttribute("@click", "count++");
-    root.appendChild(btn);
+    root.innerHTML = '<button @click="count++"></button>';
+    const btn = root.querySelector("button")!;
 
     const app = createApp({ count: 0 });
     app.mount(root);
@@ -1115,9 +1114,8 @@ describe("on directive", () => {
     expect(app.scope.count).toBe(1);
 
     const remountRoot = document.createElement("div");
-    const remountBtn = document.createElement("button");
-    remountBtn.setAttribute("@click", "count++");
-    remountRoot.appendChild(remountBtn);
+    remountRoot.innerHTML = '<button @click="count++"></button>';
+    const remountBtn = remountRoot.querySelector("button")!;
 
     app.mount(remountRoot);
     remountBtn.click();
