@@ -101,7 +101,7 @@ test('copied form controls keep native validation, form values, synchronized sli
   expect(errors).toEqual([])
 })
 
-test('copied search submits a real native GET without gallery handlers and reset clears the bound query', async ({ page, baseURL }) => {
+test('copied search submits a native GET and reset clears the bound query', async ({ page, baseURL }) => {
   const errors = captureErrors(page)
   await page.route('**/native-host*', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Native form host</title>' }))
   const example = await mountCopy(page, sourceOf('search-box'), `${baseURL}/native-host`)

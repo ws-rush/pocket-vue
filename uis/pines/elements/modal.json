@@ -1,9 +1,0 @@
-{
-    "data" : {
-        "popovertarget=\"modal\"" : "Native HTML attribute that opens and closes the modal without JavaScript."
-    },
-    "alert_notification" : {
-        "title" : "Native Popover Top Layer",
-        "description" : "This element uses the native HTML popover API in the browser Top Layer. It requires zero JavaScript for opening, closing, light-dismiss, or escape handling."
-    }
-}

@@ -63,7 +63,7 @@ test('copied command options and native controls render their icons', async ({ p
   await expect(page.locator('select').first()).toHaveCSS('background-image', /data:image\/svg\+xml/)
 })
 
-test('literal copied tabs need only pocket-vue and CSS, not gallery JavaScript', async ({ page }) => {
+test('copied tabs need only pocket-vue and CSS', async ({ page }) => {
   const errors = await mountCopied(page, 'tabs')
   await page.getByRole('tab', { name: 'Password' }).click()
   await expect(page.getByLabel('Current password')).toBeVisible()
@@ -80,7 +80,7 @@ test('literal copied select submits its value without component registration', a
   expect(errors).toEqual([])
 })
 
-test('literal copied dropdown supports keyboard dismissal without gallery listeners', async ({ page }) => {
+test('copied dropdown supports keyboard dismissal', async ({ page }) => {
   const errors = await mountCopied(page, 'dropdown-menu')
   const trigger = page.locator('[aria-haspopup="menu"]')
   await trigger.press('ArrowDown')

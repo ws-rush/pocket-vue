@@ -4,7 +4,6 @@
 @import "./styles/icons.css";
 
 @theme {
-  /* Keep sm: and lg: consistent with the existing gallery. */
   --breakpoint-*: initial;
   --breakpoint-xs: 28.75rem;       /* 460px */
   --breakpoint-sm: 38.75rem;       /* 620px */

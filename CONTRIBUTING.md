@@ -40,11 +40,15 @@ pnpm pocket-vue build
 
 Use `pnpm pocket-vue test` for watch mode. The release-tooling tests use Node.js, temporary directories, and command shims. They do not publish or use network credentials.
 
-For UI changes, build pocket-vue first, then run the checks for the gallery you changed. `pnpm build` builds the library, docs, and all three galleries.
+Run `pnpm pocket-vue build` before starting a Storybook. The three UI projects use separate ports. Basecoat uses 6006, Pines uses 6007, and Vanilla uses 6008.
+
+Edit the examples in `uis/<project>/elements/`. Each project runs its own Storybook 11. Its `.storybook/main.js` generates stories from its local `data.json` at startup. Restart Storybook after changing the catalog. Don't edit `.storybook/generated/` directly.
+
+Run the checks for the project you changed. `pnpm build` builds the library, docs, and all three Storybooks. Each UI build checks the story index against the HTML files.
 
 ```bash
 pnpm basecoat check && pnpm basecoat build && pnpm basecoat test
-pnpm pines build && pnpm pines test:dev && pnpm pines test
+pnpm pines build && pnpm pines test
 pnpm vanilla build && pnpm vanilla test
 ```
 

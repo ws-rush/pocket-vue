@@ -1,61 +1,39 @@
 import { test, expect } from 'playwright/test'
-import { captureErrors, mountCopy, openExample, sourceOf } from './helpers.mjs'
+import { captureErrors, mountCopy, sourceOf } from './helpers.mjs'
 
-test('gallery preserves the running example across view and theme changes, copies original HTML, and resets explicitly', async ({ page, context }) => {
+test('theme changes preserve edits and Reload restores the original story', async ({ page }) => {
   const errors = captureErrors(page)
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  const example = await openExample(page, 'tabs')
-  const notes = example.getByLabel('Deployment notes')
+  await page.goto('/?path=/story/tabs--default')
+  const canvas = page.frameLocator('#storybook-preview-iframe')
+  const notes = canvas.getByLabel('Deployment notes')
   await notes.fill('Keep this exact input')
-  await notes.evaluate(element => { window.originalNotes = element })
-  await page.getByRole('tab', { name: 'HTML', exact: true }).click()
-  await expect(page.locator('#html-panel .hljs-name').first()).toBeVisible()
-  await expect(page.locator('#html-panel code')).toHaveText(sourceOf('tabs'))
-  await page.getByRole('button', { name: 'Copy HTML', exact: true }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(sourceOf('tabs'))
-  await page.getByRole('button', { name: 'Use dark theme' }).click()
-  await expect(page.locator('body')).toHaveAttribute('data-is-dark', '')
-  await page.getByRole('tab', { name: 'HTML', exact: true }).press('Home')
-  await expect(notes).toHaveValue('Keep this exact input')
-  expect(await notes.evaluate(element => element === window.originalNotes)).toBe(true)
-  await page.getByRole('button', { name: 'Reset', exact: true }).click()
+  for (const [current, next] of [['light', 'dark'], ['dark', 'paper']]) {
+    await page.getByRole('button', { name: `theme ${current}` }).click()
+    await page.getByRole('option', { name: next }).click()
+    await expect(canvas.locator('body')).toHaveAttribute(`data-is-${next}`, '')
+    await expect(notes).toHaveValue('Keep this exact input')
+  }
+  await expect(canvas.locator('body')).toHaveCSS('background-color', 'rgb(243, 243, 243)')
+  await page.getByRole('button', { name: 'Reload story' }).click()
   await expect(notes).toHaveValue('')
-  expect(await notes.evaluate(element => element === window.originalNotes)).toBe(false)
-  await page.getByRole('link', { name: 'Back to components' }).click()
-  await expect(page.locator('[data-gallery-list] > li > a')).toHaveCount(72)
-  await page.getByLabel('Find a component').fill('modal')
-  await expect(page.locator('[data-gallery-list] > li > a')).toHaveCount(1)
-  await page.getByRole('link', { name: 'Modal', exact: true }).click()
-  await expect(page.locator('#preview-host')).toHaveAttribute('data-component', 'modal')
-  await page.getByRole('button', { name: 'Show modal' }).click()
-  await expect(page.getByRole('dialog')).toBeVisible()
-  await page.goBack()
-  await expect(page.getByRole('navigation', { name: 'Components' })).toBeVisible()
-  expect(await page.locator('body').evaluate(element => element.style.overflow)).toBe('')
-  expect(await page.locator('[data-gallery-header]').evaluate(element => element.inert)).toBe(false)
   expect(errors).toEqual([])
 })
 
-test('fixed previews use real viewports and Setup copies a runnable page in the selected theme', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await openExample(page, 'tabs')
-  const size = page.getByRole('combobox', { name: 'Preview size' })
-  const preview = page.frameLocator('#preview-host > iframe')
-  await size.selectOption('Mobile')
-  const notes = preview.getByLabel('Deployment notes')
-  await notes.fill('Retain across sizes')
-  for (const [device, width] of [['Mobile', 390], ['Tablet', 768], ['Desktop', 1440]]) {
-    await size.selectOption(device)
-    await expect.poll(() => notes.evaluate(el => el.ownerDocument.defaultView.innerWidth)).toBe(width)
-  }
-  await page.getByRole('button', { name: 'Use paper theme' }).click()
-  await expect(preview.locator('body')).toHaveAttribute('data-is-paper', '')
-  await expect(notes).toHaveValue('Retain across sizes')
-  await page.getByRole('tab', { name: 'Setup' }).click()
-  await page.getByRole('button', { name: 'Copy complete page' }).click()
-  await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible()
-  const html = await page.evaluate(() => navigator.clipboard.readText())
-  expect(html).toContain(sourceOf('tabs'))
+test('application layout fills the canvas without extra scrolling', async ({ page }) => {
+  await page.goto('/iframe.html?id=application--default&viewMode=story')
+  await expect(page.locator('[data-vanilla-example="application"]')).toBeVisible()
+  const overflow = await page.evaluate(() => [
+    document.documentElement.scrollWidth - innerWidth,
+    document.documentElement.scrollHeight - innerHeight
+  ])
+  expect(overflow).toEqual([0, 0])
+})
+
+test('a standalone page can use the distributed runtime, theme and CSS', async ({ page }) => {
+  const html = `<!doctype html><link rel="stylesheet" href="./vanilla-tailwind.css">
+    <body data-is-paper><main id="example">${sourceOf('tabs')}</main>
+    <script src="./pocket-vue.iife.js"></script>
+    <script>PocketVue.createApp().mount('#example')</script>`
   await page.route('**/example.html', route => route.fulfill({ contentType: 'text/html', body: html }))
   await page.goto('/example.html')
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(243, 243, 243)')
@@ -81,10 +59,16 @@ test('copied tabs retain edited panels and support roving keyboard focus', async
 test('copied modal factory contains focus, isolates the background, restores focus and scroll, and survives rapid reopen', async ({ page, context }) => {
   const errors = captureErrors(page)
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await openExample(page, 'modal')
-  await page.getByRole('button', { name: 'Copy HTML', exact: true }).click()
+  await page.goto('/?path=/story/modal--default')
+  const canvas = page.frameLocator('#storybook-preview-iframe')
+  await canvas.getByRole('button', { name: 'Show modal' }).click()
+  await expect(canvas.getByRole('dialog')).toBeVisible()
+  const panel = page.getByRole('button', { name: 'Open addon panel' })
+  if (await panel.isVisible()) await panel.click()
+  await page.getByRole('tab', { name: 'Code', exact: true }).click()
+  await page.getByRole('button', { name: 'Copy', exact: true }).click()
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(sourceOf('modal').trimEnd())
   const copied = await page.evaluate(() => navigator.clipboard.readText())
-  expect(copied).toBe(sourceOf('modal'))
   expect(copied).toContain('function VanillaModal()')
   await mountCopy(page, copied)
   await page.evaluate(() => {

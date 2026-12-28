@@ -1,7 +1,0 @@
-{
-    "classes": {
-        "group": "Added to the parent wrapper so hover and focus-within states trigger tooltip visibility.",
-        "group-hover:visible": "Reveals the tooltip when the trigger element is hovered.",
-        "group-focus-within:visible": "Reveals the tooltip when the trigger element receives keyboard focus."
-    }
-}

@@ -3,7 +3,7 @@ import { defineConfig } from 'playwright/test'
 export default defineConfig({
   testDir: './tests',
   outputDir: './test-results/artifacts',
-  reporter: [['list'], ['json', { outputFile: './test-results/results.json' }]],
+  reporter: 'list',
   timeout: 30000,
   expect: { timeout: 5000 },
   workers: 1,

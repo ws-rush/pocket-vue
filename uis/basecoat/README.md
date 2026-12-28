@@ -4,7 +4,7 @@ Browse 66 representative [Basecoat](https://basecoatui.com) components. Each exa
 
 Small interactions use `v-scope`, event bindings, and reactive attributes directly in the markup. Complex examples include their factory in a plain `<script>` within the same file. There is no component runtime to import or custom directive to register.
 
-## Run the gallery
+## Run Storybook
 
 From the repository root:
 
@@ -14,7 +14,7 @@ pnpm pocket-vue build
 pnpm basecoat dev
 ```
 
-Open the address printed by Vite. The home page lists the components. Use `?element=tabs` to open an example.
+Open [Tabs in Storybook](http://localhost:6006/?path=/story/tabs--default). Search the sidebar for other examples. Use the toolbar to switch between light and dark themes.
 
 ## Copy a component into your project
 
@@ -35,11 +35,11 @@ Open the address printed by Vite. The home page lists the components. Use `?elem
 </script>
 ```
 
-The examples use Tailwind utilities directly. No Basecoat package or gallery files are required. Toggle `dark` on `<html>` for dark mode. Keep element IDs unique when placing multiple instances in one document.
+The examples use Tailwind utilities directly. No Basecoat package or Storybook files are required. Toggle `dark` on `<html>` for dark mode. Keep element IDs unique when placing multiple instances in one document.
 
-The HTML tab and **Copy HTML** return the complete canonical file, not the mutated preview DOM. Factory functions return independent state for each `v-scope` instance. Timers, observers, and manual listeners have component-local cleanup.
+Use **Copy** in the **Code** panel to copy the original HTML rather than the rendered DOM. Factory functions return independent state for each `v-scope` instance. Timers, observers, and manual listeners have component-local cleanup.
 
-When inserting HTML dynamically, browsers do not execute scripts assigned through `innerHTML`. Execute the included scripts before calling `createApp().mount()`, as the gallery does. Unmount the previous app before replacing mounted markup.
+When inserting HTML dynamically, browsers do not execute scripts assigned through `innerHTML`. Execute the included scripts before calling `createApp().mount()`, as the Storybook preview does. Unmount the previous app before replacing mounted markup.
 
 ## Build and verify
 
@@ -52,7 +52,7 @@ pnpm basecoat test
 
 The structure check verifies the complete inventory, inline script syntax, local IDs, and absence of shared component-runtime dependencies. Browser checks run against the production build at desktop and mobile widths. They exercise component behavior, keyboard input, source copying, independent copied instances, and remounting with `createApp()` alone.
 
-Open `sandbox.html?component=tabs&instances=2` in the development or preview server to inspect independent examples without the gallery. The sandbox loads only pocket-vue, component CSS, and the copied HTML with its inline scripts.
+Open `sandbox.html?component=tabs&instances=2` after running `pnpm basecoat preview` to inspect independent examples without Storybook. The sandbox loads only pocket-vue, component CSS, and the copied HTML with its inline scripts.
 
 ## Port scope
 
@@ -60,9 +60,9 @@ Each component has one representative example. This is not the complete Basecoat
 
 The markup and utility choices follow Basecoat 1.5.2's Nova style. Pocket-vue bindings supply interactive behavior. Native browser controls and CSS interactions remain native when no reactive behavior is needed.
 
-The chart is a static accessible SVG, not Chart.js. The calendar is a pocket-vue single-date grid, not Flatpickr. Date ranges, natural-language date parsing, conditional questionnaire branching, remote table data, and upstream imperative APIs are not implemented. Component pages identify these limits.
+The chart is a static accessible SVG, not Chart.js. The calendar is a pocket-vue single-date grid, not Flatpickr. Date ranges, natural-language date parsing, conditional questionnaire branching, remote table data, and upstream imperative APIs are not implemented. `data.json` lists these limits.
 
-The gallery prevents form submission because its previews have no backend. Copied HTML uses the form behavior written in the snippet. Example state resets on navigation or **Reset**, but switching between Preview and HTML preserves it.
+The Storybook preview prevents form submission because it has no backend. Copied HTML uses native form behavior. **Reload story** resets the example. Changing the theme or opening **Code** preserves your edits.
 
 ## Refresh upstream metadata and assets
 
@@ -81,11 +81,11 @@ Edit examples directly in `elements/`. The importer checks for a local example f
 
 - `elements/` contains the canonical preview and copied HTML.
 - `data.json` owns component metadata and the upstream revision.
-- `src/` contains the gallery code and its styles, not component implementations.
-- `theme.css` is the portable Tailwind theme. `components.css` adds source discovery for this gallery and its standalone fixture.
+- `.storybook/` configures stories and themes. `src/style.css` styles the preview.
+- `theme.css` is the portable Tailwind theme. `components.css` adds source discovery for Storybook and the standalone fixture.
 - `sandbox.html` mounts copied snippets using `createApp()` alone.
 - `scripts/` contains the reproducible importer and structure check.
-- `tests/` checks the rendered gallery and standalone component contract.
+- `tests/` checks Storybook previews and standalone components.
 
 ## License
 

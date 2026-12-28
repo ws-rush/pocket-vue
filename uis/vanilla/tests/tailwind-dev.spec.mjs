@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 
-test('development serves the shared stylesheet to copied examples and embedded frames', async ({ page, request }) => {
+test('development serves the shared stylesheet and embedded stories load the built fonts', async ({ page, request }) => {
   const server = await createServer({
     root,
     configFile: join(root, 'vite.config.js'),
@@ -24,8 +24,7 @@ test('development serves the shared stylesheet to copied examples and embedded f
     expect(await response.text()).toContain('.flex')
     expect(await response.text()).not.toContain('.p-button')
     expect(await response.text()).not.toContain('@apply')
-    await page.goto(`${base}/?element=code-examples/patterns-code-snippet-is-bordered`)
-    await expect(page.locator('#preview-host')).toHaveAttribute('data-component', 'code-examples/patterns-code-snippet-is-bordered')
+    await page.goto('/iframe.html?id=code--patterns-code-snippet-is-bordered&viewMode=story')
     const frame = page.frameLocator('iframe')
     const button = frame.getByRole('button', { name: 'Button', exact: true })
     await expect(button).toBeVisible()

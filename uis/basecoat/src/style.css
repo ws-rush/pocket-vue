@@ -1,6 +1,11 @@
 @import '../components.css';
-@source '../index.html';
-@source './main.js';
+#preview-host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(32rem, 100vh);
+  padding: clamp(0.75rem, 4vw, 2.5rem);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

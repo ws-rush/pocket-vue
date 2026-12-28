@@ -1,7 +1,10 @@
 @import '../components.css';
 
-@source '../index.html';
 @source '../elements';
-@source './main.js';
+
+#preview-host.example {
+  font-family: var(--font-sans);
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+}
 
 [v-cloak] { display: none; }

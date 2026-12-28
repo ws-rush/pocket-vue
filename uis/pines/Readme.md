@@ -4,7 +4,7 @@
 
 This directory adapts [DevDojo Pines](https://github.com/thedevdojo/pines) to [Pocket Vue](../../packages/pocket-vue).
 
-## Run the site
+## Run Storybook
 
 Run these commands from the repository root:
 
@@ -16,14 +16,14 @@ pnpm pines dev
 
 Pines imports the workspace library's built distribution. Rebuild `pocket-vue` after changing its source.
 
-## Build the deployed site
+## Build and preview Storybook
 
 ```bash
 pnpm pines build
 pnpm pines preview
 ```
 
-The output in `uis/pines/dist/` includes the compiled assets, catalog, and unchanged component and onboarding fragments. The existing loader fetches those fragments, executes their scripts, and mounts them with `createApp()`.
+Storybook writes the static site to `uis/pines/dist/`. It imports each HTML example, runs the inline scripts, and mounts the example with `createApp()`.
 
 Tailwind CSS 4 compiles the styles. Native browser APIs provide some overlay behavior. A popover is not a modal focus trap.
 
@@ -37,13 +37,11 @@ pnpm add -D @iconify/tailwind4 @iconify-json/lucide @iconify-json/heroicons @ico
 
 Copy `icons.json` to the directory where you run the build. Copy the `@plugin '@iconify/tailwind4'` block from `src/input.css` into your Tailwind entry. Make sure Tailwind scans your copied HTML, including any inline scripts that set icon classes. Iconify embeds the images in the compiled CSS.
 
-## Use the gallery
+## Browse and copy examples
 
-The home page lists guides, elements, and nested examples. Links use `?start=introduction`, `?element=tabs`, or `?element=tabs-examples/example-01`. Detail pages keep the Pines logo and Back to list link.
+Open [Tabs in Storybook](http://localhost:6007/?path=/story/tabs--default). Expand **Elements** to find components and their numbered examples. **Getting started** contains the three guides.
 
-Component pages offer Preview and HTML tabs. Switching views preserves the running example. Reset remounts the original example, while Copy HTML copies the exact fetched fragment, not the rendered DOM. Arrow keys, Home, and End navigate the view tabs. The development server serves fragments unchanged so copied HTML does not include Vite's development script.
-
-The theme button changes gallery chrome and the HTML panel. It remembers your choice in `pines-theme` local storage when available. Unchanged snippets keep their authored colors on a light preview panel. Failed catalog or fragment requests show an error instead of an empty preview.
+Use **Copy** in the **Code** panel to copy the original HTML. Opening the panel preserves your edits. **Reload story** resets the example. The theme menu switches the Storybook interface between light and dark. The URL stores your choice. Previews keep their original light colors.
 
 ## Run browser checks
 
@@ -61,16 +59,7 @@ To use system Chromium instead:
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm pines test
 ```
 
-Run the development-source check and the gallery checks after building:
-
-```bash
-pnpm pines test:dev
-PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium pnpm pines test tests/gallery.spec.mjs
-```
-
-The suite opens the production build at desktop and mobile widths. Gallery checks cover navigation, themes, exact source and clipboard contents, state preservation, reset, keyboard tabs, and fetch errors. PR CI also runs interaction and visibility tests. Separate verifier tests reject hidden, transparent, and offscreen components, even when site chrome remains visible.
-
-Reports and browser diagnostics go to `uis/pines/test-results/`. Missing images and failed browser operations remain failures.
+The suite checks components and Storybook in desktop and mobile Chromium. It covers keyboard interaction, navigation, themes, copying HTML, and resetting examples.
 
 ## Record API opportunities
 

@@ -1,4 +1,16 @@
-import { test, expect, openComponent } from './browser.mjs'
+import { test, expect } from 'playwright/test'
+
+test.afterEach(async ({ page }) => {
+  expect(await page.pageErrors()).toEqual([])
+  const errors = (await page.consoleMessages()).filter(message => message.type() === 'error')
+  expect(errors.map(message => message.text())).toEqual([])
+})
+
+async function openComponent(page, slug) {
+  await page.goto(`/iframe.html?id=${slug}--default&viewMode=story`)
+  await expect(page.locator('#content > :visible').first()).toBeVisible()
+  await page.locator('#content img[src]').evaluateAll(images => Promise.all(images.map(image => image.decode())))
+}
 
 for (const component of ['popover', 'dropdown-menu']) {
   test(`${component} opens, dismisses with Escape, and closes outside`, async ({ page }) => {
@@ -15,6 +27,7 @@ for (const component of ['popover', 'dropdown-menu']) {
 }
 
 test('date-picker selects a day and navigates months', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-01-15T12:00:00Z'))
   await openComponent(page, 'date-picker')
   await expect(page.getByPlaceholder('Select date')).toHaveValue('Jan 15, 2026')
   await page.getByPlaceholder('Select date').click()
@@ -55,24 +68,17 @@ test('accordion keeps keyboard toggling and only one section open', async ({ pag
   await openComponent(page, 'accordion')
   const radios = page.locator('#content input.sr-only')
   await expect(radios).toHaveCount(3)
-  // the collapse panel is the grid div after each header label; collapsed
-  // text is clipped but keeps a layout box, so the panel container (zero
-  // height when closed) is the reliable visibility target
   const panel1 = page.locator('label[for="accordion-1"] + div')
   const panel2 = page.locator('label[for="accordion-2"] + div')
 
-  // keyboard: select the first section with Space (native radio semantics)
   await radios.nth(0).press('Space')
   await expect(panel1).toBeVisible()
 
-  // radio group semantics: selecting the second section closes the first
   await radios.nth(1).press('Space')
   await expect(radios.nth(1)).toBeChecked()
   await expect(panel2).toBeVisible()
   await expect(panel1).not.toBeVisible()
 
-  // the open section exposes its close overlay (the hidden close radio), so
-  // clicking the open header collapses it
   await page.locator('label[for="accordion-close"]:visible').click()
   await expect(radios.nth(1)).not.toBeChecked()
   await expect(panel2).not.toBeVisible()
@@ -94,14 +100,11 @@ test('toast pops, dismisses on click, and auto-dismisses', async ({ page }) => {
   await pop.click()
   const toast = page.locator('#content li').filter({ hasText: 'Default Toast Notification' })
   await expect(toast).toHaveCount(1)
-  // entry (@starting-style transition) settles at fully visible
   await expect(toast.locator('span').first()).toHaveCSS('opacity', '1', { timeout: 3000 })
 
-  // the X dismiss: the burn-out animation ends and the toast is removed
   await toast.locator('span.absolute.right-0').click()
   await expect(page.locator('#content li')).toHaveCount(0, { timeout: 3000 })
 
-  // auto-dismiss: the toast-life animation fires animationend and removes it
   await pop.click()
   await expect(page.locator('#content li').filter({ hasText: 'Default Toast Notification' })).toHaveCount(1)
   await expect(page.locator('#content li')).toHaveCount(0, { timeout: 9000 })
@@ -110,10 +113,8 @@ test('toast pops, dismisses on click, and auto-dismisses', async ({ page }) => {
 test('banner enters after a delay and cycles hidden/visible on close', async ({ page }) => {
   await openComponent(page, 'banner')
   const banner = page.locator('#content > div').first()
-  // entrance: 300ms animation delay, then visible and clickable
   await expect(banner).toHaveCSS('pointer-events', 'auto', { timeout: 4000 })
 
-  // the X hides it (~300ms), keeps it hidden ~1s, then it returns
   await banner.locator('button').click()
   await expect(banner).toHaveCSS('pointer-events', 'none', { timeout: 3000 })
   await expect(banner).toHaveCSS('pointer-events', 'auto', { timeout: 4000 })
@@ -124,7 +125,6 @@ test('copy-to-clipboard shows the notification for three seconds', async ({ page
   await page.getByRole('button', { name: 'Copy to Clipboard' }).click()
   const copied = page.getByText('Copied to Clipboard', { exact: true })
   await expect(copied).toBeVisible()
-  // the CSS clock reverts the state at 3s; v-show hides the notification
   await expect(copied).not.toBeVisible({ timeout: 6000 })
 })
 
@@ -147,8 +147,6 @@ test('rating shows the flash label for two seconds', async ({ page }) => {
   await expect(first).toHaveCSS('mask-image', /data:image\/svg\+xml/)
   await expect(first).not.toHaveCSS('mask-image', empty)
   const label = page.getByText('Rated 3 Stars', { exact: true })
-  // the existing transition fades the label in
   await expect(label).toHaveCSS('opacity', '1', { timeout: 3000 })
-  // the CSS clock reverts the flag at 2s; the label fades out
   await expect(label).toHaveCSS('opacity', '0', { timeout: 6000 })
 })

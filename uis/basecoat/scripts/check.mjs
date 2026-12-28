@@ -34,8 +34,7 @@ for (const component of catalog.components) {
   }
   assert.ok(['native', 'pocket-vue'].includes(component.engine), `${component.slug} declares a behavior engine`)
 }
-assert.ok(!(await readdir(resolve(root, 'src'))).includes('runtime'), 'The old component runtime is deleted after migration')
-for (const file of ['src/main.js', 'sandbox.html']) {
+for (const file of ['.storybook/preview.js', 'sandbox.html']) {
   const code = await readFile(resolve(root, file), 'utf8')
   assert.ok(!/\.directive\(|src\/runtime|\.\/runtime/.test(code), `${file} mounts examples using createApp alone`)
 }

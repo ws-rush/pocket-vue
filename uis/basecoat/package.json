@@ -6,8 +6,10 @@
   "description": "Basecoat UI components powered by pocket-vue",
   "license": "MIT",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "pnpm storybook",
+    "storybook": "storybook dev -p 6006",
+    "build": "pnpm build-storybook",
+    "build-storybook": "storybook build -o dist && vite build --emptyOutDir=false && node .storybook/check-stories.mjs",
     "preview": "vite preview",
     "test": "playwright test",
     "check": "node scripts/check.mjs",
@@ -19,9 +21,12 @@
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.170",
     "@iconify/tailwind4": "^1.2.3",
+    "@storybook/addon-docs": "11.1.1",
+    "@storybook/html-vite": "11.1.1",
     "@tailwindcss/vite": "^4.3.3",
     "playwright": "1.56.1",
+    "storybook": "11.1.1",
     "tailwindcss": "^4.3.3",
-    "vite": "^5.4.11"
+    "vite": "^7.3.8"
   }
 }

@@ -1,7 +1,0 @@
-{
-    "classes": {
-        "group": "Added to the parent wrapper to coordinate hover states between trigger and card.",
-        "delay-500": "Applies a 500ms delay when the mouse leaves, giving the user time to move across the gap to the card.",
-        "group-hover:delay-[600ms]": "Delays the card appearance by 600ms on hover to avoid accidental activation."
-    }
-}

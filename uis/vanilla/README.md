@@ -1,6 +1,6 @@
 # Vanilla Framework with pocket-vue
 
-519 copyable examples based on Canonical’s Vanilla Framework 4.61.0. The gallery uses pocket-vue for behavior and Tailwind CSS v4 for styling.
+519 copyable examples based on Canonical’s Vanilla Framework 4.61.0. The stories use pocket-vue for behavior and Tailwind CSS v4 for styling.
 
 ## Run
 
@@ -12,13 +12,13 @@ pnpm pocket-vue build
 pnpm vanilla dev
 ```
 
-Run `pnpm vanilla build` for production. Run `pnpm vanilla test` after building to check the gallery, copied controls and Tailwind integration in desktop and mobile Chromium. The tests start their own preview on port 4182. They use `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, `/usr/bin/chromium`, or Playwright’s installed Chromium.
+Run `pnpm vanilla build` for production. Run `pnpm vanilla test` after building to check Storybook, copied controls and Tailwind integration in desktop and mobile Chromium. The tests start their own preview on port 4182. They use `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, `/usr/bin/chromium`, or Playwright’s installed Chromium.
 
 ## Preview and copy
 
-Choose **Light**, **Dark** or **Paper**. The default preview fits the gallery. Desktop (1440px), tablet (768px) and mobile (390px) use a separate viewport so breakpoints and scripts respond to its width. Switching between Fit and a fixed viewport starts a fresh example.
+Open [Tabs in Storybook](http://localhost:6008/?path=/story/tabs--default). Browse by section and component in the sidebar. Use the toolbar to select a light, dark, or paper theme. **Viewport size** changes the preview width without resetting the example.
 
-**HTML** highlights the source without changing what **Copy HTML** copies. **Setup** provides the build commands and a complete HTML page using the selected theme. Save it as `uis/vanilla/dist/example.html` after building, run `pnpm vanilla preview` and visit `/example.html`. Copy the page elsewhere before rebuilding, as Vite clears `dist/`.
+Choose **Copy** in the **Code** panel to copy the original HTML. To run it outside Storybook, use the template below.
 
 ## Embed a snippet
 
@@ -33,11 +33,11 @@ Load `dist/vanilla-tailwind.css`, paste the complete HTML from `elements/` (incl
 <script>PocketVue.createApp().mount('#example')</script>
 ```
 
-The production build includes `dist/pocket-vue.iife.js` and its MIT license. Keep `dist/fonts/` and `dist/images/` beside the stylesheet and HTML. The gallery is not required. When repeating an example, give its IDs and references unique names.
+The production build includes `dist/pocket-vue.iife.js` and its MIT license. Keep `dist/fonts/` and `dist/images/` beside the stylesheet and HTML. You don't need Storybook to run the copied example. When repeating an example, give its IDs and references unique names.
 
-## Maintain the gallery
+## Maintain the stories
 
-- Edit the HTML in `elements/` directly. Each example owns its markup, classes and behavior. `data.json` lists routes, sources and limitations. No generation step is required.
+- Edit the HTML in `elements/` directly. Each example owns its markup, classes and behavior. `data.json` lists components, sections, sources, and limitations. Restart Storybook after changing the catalog.
 - `components.css` imports `tailwind.css` and `styles/icons.css`. To compile the examples in another Tailwind 4 project, install `@iconify/tailwind4`, copy `icons.json` to the build working directory, import `components.css`, and add `@source` for your HTML. The prebuilt stylesheet needs no plugin at runtime.
 - `icons.json` contains the Vanilla Framework icon set. Use `iconify vanilla--plus size-icon` for a mask that follows the text color. Use `iconify-color` for multicolor icons. The image utilities in `styles/icons.css` preserve native control layout and nested themes.
 - Use `data-is-light`, `data-is-dark` or `data-is-paper` on the body or a nested region. Use semantic colors such as `bg-canvas`, `text-ink`, `text-muted`, `border-edge` and `bg-field`.
@@ -49,4 +49,4 @@ The production build includes `dist/pocket-vue.iife.js` and its MIT license. Kee
 
 The examples and styles adapt [Vanilla Framework 4.61.0](https://github.com/canonical/vanilla-framework/tree/0afdee45c2e14373e9c0df9c3f846148f08f84c9) by Canonical Ltd. Retain the attribution in each example, `LICENSE.vanilla` and `LICENSE.GPL-3.0`. pocket-vue is MIT licensed.
 
-Ubuntu fonts retain their licence and notices under `public/fonts/ubuntu/`. Keep `public/images/vanilla/` intact, including `SOURCES.json`, `NOTICE.txt`, the CC BY-SA 4.0 text and asset-specific notices. Third-party marks remain subject to their owners’ rights. Code examples were highlighted with PrismJS (`LICENSE.prism`); no Prism runtime is required. The gallery loads highlight.js (`dist/LICENSE.highlight.js`) on demand for the HTML view. Copied examples do not depend on it.
+Ubuntu fonts retain their licence and notices under `public/fonts/ubuntu/`. Keep `public/images/vanilla/` intact, including `SOURCES.json`, `NOTICE.txt`, the CC BY-SA 4.0 text and asset-specific notices. Third-party marks remain subject to their owners’ rights. Code examples were highlighted with PrismJS (`LICENSE.prism`); no Prism runtime is required.

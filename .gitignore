@@ -6,6 +6,7 @@ explorations
 conductor/
 
 dist/
+uis/*/.storybook/generated/
 **/.vitepress/cache/
 **/.vitepress/dist/
 AGENTS.md

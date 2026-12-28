@@ -6,11 +6,12 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "pnpm storybook",
+    "storybook": "storybook dev -p 6007",
+    "build": "pnpm build-storybook",
+    "build-storybook": "storybook build -o dist && node .storybook/check-stories.mjs",
     "preview": "vite preview",
-    "test": "playwright test",
-    "test:dev": "node --test tests/dev-source.test.mjs"
+    "test": "playwright test"
   },
   "dependencies": {
     "pocket-vue": "workspace:*"
@@ -20,13 +21,13 @@
     "@iconify-json/lucide": "^1.2.170",
     "@iconify-json/ph": "^1.2.2",
     "@iconify/tailwind4": "^1.2.3",
+    "@storybook/addon-docs": "11.1.1",
+    "@storybook/html-vite": "11.1.1",
     "@tailwindcss/typography": "^0.5.15",
     "@tailwindcss/vite": "^4.3.3",
     "playwright": "1.56.1",
+    "storybook": "11.1.1",
     "tailwindcss": "^4.3.3",
-    "vite": "^5.4.11"
-  },
-  "allowScripts": {
-    "esbuild@0.21.5": true
+    "vite": "^7.3.8"
   }
 }
