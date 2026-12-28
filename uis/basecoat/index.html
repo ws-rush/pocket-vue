@@ -10,7 +10,7 @@
   <body class="font-[ui-sans-serif,system-ui,sans-serif]">
     <main class="max-w-[1100px] p-10 max-[600px]:px-5 max-[600px]:py-6" id="gallery" v-scope="Gallery()" @vue:mounted="init" v-cloak>
       <header class="mb-8 flex items-center justify-between gap-5">
-        <a class="inline-flex items-center gap-2.5 text-2xl font-bold max-[600px]:text-[21px]" href="./" @click.prevent="select(null)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m3 19 16-16m-9 18 11-11"/></svg>Basecoat</a>
+        <a class="inline-flex items-center gap-2.5 text-2xl font-bold max-[600px]:text-[21px]" href="./" @click.prevent="select(null)"><span aria-hidden="true" class="iconify basecoat--logo size-6"></span>Basecoat</a>
         <button class="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-md border border-border bg-background bg-clip-padding px-2.5 text-[0.8rem] leading-[1.42857] font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50" type="button" @click="toggleTheme" :aria-label="dark ? 'Use light theme' : 'Use dark theme'">{{ dark ? 'Light theme' : 'Dark theme' }}</button>
       </header>
       <a class="inline-block text-sm text-blue-600 underline underline-offset-2 dark:text-blue-300" href="./" @click.prevent="select(null)" v-show="selectedSlug">← All components</a>

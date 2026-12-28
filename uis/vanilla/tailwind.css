@@ -245,8 +245,7 @@
     to { transform: translateX(-100%); }
   }
 
-  /* Local images: bg-select-chevron, bg-suru-25-75, etc. */
-  --background-image-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23000' d='M8.187 11.748l6.187-6.187-1.06-1.061-5.127 5.127L3.061 4.5 2 5.561z'/%3E%3C/svg%3E");
+  /* Local images: bg-suru-25-75, etc. */
   --background-image-suru-25-75: url("./public/images/vanilla/505636a6-0000_suru-main-25x75-light-8a365f14da576e70.png");
   --background-image-suru-50-50: url("./public/images/vanilla/e66e280b-0001_suru-main-50x50-light-833bab47702ccaa9.png");
   --background-image-suru-fan-top-right: url("./public/images/vanilla/ed94a429-0000_suru-corner-fan--top-right-light-f97bc8b485f61e3e.jpg");
@@ -299,7 +298,6 @@
     --color-pressed: #e0e0e0;
   }
   [data-is-light], [data-is-paper] {
-    --background-image-select-chevron: --theme(--background-image-select-chevron inline);
     --background-image-suru-25-75: --theme(--background-image-suru-25-75 inline);
     --background-image-suru-50-50: --theme(--background-image-suru-50-50 inline);
     --background-image-suru-fan-top-right: --theme(--background-image-suru-fan-top-right inline);
@@ -309,7 +307,6 @@
     --background-image-suru-divider: --theme(--background-image-suru-divider inline);
   }
   [data-is-dark] {
-    --background-image-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23fff' d='M8.187 11.748l6.187-6.187-1.06-1.061-5.127 5.127L3.061 4.5 2 5.561z'/%3E%3C/svg%3E");
     --background-image-suru-25-75: url("./public/images/vanilla/7ccd4f39-0003_suru-main-25x75-dark-3384b4e36b1b044b.png");
     --background-image-suru-50-50: url("./public/images/vanilla/70c2bbcd-0002_suru-main-50x50-dark-a05e365727b69e09.png");
     --background-image-suru-fan-top-right: url("./public/images/vanilla/fd6ef995-0001_suru-corner-fan--top-right-dark-4660cffce66032b5.jpg");

@@ -17,18 +17,10 @@
                     </div>
                 </div>
                 <div :class="{ '-translate-x-full' : !fullscreenMenu }" class="flex fixed inset-0 z-10 flex-col justify-center items-start py-10 pl-16 space-y-5 w-screen h-screen font-bold bg-white transition duration-300 transform ease">
-                    <svg onclick="window.location='#_'" preserveAspectRatio="xMinYMin meet" viewBox="0 0 56 18" class="pl-10 w-full h-full text-left uppercase cursor-pointer hover:text-blue-600">
-                        <text x="0" y="15" class="block w-full" text-anchor="start" fill="currentColor">Home</text>
-                    </svg>
-                    <svg onclick="window.location='#_'" preserveAspectRatio="xMinYMin meet" viewBox="0 0 56 18" class="pl-10 w-full h-full text-left uppercase cursor-pointer hover:text-blue-600">
-                        <text x="0" y="15" class="block w-full" fill="currentColor">Features</text>
-                    </svg>
-                    <svg onclick="window.location='#_'" preserveAspectRatio="xMinYMin meet" viewBox="0 0 56 18" class="pl-10 w-full h-full text-left uppercase cursor-pointer hover:text-blue-600">
-                        <text x="0" y="15" class="block w-full" fill="currentColor">Pricing</text>
-                    </svg>
-                    <svg onclick="window.location='#_'" preserveAspectRatio="xMinYMin meet" viewBox="0 0 56 18" class="pl-10 w-full h-full text-left uppercase cursor-pointer hover:text-blue-600">
-                        <text x="0" y="15" class="block w-full" fill="currentColor">About</text>
-                    </svg>
+                    <a href="#_" class="flex items-center pl-10 w-full h-full text-[min(14vh,(100vw-7rem)/6)] leading-none uppercase hover:text-blue-600">Home</a>
+                    <a href="#_" class="flex items-center pl-10 w-full h-full text-[min(14vh,(100vw-7rem)/6)] leading-none uppercase hover:text-blue-600">Features</a>
+                    <a href="#_" class="flex items-center pl-10 w-full h-full text-[min(14vh,(100vw-7rem)/6)] leading-none uppercase hover:text-blue-600">Pricing</a>
+                    <a href="#_" class="flex items-center pl-10 w-full h-full text-[min(14vh,(100vw-7rem)/6)] leading-none uppercase hover:text-blue-600">About</a>
                 </div>
             </div>
             <!-- End Fullscreen Menu -->

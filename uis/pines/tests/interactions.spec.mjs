@@ -128,10 +128,24 @@ test('copy-to-clipboard shows the notification for three seconds', async ({ page
   await expect(copied).not.toBeVisible({ timeout: 6000 })
 })
 
+test('command search renders the icon for a non-default result', async ({ page }) => {
+  await openComponent(page, 'command')
+  const content = page.locator('#content')
+  await content.getByRole('textbox').fill('keyboard')
+  const result = content.getByText('Keyboard Settings', { exact: true })
+  await expect(result).toBeVisible()
+  await expect(result.locator('..').locator('[aria-hidden="true"]')).toHaveCSS('mask-image', /data:image\/svg\+xml/)
+})
+
 test('rating shows the flash label for two seconds', async ({ page }) => {
   await openComponent(page, 'rating')
   const stars = page.locator('#content ul > li')
+  const first = stars.first().locator(':visible')
+  const empty = await first.evaluate(icon => getComputedStyle(icon).maskImage)
+  expect(empty).toContain('data:image/svg+xml')
   await stars.nth(2).click()
+  await expect(first).toHaveCSS('mask-image', /data:image\/svg\+xml/)
+  await expect(first).not.toHaveCSS('mask-image', empty)
   const label = page.getByText('Rated 3 Stars', { exact: true })
   // the existing transition fades the label in
   await expect(label).toHaveCSS('opacity', '1', { timeout: 3000 })

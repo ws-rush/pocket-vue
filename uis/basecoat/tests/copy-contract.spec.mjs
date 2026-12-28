@@ -37,6 +37,32 @@ async function mountCopied(page, slug) {
   return errors
 }
 
+test('copied command options and native controls render their icons', async ({ page }) => {
+  await mountCopied(page, 'command')
+  const options = page.getByRole('option')
+  await expect(options).toHaveCount(6)
+  const masks = await options.evaluateAll(rows => rows.map(row => getComputedStyle(row.firstElementChild).maskImage))
+  expect(new Set(masks).size).toBe(6)
+  for (const mask of masks) expect(mask).toContain('data:image/svg+xml')
+
+  await mountCopied(page, 'checkbox')
+  const checkbox = page.locator('#terms-checkbox')
+  await checkbox.check()
+  expect(await checkbox.evaluate(input => getComputedStyle(input, '::after').maskImage)).toContain('data:image/svg+xml')
+
+  await mountCopied(page, 'toggle')
+  const bookmark = page.getByText('Bookmark', { exact: true })
+  const icon = bookmark.locator('[aria-hidden="true"]')
+  const outline = await icon.evaluate(element => getComputedStyle(element).maskImage)
+  expect(outline).toContain('data:image/svg+xml')
+  await bookmark.click()
+  await expect(icon).not.toHaveCSS('mask-image', outline)
+  await expect(icon).toHaveCSS('mask-image', /data:image\/svg\+xml/)
+
+  await mountCopied(page, 'native-select')
+  await expect(page.locator('select').first()).toHaveCSS('background-image', /data:image\/svg\+xml/)
+})
+
 test('literal copied tabs need only pocket-vue and CSS, not gallery JavaScript', async ({ page }) => {
   const errors = await mountCopied(page, 'tabs')
   await page.getByRole('tab', { name: 'Password' }).click()

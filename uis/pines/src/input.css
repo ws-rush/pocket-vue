@@ -1,8 +1,12 @@
 @import 'tailwindcss';
 
 @plugin '@tailwindcss/typography';
-
-
+@plugin '@iconify/tailwind4' {
+  prefixes: lucide, heroicons, ph, pines;
+  icon-sets: from-json(pines, ./icons.json);
+  scale: 0;
+  square: false;
+}
 
 /*
   Tailwind v4.3 replaced the default sans stack with a longer one that

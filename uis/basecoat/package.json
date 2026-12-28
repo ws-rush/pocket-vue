@@ -17,6 +17,8 @@
     "pocket-vue": "workspace:*"
   },
   "devDependencies": {
+    "@iconify-json/lucide": "^1.2.170",
+    "@iconify/tailwind4": "^1.2.3",
     "@tailwindcss/vite": "^4.3.3",
     "playwright": "1.56.1",
     "tailwindcss": "^4.3.3",

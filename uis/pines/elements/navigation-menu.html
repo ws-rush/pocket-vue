@@ -5,14 +5,14 @@
                 <button
                     :class="{ 'bg-neutral-100' : navigationMenu=='getting-started', 'hover:bg-neutral-100' : navigationMenu!='getting-started' }" @mouseover="navigationMenuOpen=true; navigationMenuReposition($el); navigationMenu='getting-started'" @mouseleave="navigationMenuLeave()" class="inline-flex justify-center items-center px-4 py-2 w-max h-10 text-sm font-medium rounded-md transition-colors hover:text-neutral-900 focus:outline-none disabled:opacity-50 disabled:pointer-events-none group">
                     <span>Getting started</span> 
-                    <svg :data-rotate="navigationMenuOpen==true && navigationMenu == 'getting-started'" class="relative top-[1px] ml-1 h-3 w-3 ease-out duration-300 transition-transform data-[rotate=true]:-rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    <span :data-rotate="navigationMenuOpen==true && navigationMenu == 'getting-started'" aria-hidden="true" class="iconify lucide--chevron-down relative top-[1px] ml-1 h-3 w-3 ease-out duration-300 transition-transform data-[rotate=true]:-rotate-180"></span>
                 </button>
             </li>
             <li>
                 <button 
                     :class="{ 'bg-neutral-100' : navigationMenu=='learn-more', 'hover:bg-neutral-100' : navigationMenu!='learn-more' }" @mouseover="navigationMenuOpen=true; navigationMenuReposition($el); navigationMenu='learn-more'" @mouseleave="navigationMenuLeave()" class="inline-flex justify-center items-center px-4 py-2 w-max h-10 text-sm font-medium rounded-md transition-colors hover:text-neutral-900 focus:outline-none disabled:opacity-50 disabled:pointer-events-none bg-background hover:bg-neutral-100 group">
                     <span>Learn More</span>
-                    <svg :data-rotate="navigationMenuOpen==true && navigationMenu == 'learn-more'" class="relative top-[1px] ml-1 h-3 w-3 ease-out duration-300 transition-transform data-[rotate=true]:-rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    <span :data-rotate="navigationMenuOpen==true && navigationMenu == 'learn-more'" aria-hidden="true" class="iconify lucide--chevron-down relative top-[1px] ml-1 h-3 w-3 ease-out duration-300 transition-transform data-[rotate=true]:-rotate-180"></span>
                 </button>
             </li>
             <li>
@@ -31,7 +31,7 @@
             <div v-show="navigationMenu == 'getting-started'" class="flex gap-x-3 justify-center items-stretch p-6 w-full max-w-2xl">
                 <div class="flex-shrink-0 pt-28 pb-7 w-48 bg-gradient-to-br to-black rounded from-neutral-800">
                     <div class="relative px-7 space-y-1.5 text-white">
-                        <svg class="block w-auto h-9" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M67.683 89.217h44.634l30.9 53.218H36.783l30.9-53.218Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M77.478 120.522h21.913v46.956H77.478v-46.956Zm-34.434-29.74 45.59-78.26 46.757 78.26H43.044Z" fill="currentColor"/></svg>
+                        <span aria-hidden="true" class="iconify pines--tree block w-9 h-9"></span>
                         <span class="block font-bold">Pines UI</span>
                         <span class="block text-sm opacity-60">An Alpine and Tailwind UI library</span>
                     </div>

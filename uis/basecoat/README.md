@@ -18,7 +18,7 @@ Open the address printed by Vite. The home page lists the components. Use `?elem
 
 ## Copy a component into your project
 
-1. Copy `theme.css` and `LICENSE.basecoat.md` into your Tailwind CSS v4 project. Import the theme once in your CSS entry point and point `@source` at your templates. The theme includes Tailwind, Nova colors, fonts, radii, and native control styles.
+1. Install the icon dependencies with `pnpm add -D @iconify/tailwind4 @iconify-json/lucide`. Copy `theme.css`, `icons.json`, and `LICENSE.basecoat.md` into your Tailwind CSS v4 project. Keep `icons.json` in the directory where you run the build. Import the theme once and point `@source` at your templates.
 
 ```css
 @import './theme.css';

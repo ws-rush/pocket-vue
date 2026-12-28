@@ -16,13 +16,13 @@
         class="fixed inset-0 z-99 w-screen h-screen max-w-none max-h-none p-0 m-0 bg-black/50 border-0 flex items-center justify-center select-none cursor-zoom-out transition-all duration-300 ease-in-out opacity-0 pointer-events-none data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto backdrop:bg-transparent outline-none" v-cloak>
         <div class="flex relative justify-center items-center w-11/12 xl:w-4/5 h-11/12"> 
             <div @click.stop="imageGalleryPrev()" class="flex absolute left-0 justify-center items-center w-14 h-14 text-white rounded-full translate-x-10 cursor-pointer xl:-translate-x-24 2xl:-translate-x-32 bg-white/10 hover:bg-white/20">
-                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+                <span aria-hidden="true" class="iconify heroicons--chevron-left w-6 h-6"></span>
             </div>
             <img 
                 :data-open="imageGalleryOpened" 
                 class="object-contain object-center w-full h-full select-none cursor-zoom-out transition-all duration-300 ease-in-out opacity-0 scale-50 data-[open=true]:opacity-100 data-[open=true]:scale-100" :src="imageGalleryActiveUrl" alt="">
             <div @click.stop="imageGalleryNext()" class="flex absolute right-0 justify-center items-center w-14 h-14 text-white rounded-full -translate-x-10 cursor-pointer xl:translate-x-24 2xl:translate-x-32 bg-white/10 hover:bg-white/20">
-                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                <span aria-hidden="true" class="iconify heroicons--chevron-right w-6 h-6"></span>
             </div>
         </div>
     </dialog>

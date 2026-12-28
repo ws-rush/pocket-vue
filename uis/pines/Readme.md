@@ -27,6 +27,16 @@ The output in `uis/pines/dist/` includes the compiled assets, catalog, and uncha
 
 Tailwind CSS 4 compiles the styles. Native browser APIs provide some overlay behavior. A popover is not a modal focus trap.
 
+## Use icons in copied examples
+
+Install the Tailwind 4 plugin and icon sets in your project:
+
+```sh
+pnpm add -D @iconify/tailwind4 @iconify-json/lucide @iconify-json/heroicons @iconify-json/ph
+```
+
+Copy `icons.json` to the directory where you run the build. Copy the `@plugin '@iconify/tailwind4'` block from `src/input.css` into your Tailwind entry. Make sure Tailwind scans your copied HTML, including any inline scripts that set icon classes. Iconify embeds the images in the compiled CSS.
+
 ## Use the gallery
 
 The home page lists guides, elements, and nested examples. Links use `?start=introduction`, `?element=tabs`, or `?element=tabs-examples/example-01`. Detail pages keep the Pines logo and Back to list link.

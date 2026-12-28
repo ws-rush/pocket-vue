@@ -38,7 +38,8 @@ The production build includes `dist/pocket-vue.iife.js` and its MIT license. Kee
 ## Maintain the gallery
 
 - Edit the HTML in `elements/` directly. Each example owns its markup, classes and behavior. `data.json` lists routes, sources and limitations. No generation step is required.
-- `components.css` is the public Tailwind entry. It imports the design system in `tailwind.css` and the SVG backgrounds in `styles/icons.css`. `src/style.css` registers the gallery sources. In another Tailwind project, import `components.css` and add `@source` for the copied HTML.
+- `components.css` imports `tailwind.css` and `styles/icons.css`. To compile the examples in another Tailwind 4 project, install `@iconify/tailwind4`, copy `icons.json` to the build working directory, import `components.css`, and add `@source` for your HTML. The prebuilt stylesheet needs no plugin at runtime.
+- `icons.json` contains the Vanilla Framework icon set. Use `iconify vanilla--plus size-icon` for a mask that follows the text color. Use `iconify-color` for multicolor icons. The image utilities in `styles/icons.css` preserve native control layout and nested themes.
 - Use `data-is-light`, `data-is-dark` or `data-is-paper` on the body or a nested region. Use semantic colors such as `bg-canvas`, `text-ink`, `text-muted`, `border-edge` and `bg-field`.
 - Use `text-title font-strong` or `text-title font-fine` for large headings, `text-heading` for smaller headings, and `max-w-prose` for readable copy.
 - `grid grid-cols-page gap-x-gutter` gives 4/4/8 columns. `grid-cols-row` gives 4/6/12. The main breakpoints are `sm:` (620px) and `lg:` (1036px).

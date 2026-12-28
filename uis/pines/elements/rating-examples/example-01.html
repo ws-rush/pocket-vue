@@ -6,13 +6,13 @@
     <ul class="flex">
         <template v-for="star in max_stars">
             <li @mouseover="hoverStar(star)" @mouseleave="mouseLeftStar" @click="rate(star)" class="px-1 cursor-pointer" :class="{ 'text-gray-400 cursor-not-allowed': disabled}">
-                <svg v-show="star > stars" class="w-6 h-6 text-pink-600 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><path d="M128,224S24,168,24,102A54,54,0,0,1,78,48c22.59,0,41.94,12.31,50,32,8.06-19.69,27.41-32,50-32a54,54,0,0,1,54,54C232,168,128,224,128,224Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
-                <svg v-show="star <= stars" class="w-6 h-6 text-pink-600 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><path d="M128,224S24,168,24,102A54,54,0,0,1,78,48c22.59,0,41.94,12.31,50,32,8.06-19.69,27.41-32,50-32a54,54,0,0,1,54,54C232,168,128,224,128,224Z" opacity="0.2"/><path d="M128,224S24,168,24,102A54,54,0,0,1,78,48c22.59,0,41.94,12.31,50,32,8.06-19.69,27.41-32,50-32a54,54,0,0,1,54,54C232,168,128,224,128,224Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
+                <span v-show="star > stars" aria-hidden="true" class="iconify ph--heart w-6 h-6 text-pink-600"></span>
+                <span v-show="star <= stars" aria-hidden="true" class="iconify ph--heart-fill w-6 h-6 text-pink-600"></span>
             </li>
         </template>
     </ul>
     <button v-show="value" @click="reset" class="absolute right-0 inline-flex items-center justify-center w-5 h-5 -mr-1 text-xs text-pink-600 translate-x-full bg-pink-100 rounded-full hover:bg-pink-400 hover:text-white">
-        <svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><line x1="200" y1="56" x2="56" y2="200" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="200" y1="200" x2="56" y2="56" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
+        <span aria-hidden="true" class="iconify ph--x w-3 h-3"></span>
     </button>
 </div>
 </div>

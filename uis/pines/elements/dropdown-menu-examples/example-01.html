@@ -23,7 +23,7 @@
         <div class="relative w-full group">
             <div class="flex cursor-default select-none items-center rounded px-2 hover:bg-neutral-100 py-1.5 outline-none">
                 <span>More Tools</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 ml-auto"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                <span aria-hidden="true" class="iconify lucide--chevron-right w-4 h-4 ml-auto"></span>
             </div>
             <div data-submenu class="absolute top-0 right-0 invisible mr-1 duration-200 ease-out translate-x-full opacity-0 group-hover:mr-0 group-hover:visible group-hover:opacity-100">
                 <div class="z-50 min-w-32 overflow-hidden rounded-md border bg-white p-1 shadow-md animate-in slide-in-from-left-1 w-48">
@@ -37,22 +37,22 @@
         </div>
         <div class="h-px my-1 -mx-1 bg-neutral-200"></div>
         <div @click="showBookmarks=!showBookmarks" class="relative flex cursor-default select-none items-center rounded py-1.5 pl-8 pr-2 hover:bg-neutral-100 outline-none data-[disabled]:opacity-50">
-            <span v-show="showBookmarks" class="absolute left-2 flex h-3.5 w-3.5 items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span v-show="showBookmarks" class="absolute left-2 flex h-3.5 w-3.5 items-center justify-center"><span aria-hidden="true" class="iconify lucide--check w-4 h-4"></span></span>
             <span>Show Bookmarks Bar</span>
             <span class="ml-auto text-xs tracking-widest text-neutral-400 group-hover:text-neutral-600">⌘⇧B</span>
         </div>
         <div @click="showFullUrl=!showFullUrl" class="relative flex cursor-default select-none items-center rounded py-1.5 pl-8 pr-2 hover:bg-neutral-100 outline-none data-[disabled]:opacity-50">
-            <span v-show="showFullUrl" class="absolute left-2 flex h-3.5 w-3.5 items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span v-show="showFullUrl" class="absolute left-2 flex h-3.5 w-3.5 items-center justify-center"><span aria-hidden="true" class="iconify lucide--check w-4 h-4"></span></span>
             <span>Show Full URLs</span>
         </div>
         <div class="h-px my-1 -mx-1 bg-neutral-200"></div>
         <div class="relative">
             <div @click="contextMenuPeople='adam'" class="relative flex cursor-default select-none items-center rounded py-1.5 pl-8 pr-2 hover:bg-neutral-100 outline-none data-[disabled]:opacity-50">
-                <span v-show="contextMenuPeople=='adam'" class="absolute left-2 flex h-3.5 w-3.5 items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-2 h-2 fill-current"><circle cx="12" cy="12" r="10"></circle></svg></span>
+                <span v-show="contextMenuPeople=='adam'" class="absolute left-2 flex h-3.5 w-3.5 items-center justify-center"><span aria-hidden="true" class="iconify ph--circle-fill w-2 h-2"></span></span>
                 <span>Adam Wathan</span>
             </div>
             <div @click="contextMenuPeople='caleb'" class="relative flex cursor-default select-none items-center rounded py-1.5 pl-8 pr-2 hover:bg-neutral-100 outline-none data-[disabled]:opacity-50">
-                <span v-show="contextMenuPeople=='caleb'" class="absolute left-2 flex h-3.5 w-3.5 items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-2 h-2 fill-current"><circle cx="12" cy="12" r="10"></circle></svg></span>
+                <span v-show="contextMenuPeople=='caleb'" class="absolute left-2 flex h-3.5 w-3.5 items-center justify-center"><span aria-hidden="true" class="iconify ph--circle-fill w-2 h-2"></span></span>
                 <span>Caleb Porzio</span>
             </div>
         </div>
