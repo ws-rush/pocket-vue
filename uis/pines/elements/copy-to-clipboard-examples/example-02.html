@@ -2,26 +2,28 @@
     :class="{ 'animate-tick [animation-duration:3s] motion-reduce:[animation-duration:0.01ms]!': copyNotification }"
     @animationend="copyNotification = false"
     class="relative z-20 flex items-center">
-    <button @click="copy()" class="flex flex-col items-center justify-center h-auto px-3 w-16 pt-2 font-medium pb-1.5 text-[0.65rem] uppercase bg-white rounded-md cursor-pointer border border-neutral-200/60 hover:bg-neutral-100 active:bg-white focus:bg-white focus:outline-hidden text-neutral-500 hover:text-neutral-600 group">
+    <button @click="copy('Copy')" class="flex flex-col items-center justify-center h-auto px-3 w-16 pt-2 font-medium pb-1.5 text-[0.65rem] uppercase bg-white rounded-md cursor-pointer border border-neutral-200/60 hover:bg-neutral-100 active:bg-white focus:bg-white focus:outline-hidden text-neutral-500 hover:text-neutral-600 group">
         <span v-show="!copyNotification" aria-hidden="true" class="iconify heroicons--clipboard-document-list shrink-0 w-5 h-5 mb-1"></span>
         <span v-show="!copyNotification">Copy</span>
         <span v-show="copyNotification" v-cloak aria-hidden="true" class="iconify heroicons--clipboard-document-check shrink-0 w-5 h-5 mb-1 text-green-500"></span>
         <span v-show="copyNotification" class="tracking-tight text-green-500" v-cloak>Copied</span>
     </button>
+    <span v-show="copyFailed" v-cloak role="alert" class="ml-2 text-xs text-red-600">Could not copy</span>
 </div>
 <script>
 function copyToClipboardComponent() {
     return {
         copyNotification: false,
-        copy(text) {
-            const content = text || (this.$root && this.$root.innerText ? this.$root.innerText.trim() : '');
-            if (navigator && navigator.clipboard) {
-                navigator.clipboard.writeText(content);
+        copyFailed: false,
+        async copy(text) {
+            if (this.copyNotification) return;
+            this.copyFailed = false;
+            try {
+                await navigator.clipboard.writeText(text);
+                this.copyNotification = true;
+            } catch {
+                this.copyFailed = true;
             }
-            // the 3-second auto-revert is a CSS clock on the root (the
-            // copy-clock animation); animationend resets the state, so there
-            // are no timers, no disposers, and no mounted hook at all
-            this.copyNotification = true;
         }
     };
 }

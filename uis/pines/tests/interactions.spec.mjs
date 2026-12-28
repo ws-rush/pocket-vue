@@ -120,12 +120,24 @@ test('banner enters after a delay and cycles hidden/visible on close', async ({ 
   await expect(banner).toHaveCSS('pointer-events', 'auto', { timeout: 4000 })
 })
 
-test('copy-to-clipboard shows the notification for three seconds', async ({ page }) => {
+test('copy-to-clipboard writes the text and clears the notification', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await openComponent(page, 'copy-to-clipboard')
   await page.getByRole('button', { name: 'Copy to Clipboard' }).click()
   const copied = page.getByText('Copied to Clipboard', { exact: true })
   await expect(copied).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Copy to Clipboard')
   await expect(copied).not.toBeVisible({ timeout: 6000 })
+})
+
+test('copy-to-clipboard reports a denied write instead of claiming success', async ({ page }) => {
+  await openComponent(page, 'copy-to-clipboard')
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => { throw new DOMException('Denied', 'NotAllowedError') }
+  })
+  await page.getByRole('button', { name: 'Copy to Clipboard' }).click()
+  await expect(page.getByRole('alert')).toHaveText('Could not copy')
+  await expect(page.getByText('Copied to Clipboard', { exact: true })).not.toBeVisible()
 })
 
 test('command search renders the icon for a non-default result', async ({ page }) => {

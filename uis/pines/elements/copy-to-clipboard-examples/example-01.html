@@ -10,24 +10,26 @@
             </div>
         </div>
     </div>
-    <button @click="copy()" class="flex items-center justify-center h-8 text-xs bg-white border rounded-md cursor-pointer w-9 border-neutral-200/60 hover:bg-neutral-100 active:bg-white focus:bg-white focus:outline-hidden text-neutral-500 hover:text-neutral-600 group">
+    <button aria-label="Copy to Clipboard" @click="copy('Copy to Clipboard')" class="flex items-center justify-center h-8 text-xs bg-white border rounded-md cursor-pointer w-9 border-neutral-200/60 hover:bg-neutral-100 active:bg-white focus:bg-white focus:outline-hidden text-neutral-500 hover:text-neutral-600 group">
         <span v-show="copyNotification" v-cloak aria-hidden="true" class="iconify heroicons--check w-4 h-4 text-green-500"></span>
         <span v-show="!copyNotification" aria-hidden="true" class="iconify heroicons--square-2-stack w-4 h-4"></span>
     </button>
+    <span v-show="copyFailed" v-cloak role="alert" class="ml-2 text-xs text-red-600">Could not copy</span>
 </div>
 <script>
 function copyToClipboardComponent() {
     return {
         copyNotification: false,
-        copy(text) {
-            const content = text || (this.$root && this.$root.innerText ? this.$root.innerText.trim() : '');
-            if (navigator && navigator.clipboard) {
-                navigator.clipboard.writeText(content);
+        copyFailed: false,
+        async copy(text) {
+            if (this.copyNotification) return;
+            this.copyFailed = false;
+            try {
+                await navigator.clipboard.writeText(text);
+                this.copyNotification = true;
+            } catch {
+                this.copyFailed = true;
             }
-            // the 3-second auto-revert is a CSS clock on the root (the
-            // copy-clock animation); animationend resets the state, so there
-            // are no timers, no disposers, and no mounted hook at all
-            this.copyNotification = true;
         }
     };
 }
